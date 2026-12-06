@@ -1,0 +1,4 @@
+# Normalise line endings so Windows, macOS and Linux users do not create noisy diffs
+* text=auto
+*.png binary
+*.ipynb text eol=lf

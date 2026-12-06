@@ -1,0 +1,39 @@
+name: Check notebooks
+
+# Runs on every push and pull request: lint the code, then execute every notebook from top to bottom.
+# If any cell fails, the check fails, so a broken notebook never reaches students.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  run-notebooks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Lint with Ruff
+        run: python -m ruff check .
+
+      - name: Execute every notebook
+        shell: bash
+        run: |
+          for nb in part*/*.ipynb; do
+            echo "Running $nb"
+            python -m jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=300 \
+              --output-dir /tmp/executed "$nb"
+          done

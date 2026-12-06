@@ -1,0 +1,32 @@
+[project]
+name = "what-broke-next"
+version = "0.1.0"
+description = "Notebooks and code for the book What Broke Next: From Patterns to Agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Rohit Bharti" }]
+dependencies = [
+    "jupyterlab>=4.2",
+    "ipykernel>=6.29",
+    "nbformat>=5.10",
+    "nbconvert>=7.16",
+    "numpy>=2.0",
+    "matplotlib>=3.9",
+    "ruff>=0.6",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+extend-include = ["*.ipynb"]
+
+[tool.ruff.lint]
+# E/W: pycodestyle (PEP 8), F: pyflakes (likely bugs), I: import order, N: PEP 8 naming, UP: modern syntax
+select = ["E", "W", "F", "I", "N", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Teaching notebooks keep long explanatory lines and import inside the cell where an idea is introduced
+"*.ipynb" = ["E402", "E501"]
+# Diagram labels are long text strings; splitting them would hurt readability
+"tools/make_diagrams.py" = ["E501"]

@@ -1,0 +1,9 @@
+# Packages for Part 0 (workbench). Later parts add their own requirements as they are released.
+# Install inside an activated environment:  python -m pip install -r requirements.txt
+jupyterlab>=4.2
+ipykernel>=6.29
+nbformat>=5.10
+nbconvert>=7.16
+numpy>=2.0
+matplotlib>=3.9
+ruff>=0.6

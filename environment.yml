@@ -1,0 +1,12 @@
+# Conda environment for "What Broke Next: From Patterns to Agents".
+# Create it:   conda env create -f environment.yml
+# Update it:   conda env update -f environment.yml --prune
+# Uses the free conda-forge channel, so it needs no Anaconda licence anywhere.
+name: what-broke-next
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -r requirements.txt
