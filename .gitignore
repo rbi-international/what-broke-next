@@ -40,3 +40,4 @@ data/raw/
 .DS_Store
 Thumbs.db
 book/build/
+book/site/

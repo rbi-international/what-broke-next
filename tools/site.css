@@ -1,0 +1,64 @@
+/* What Broke Next: screen layout for the online edition. Loaded after book_style.css. */
+
+html { font-size: 16.5px; background: #f6f7fb; }
+body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Color Emoji", sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 18px 20px 40px; background: #ffffff; min-height: 100vh;
+  box-shadow: 0 0 0 1px #e5e7eb; }
+.hid { display: none; }
+.page-break, .chapter { break-before: auto; }
+
+/* top bar and page navigation */
+.topbar { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 20px; background: #0b1020; color: #ffffff; font-family: "Poppins", sans-serif; }
+.topbar a { color: #ffffff; text-decoration: none; }
+.topbar .pdf { background: #facc15; color: #1e1b4b; font-weight: 700; padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; }
+.pager { display: flex; justify-content: space-between; gap: 12px; margin: 10px 0 22px; font-family: "Poppins", sans-serif;
+  font-size: 0.88rem; }
+.pager a { color: #4338ca; background: #eef2ff; padding: 7px 12px; border-radius: 10px; max-width: 40%; }
+.pager .home { background: #0b1020; color: #ffffff; }
+main > .pager:last-child { margin-top: 36px; }
+.foot { text-align: center; color: #6b7280; font-size: 0.8rem; padding: 20px; }
+
+/* dark pages: on screen the agents art sits behind the section itself */
+.dark { background: #0b1020 url("../assets/art/agents_dark.svg") center bottom / cover no-repeat; border-radius: 16px;
+  padding: 36px 30px; }
+.cover-page { padding: 24px; }
+.cover-page .cover { height: auto; min-height: 640px; gap: 22px; }
+.copyright.dark { padding-top: 40px; }
+.dedication.dark { height: auto; min-height: 60vh; }
+
+/* print-only sizes made fluid */
+.part-page { height: auto; }
+figure.plot img { max-height: none; }
+table { display: block; overflow-x: auto; }
+pre { overflow-x: auto; }
+img { height: auto; }
+
+/* the contents page */
+.contents-home { margin-top: 26px; }
+.start { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.btn { background: #4338ca; color: #ffffff; font-family: "Poppins", sans-serif; font-weight: 700; padding: 10px 20px;
+  border-radius: 12px; }
+.btn.ghost { background: #facc15; color: #1e1b4b; }
+.front-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.front-links a { background: #f1f5f9; color: #1f2933; padding: 6px 12px; border-radius: 999px; font-size: 0.9rem; }
+.part-band { margin: 30px 0 4px; padding: 12px 16px; border-radius: 12px; color: #ffffff; background: var(--part);
+  font-family: "Poppins", sans-serif; font-weight: 700; font-size: 1.2rem; }
+.part-band span { opacity: 0.8; margin-right: 10px; font-size: 0.9rem; }
+.part-problem { color: #52606d; font-size: 0.92rem; }
+.chapter-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.chapter-card { display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 14px; color: #1f2933;
+  background: var(--part-soft); border: 1.5px solid transparent; transition: border-color 0.15s; }
+.chapter-card:hover { border-color: var(--part); }
+.chapter-card .n { font-family: "Poppins", sans-serif; font-weight: 800; color: var(--part); font-size: 1.3rem; }
+.chapter-card .t { font-weight: 700; }
+.chapter-card .o { font-family: "Lora", serif; font-size: 0.88rem; color: #52606d; }
+
+@media (max-width: 600px) {
+  html { font-size: 15.5px; }
+  main { padding: 12px 12px 30px; }
+  .dark { padding: 26px 18px; }
+  .cover h1 { font-size: 2.4rem; }
+  .mythfact { grid-template-columns: 1fr; }
+  .pager a { max-width: 45%; font-size: 0.8rem; }
+}

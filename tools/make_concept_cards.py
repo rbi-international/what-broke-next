@@ -705,6 +705,190 @@ def red_pen_review():
             fontsize=12.5, color=QUIET)
     save(fig, "red_pen_review.png")
 
+
+# ------------------------------------------------------------ Chapter I.3 cards
+def landscape(h=120, w=180):
+    """A drawn grey 'photo' (sky, sun, hills, a house), so no download is needed. Same as in notebook I.3."""
+    y, x = np.mgrid[0:h, 0:w]
+    img = 0.45 + 0.45 * y / h                                  # sky, brighter towards the horizon
+    img[(x - 140) ** 2 + (y - 28) ** 2 < 15 ** 2] = 1.0         # sun
+    ridge = 62 + 10 * np.sin(x / 13) + 5 * np.sin(x / 4.7)
+    hills = y > ridge
+    img[hills] = (0.28 + 0.06 * np.sin(x / 2.5) + 0.04 * np.cos(y / 3.0))[hills]
+    img[95:, :] = 0.55 + 0.05 * np.sin(x[95:, :] / 1.8)        # field
+    img[70:100, 30:66] = 0.85                                   # house wall
+    for i in range(16):                                         # roof
+        img[54 + i, 30 + 18 - i - 2:30 + 18 + i + 2] = 0.15
+    img[82:100, 44:52] = 0.1                                    # door
+    img[76:84, 34:41] = 0.35                                    # window
+    noise = np.random.default_rng(3).normal(0, 0.03, size=(h, w))
+    return np.clip(img + noise, 0, 1)
+
+
+def eigen_directions():
+    H = 600
+    fig, ax = card(H, "Eigenvectors: the directions a matrix only stretches",
+                   "Apply A = [[2, 1], [1, 2]] to many arrows. Most of them turn. Two special ones do not")
+    A = np.array([[2, 1], [1, 2]])
+    ia = inset(fig, H, 40, 100, 430, 400)
+    for t in np.linspace(0, 2 * np.pi, 24, endpoint=False):
+        v = np.array([np.cos(t), np.sin(t)])
+        ia.plot([0, v[0]], [0, v[1]], color="#c3cad3", lw=1.2)
+        a = A @ v
+        ia.plot([0, a[0]], [0, a[1]], color="#f3b38f", lw=1.2)
+    for v, col in [((1, 1), PURPLE), ((1, -1), GREEN)]:
+        v = np.array(v) / np.sqrt(2)
+        a = A @ v
+        ia.annotate("", xy=a, xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", color=col, lw=3))
+        ia.annotate("", xy=v, xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.6))
+    v = np.array([1, 0])
+    ia.annotate("", xy=A @ v, xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=3))
+    ia.set_xlim(-3.2, 3.2)
+    ia.set_ylim(-3.2, 3.2)
+    ia.set_aspect("equal")
+    ia.grid(alpha=0.3)
+    ia.set_xticks([])
+    ia.set_yticks([])
+    ax.text(510, 130, "Grey: arrows before.   Orange: after A.", fontsize=12.5, color=QUIET)
+    ax.text(510, 180, "[1, 0]  becomes  [2, 1]", fontsize=15, family="monospace", color=ORANGE, fontweight="bold")
+    ax.text(510, 206, "it turned: an ordinary vector", fontsize=12.5, color=INK)
+    ax.text(510, 256, "[1, 1]  becomes  [3, 3]  = 3 x [1, 1]", fontsize=15, family="monospace", color=PURPLE,
+            fontweight="bold")
+    ax.text(510, 282, "same line, 3 times longer: eigenvalue 3", fontsize=12.5, color=INK)
+    ax.text(510, 332, "[1, -1] becomes [1, -1] = 1 x [1, -1]", fontsize=15, family="monospace", color=GREEN,
+            fontweight="bold")
+    ax.text(510, 358, "same line, same length: eigenvalue 1", fontsize=12.5, color=INK)
+    cell(ax, 510, 395, 550, 80, "", PURPLE, PURPLE_F)
+    ax.text(530, 425, "Eigen = 'own' in German. These are the matrix's", fontsize=13, color=INK)
+    ax.text(530, 452, "own directions: it can only stretch them.", fontsize=13, color=INK)
+    formula(fig, ax, 570, [("A", INK), (" @ ", INK), ("v", PURPLE), (" = ", INK), ("lambda", ORANGE),
+                           (" x ", INK), ("v", PURPLE), ("      v: eigenvector,  lambda: eigenvalue", QUIET)],
+            size=14)
+    scribble(ax, 600, 505, "purple and green never turn!", size=16, rotation=-2)
+    save(fig, "eigen_directions.png")
+
+
+def data_spread():
+    H = 600
+    fig, ax = card(H, "Where does the data spread the most?",
+                   "300 students: hours studied vs marks. The covariance matrix's eigenvectors point along the cloud")
+    rng = np.random.default_rng(1)
+    hours = rng.normal(5, 1.6, 300)
+    marks = 8 * hours + rng.normal(0, 7, 300) + 20
+    X = np.c_[hours, marks / 8]
+    C = np.cov(X.T)
+    vals, vecs = np.linalg.eigh(C)
+    m = X.mean(axis=0)
+    ia = inset(fig, H, 60, 100, 450, 360)
+    ia.scatter(X[:, 0], X[:, 1], s=9, color="#9fb3c8", alpha=0.8)
+    for val, vec, col, name in [(vals[1], vecs[:, 1], PURPLE, "PC1"), (vals[0], vecs[:, 0], GREEN, "PC2")]:
+        end = m + 2 * np.sqrt(val) * vec * np.sign(vec[0] if abs(vec[0]) > 0.1 else vec[1])
+        ia.annotate("", xy=end, xytext=m, arrowprops=dict(arrowstyle="-|>", color=col, lw=3.2))
+        ia.text(end[0] + 0.2, end[1], name, color=col, fontsize=13, fontweight="bold")
+    ia.set_xlabel("hours studied")
+    ia.set_ylabel("marks / 8")
+    ia.set_aspect("equal")
+    ia.grid(alpha=0.3)
+    ax.text(560, 140, "Covariance matrix C (2 x 2):", fontsize=13, fontweight="bold", color=INK)
+    ax.text(560, 172, f"[[{C[0, 0]:.2f}, {C[0, 1]:.2f}],", fontsize=14, family="monospace", color=INK)
+    ax.text(560, 198, f" [{C[1, 0]:.2f}, {C[1, 1]:.2f}]]", fontsize=14, family="monospace", color=INK)
+    ax.text(560, 250, f"PC1: eigenvalue {vals[1]:.2f}", fontsize=14, family="monospace", color=PURPLE,
+            fontweight="bold")
+    ax.text(560, 276, "the direction of the most spread", fontsize=12.5, color=INK)
+    ax.text(560, 320, f"PC2: eigenvalue {vals[0]:.2f}", fontsize=14, family="monospace", color=GREEN,
+            fontweight="bold")
+    ax.text(560, 346, "at right angles, the little that is left", fontsize=12.5, color=INK)
+    cell(ax, 560, 380, 500, 80, "", PURPLE, PURPLE_F)
+    ax.text(580, 410, f"PC1 alone keeps {100 * vals[1] / vals.sum():.0f}% of the spread.", fontsize=13.5,
+            fontweight="bold", color=PURPLE)
+    ax.text(580, 437, "Two columns of data, almost one idea.", fontsize=13, color=INK)
+    formula(fig, ax, 570, [("C", INK), (" @ ", INK), ("v", PURPLE), (" = ", INK), ("lambda", ORANGE),
+                           (" x ", INK), ("v", PURPLE), ("      lambda = variance along v.  This is PCA.", QUIET)],
+            size=14)
+    scribble(ax, 640, 500, "PC1 = the long way through the cloud!", size=16, rotation=-2)
+    save(fig, "data_spread.png")
+
+
+def svd_steps():
+    H = 560
+    fig, ax = card(H, "SVD: every matrix is rotate, stretch, rotate",
+                   "Follow a circle of points through A = U @ S @ V.T, here for A = [[3, 1], [1.5, 2]]")
+    A = np.array([[3.0, 1.0], [1.5, 2.0]])
+    U, S, Vt = np.linalg.svd(A)
+    t = np.linspace(0, 2 * np.pi, 200)
+    circle = np.vstack([np.cos(t), np.sin(t)])
+    mark = np.array([[1.0], [0.0]])
+    stages = [("1. start: a circle", np.eye(2), QUIET),
+              ("2. rotate by V.T", Vt, BLUE),
+              ("3. stretch by S", np.diag(S) @ Vt, ORANGE),
+              ("4. rotate by U", U @ np.diag(S) @ Vt, PURPLE)]
+    for i, (name, M, col) in enumerate(stages):
+        x = 40 + i * 262
+        ia = inset(fig, H, x + 10, 140, 230, 230)
+        pts = M @ circle
+        ia.fill(*pts, color=col, alpha=0.18)
+        ia.plot(*pts, color=col, lw=2.2)
+        mk = M @ mark
+        ia.plot([0, mk[0, 0]], [0, mk[1, 0]], color=INK, lw=2)
+        ia.scatter(mk[0], mk[1], color=INK, zorder=3)
+        ia.set_xlim(-4, 4)
+        ia.set_ylim(-4, 4)
+        ia.set_aspect("equal")
+        ia.grid(alpha=0.3)
+        ia.set_xticks([])
+        ia.set_yticks([])
+        ax.text(x + 125, 118, name, ha="center", fontsize=13, fontweight="bold", color=col)
+        if i < 3:
+            ax.text(x + 256, 255, ">", ha="center", va="center", fontsize=24, color=INK)
+    ax.text(40, 410, f"The stretch amounts are the singular values: {S[0]:.2f} and {S[1]:.2f}, always sorted, never negative.",
+            fontsize=12.5, color=INK)
+    ax.text(40, 436, "Rotations do not change size, so all the 'action' of the matrix lives in those two numbers.",
+            fontsize=12.5, color=QUIET)
+    ax.text(40, 462, "Eigenvectors need a square matrix. The SVD works for every shape: 120 x 180 photos included.",
+            fontsize=12.5, color=QUIET)
+    formula(fig, ax, 528, [("A = ", INK), ("U", PURPLE), (" @ ", INK), ("S", ORANGE), (" @ ", INK), ("V.T", BLUE),
+                           ("     U, V: rotations.  S: diagonal stretches, largest first", QUIET)], size=14)
+    scribble(ax, 830, 72, "circle in, ellipse out!", size=16, rotation=2)
+    save(fig, "svd_steps.png")
+
+
+def rank1_layers():
+    H = 650
+    fig, ax = card(H, "A photo is a stack of simple layers, most important first",
+                   "Each layer is one (column x row) strip times its singular value. Add layers to rebuild the photo")
+    img = landscape()
+    U, S, Vt = np.linalg.svd(img, full_matrices=False)
+    m, n = img.shape
+    for i, k in enumerate([1, 2, 3]):
+        layer = S[k - 1] * np.outer(U[:, k - 1], Vt[k - 1])
+        ia = inset(fig, H, 40 + i * 175, 125, 150, 100)
+        ia.imshow(layer, cmap="gray")
+        ia.axis("off")
+        ax.text(115 + i * 175, 245, f"layer {k}", ha="center", fontsize=12, fontweight="bold", color=BLUE)
+        ax.text(115 + i * 175, 268, f"sigma = {S[k - 1]:.1f}", ha="center", fontsize=11.5, family="monospace",
+                color=ORANGE)
+    ax.text(575, 175, "+  ...", fontsize=22, color=INK, va="center")
+    ax.text(700, 150, f"{min(m, n)} layers in all", fontsize=13, fontweight="bold", color=INK)
+    ax.text(700, 178, "each one is rank 1, like the", fontsize=12.5, color=QUIET)
+    ax.text(700, 202, "multiplication table of I.2", fontsize=12.5, color=QUIET)
+    for i, k in enumerate([1, 5, 20, 120]):
+        approx = (U[:, :k] * S[:k]) @ Vt[:k]
+        ia = inset(fig, H, 40 + i * 262, 310, 230, 154)
+        ia.imshow(np.clip(approx, 0, 1), cmap="gray", vmin=0, vmax=1)
+        ia.axis("off")
+        cost = k * (m + n + 1)
+        share = min(100, 100 * cost / (m * n))
+        ax.text(155 + i * 262, 488, ("first layer" if k == 1 else f"first {k} layers") if k < 120 else "all layers (original)", ha="center",
+                fontsize=12.5, fontweight="bold", color=PURPLE if k == 20 else INK)
+        ax.text(155 + i * 262, 512, f"{cost:,} numbers ({share:.0f}%)" if k < 120 else f"{m * n:,} numbers",
+                ha="center", fontsize=11.5, family="monospace", color=QUIET)
+    formula(fig, ax, 618, [("A_k = ", INK), ("sigma1", ORANGE), (" u1 v1.T", BLUE), (" + ... + ", INK),
+                           ("sigmak", ORANGE), (" uk vk.T", BLUE), ("    the best rank-k copy (Eckart and Young, 1936)", QUIET)],
+            size=13.5)
+    scribble(ax, 560, 548, "20 layers: the house is back, at 28% of the size!", size=16, rotation=-1)
+    save(fig, "rank1_layers.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -722,3 +906,7 @@ if __name__ == "__main__":
     lora_params()
     which_file()
     red_pen_review()
+    eigen_directions()
+    data_spread()
+    svd_steps()
+    rank1_layers()
