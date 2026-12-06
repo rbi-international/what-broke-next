@@ -8,4 +8,10 @@ This book stands on the work of many people.
 
 **My students.** Their questions, especially the ones that started with "but why", decided what this book explains and in what order.
 
-**[To add by the author: colleagues, reviewers, family and anyone else to thank by name.]**
+**The reviewers.** ==Dr. Kavya Nair== and ==Dr. Arjun Mehta== read the first drafts line by line and found mistakes I had stopped being able to see.
+
+**The colleagues who ran every notebook.** ==Neha Kapoor==, ==Imran Qureshi== and ==Tenzin Dorje== installed everything from zero on their own laptops, on Windows, Linux and macOS, and told me exactly where it broke.
+
+**The first readers.** ==Aditi Verma==, ==Rahul Thakur== and ==Simran Kaur== read the chapters as students, and every confused face they made became a hint box.
+
+**My family.** ==Meera==, ==Vikram== and ==Anjali== gave me the quiet evenings this book needed.

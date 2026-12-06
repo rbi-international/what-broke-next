@@ -61,9 +61,9 @@ BOXES = [  # (marker at the start of a blockquote, css class, heading shown)
 ]
 STEPS = {"👀": "see", "🗣️": "words", "✍️": "hand", "🧮": "formula", "💻": "code"}
 AVATARS = {"Ananya": "#7c3aed", "Kabir": "#0d9488", "Ravi": "#ea580c", "Asha": "#db2777"}
-HIDDEN = '<div style="font-size:2px;line-height:2px;color:#ffffff">@@{}@@</div>'
+HIDDEN = '<div class="hid" style="font-size:2px;line-height:2px;color:#ffffff">@@{}@@</div>'
 
-MD = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "pymdownx.arithmatex"],
+MD = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "pymdownx.arithmatex", "pymdownx.mark"],
                        extension_configs={"pymdownx.arithmatex": {"generic": True}})
 
 
@@ -138,6 +138,9 @@ def render_think(lines):
 def render_box(lines):
     first = lines[0].strip()
     text = "\n".join(lines)
+    if first.startswith("🌅 **Opening**"):
+        prose = " ".join(x.strip() for x in lines[1:] if x.strip())
+        return f'<div class="opening">{md(prose)}</div>'
     if first.startswith("📖 **Story**"):
         return render_story(lines)
     if first.startswith("**Story.**"):
@@ -239,6 +242,9 @@ def render_markdown_cell(src, images):
 
 
 def render_code_cell(cell, stem, counter):
+    if "helper" in cell.get("metadata", {}).get("tags", []):
+        return ('<div class="helper-note">🧰 <b>Helper cell.</b> The notebook runs a small helper here that lets '
+                "it type terminal commands for you. Just run it; you do not need to read it.</div>")
     src = highlight(cell.source, PythonLexer(), HtmlFormatter(cssclass="src"))
     parts = [f'<div class="cell"><div class="tab">notebook cell</div>{src}']
     for o in cell.get("outputs", []):
@@ -292,7 +298,7 @@ def chapter_html(path, part_key, counter):
 
 # ----------------------------------------------------------------------------- front matter
 def cover():
-    return """
+    return """<section class="dark cover-page">
 <div class="cover">
   <div>
     <div class="kicker">every idea starts with something that broke...</div>
@@ -305,10 +311,10 @@ def cover():
   <div class="journey"><img src="assets/journey.png"></div>
   <div>
     <div class="who">Rohit Bharti</div>
-    <div class="draft">Draft edition 0.1, December 2026. Generated from the executed notebooks at
+    <div class="draft">Draft edition 0.4, December 2026. Generated from the executed notebooks at
     github.com/rbi-international/what-broke-next</div>
   </div>
-</div>"""
+</div></section>"""
 
 
 def legend():
@@ -319,6 +325,7 @@ def legend():
         ("try", "Try it", "A one-minute exercise, with its answer."),
         ("connect", "Connects to", "Where this idea returns later in the book."),
         ("goals", "You will learn", "The goals of the chapter."),
+        ("opening", "Opening", "A calm story that starts every chapter. Each sentence teaches one thing."),
         ("myth", "Myth", "A wrong belief many people hold."),
         ("fact", "Fact", "What is actually true."),
     ]
@@ -328,7 +335,7 @@ def legend():
 
 
 def toc(entries):
-    rows = ['<section class="front toc page-break"><h1>Contents</h1>']
+    rows = ['<section class="front dark toc page-break"><h1>Contents</h1>']
     for kind, label, title, page, part in entries:
         if kind == "part":
             rows.append(f'<div class="part-row part-{part}">Part {label} &middot; {html.escape(title)}'
@@ -345,7 +352,7 @@ def front_section(title, file):
     body = render_markdown_cell(text, {})
     if file == "05_how_to_use.md":
         body += legend()
-    return (f'<section class="front page-break"><h1>{title}</h1>{HIDDEN.format("FM-" + title)}'
+    return (f'<section class="front dark page-break"><h1>{title}</h1>{HIDDEN.format("FM-" + title)}'
             f"{body}</section>")
 
 
@@ -379,8 +386,8 @@ def assemble(pages):
 
     read = lambda *p: (BOOK.joinpath(*p)).read_text(encoding="utf-8")  # noqa: E731
     body = [cover(),
-            f'<section class="front copyright page-break">{render_markdown_cell(read("frontmatter", "01_copyright.md"), {})}</section>',
-            f'<section class="dedication page-break">{md(read("frontmatter", "02_dedication.md"))}</section>',
+            f'<section class="front dark copyright page-break">{render_markdown_cell(read("frontmatter", "01_copyright.md"), {})}</section>',
+            f'<section class="dark dedication page-break">{md(read("frontmatter", "02_dedication.md"))}</section>',
             toc(entries)]
     body += [front_section(t, f) for t, f in FRONT]
     for part, metas, blocks in zip(PARTS, metas_by_part, blocks_by_part):
@@ -417,7 +424,7 @@ def print_pdf(html_text):
     page_file.write_text(html_text, encoding="utf-8")
     footer = ('<div style="width:100%;font-family:Inter,sans-serif;font-size:8px;color:#94a3b8;'
               'padding:0 16mm;display:flex;justify-content:space-between">'
-              '<span>What Broke Next &middot; Volume 1 &middot; draft 0.1</span>'
+              '<span>What Broke Next &middot; Volume 1 &middot; draft 0.4</span>'
               '<span class="pageNumber"></span></div>')
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="chrome")
@@ -439,6 +446,29 @@ def find_pages():
     return found
 
 
+def underlay(dark_pages):
+    """Lay the dark agents artwork under the front pages (Chrome does not paint @page images)."""
+    from playwright.sync_api import sync_playwright
+    from pypdf import PdfWriter
+
+    art_html = BUILD / "art.html"
+    art_html.write_text('<html><head><style>@page{size:A4;margin:0}body{margin:0}img{width:210mm;height:297mm;display:block}'
+                        '</style></head><body><img src="assets/art/agents_dark.svg"></body></html>', encoding="utf-8")
+    art_pdf = BUILD / "art.pdf"
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel="chrome")
+        page = browser.new_page()
+        page.goto(art_html.as_uri())
+        page.pdf(path=str(art_pdf), print_background=True, prefer_css_page_size=True)
+        browser.close()
+    writer = PdfWriter(clone_from=str(PDF))
+    art = PdfReader(str(art_pdf)).pages[0]
+    for i in dark_pages:
+        writer.pages[i].merge_page(art, over=False)
+    with open(PDF, "wb") as fh:
+        writer.write(fh)
+
+
 def build():
     if BUILD.exists():
         shutil.rmtree(BUILD)
@@ -447,6 +477,7 @@ def build():
     print_pdf(assemble({}))
     pages = find_pages()  # the second pass puts real page numbers into the contents
     print_pdf(assemble(pages))
+    underlay(range(0, find_pages()["PART-0"] - 1))
     print("wrote", PDF.relative_to(ROOT), "with", len(PdfReader(str(PDF)).pages), "pages;",
           len(pages), "contents entries located")
 

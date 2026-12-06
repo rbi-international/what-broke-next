@@ -1,9 +1,11 @@
 **What Broke Next: From Patterns to Agents**  
 **Volume 1: Foundations**
 
-Draft edition 0.1, December 2026. This draft is for review and will change.
+Draft edition 0.4, December 2026. This draft is for review and will change.
 
 Copyright © 2026 Rohit Bharti.
+
+ISBN: ==978-0-00-000000-0== (placeholder). Cover design: ==Priya Raman==. Copy editing: ==Farhan Ali==. Technical review: ==Dr. Kavya Nair== and ==Dr. Arjun Mehta==.
 
 The text, explanations and diagrams of this book are licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International licence (CC BY-NC-SA 4.0). You may copy, share and adapt them for non-commercial purposes, including teaching, if you credit the author and share adaptations under the same licence. All code is licensed under the MIT licence and may be reused anywhere, including in commercial work.
 
