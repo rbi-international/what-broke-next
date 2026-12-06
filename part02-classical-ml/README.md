@@ -11,21 +11,17 @@ SciPy and scikit-learn.
 | # | Notebook | What broke | What fixes it | Libraries introduced |
 | --- | --- | --- | --- | --- |
 | II.0 | [The data toolkit](00_data_toolkit_pandas_sklearn.ipynb) | Spreadsheets break when sorted and cannot be re-run | pandas, cleaning in code, plots, the scikit-learn pattern, a baseline | pandas, Matplotlib, scikit-learn |
-| II.1 | [The pattern problem and k-NN](01_pattern_problem_knn.ipynb) | Hand-written rules fail on students nobody imagined | Learning from examples: k-nearest neighbours, feature scaling, pipelines | `KNeighborsClassifier`, `StandardScaler`, `Pipeline` |
+| II.1 | [The pattern problem and k-NN](01_pattern_problem_knn.ipynb) | Hand-written rules fail on students nobody imagined | Learning from examples: k-nearest neighbours, standardisation and min-max scaling, Minkowski distances, ties, pipelines | `KNeighborsClassifier`, `StandardScaler`, `Pipeline` |
 | II.2 | [Training, testing and overfitting](02_training_testing_overfitting.ipynb) | k = 1 scores 100% on seen data and fails on new students; choosing on the test set inflates it | Three-way splits, cross-validation, grid search, learning curves, leakage | `cross_val_score`, `GridSearchCV`, `learning_curve` |
-| II.3 | [Linear regression](03_linear_regression.ipynb) | k-NN predicts no numbers and gives no formula | Least squares, the normal equation (derived by hand), coefficients, MAE, RMSE, R², residuals | SciPy `linalg.lstsq`, `LinearRegression` |
-| II.4 | [Logistic regression](04_logistic_regression.ipynb) | A straight line predicts "placed" as 1.58 or -0.37 | Sigmoid and log-odds, log loss and its gradient (derived by hand), odds ratios, decision boundary, calibration | `LogisticRegression`, `calibration_curve`, `make_pipeline` |
+| II.3 | [Linear regression](03_linear_regression.ipynb) | k-NN predicts no numbers and gives no formula | Least squares, slope as r·s_y/s_x, a full table by hand, the normal equation and the half-MSE gradient (derived), coefficients, MAE, RMSE, R² and adjusted R², VIF, residuals | SciPy `linalg.lstsq`, `LinearRegression` |
+| II.4 | [Logistic regression](04_logistic_regression.ipynb) | A straight line predicts "placed" as 1.58 or -0.37 | Linear to logistic in one change, sigmoid and log-odds both ways, likelihood by hand, log loss and its gradient (derived), odds ratios, decision boundary, calibration, one-vs-rest | `LogisticRegression`, `calibration_curve`, `make_pipeline` |
 | II.5 | [Regularisation: ridge and lasso](05_regularisation_ridge_lasso.ipynb) | 94 features and 200 students: 100% on training, 64% on new students | L2 and L1 penalties (both derived), ridge and ISTA from scratch, why L1 gives zeros, bias-variance (derived), weight decay | `Ridge`, `Lasso`, `LogisticRegression(C=...)`, `GridSearchCV` |
-| II.6 | [Evaluation metrics: precision, recall, F1, ROC](06_evaluation_metrics.ipynb) | 93% accuracy on dream offers, when saying "no" to everyone scores 91% | Confusion matrix, base-rate effect, F1, AUC as a probability, cost-optimal threshold (all derived), PR curves, bootstrap CIs for metrics, pass@k, ranking metrics | `confusion_matrix`, `roc_auc_score`, `average_precision_score`, `precision_recall_curve` |
+| II.6 | [Evaluation metrics: precision, recall, F1, ROC](06_evaluation_metrics.ipynb) | 93% accuracy on dream offers, when saying "no" to everyone scores 91% | Confusion matrix, the accuracy paradox by hand, base-rate effect, F1, AUC as a probability, cost-optimal threshold (all derived), PR curves, bootstrap CIs for metrics, pass@k, ranking metrics | `confusion_matrix`, `roc_auc_score`, `average_precision_score`, `precision_recall_curve` |
 | II.7 | Decision trees | A straight boundary cannot say "or" and "and" | Coming next | `DecisionTreeClassifier`, `export_text` |
-| II.4 | Logistic regression | Regression outputs 1.3 for "placed" | Planned | `LogisticRegression` |
-| II.5 | Regularisation and cross-validation | Fifty features make the model memorise | Planned | `Ridge`, `Lasso` |
-| II.6 | Metrics beyond accuracy | "Always no" scores 95% on a rare class | Planned | `sklearn.metrics` |
-| II.7 | Decision trees | The placement officer asks "why?" | Planned | `DecisionTreeClassifier` |
 | II.8 | Ensembles: forests and boosting | One tree flips with every new batch | Planned | `RandomForestClassifier`, gradient boosting |
-| II.9 | SVMs and kernels | Many lines separate the classes; which is safest? | Planned | `SVC` |
-| II.10 | Unsupervised learning | The new batch has no labels | Planned | `KMeans`, `PCA` |
-| II.11 | Real data: features, pipelines, leakage | Missing values, text columns and a leaking column | Planned | `ColumnTransformer` |
+| II.9 | SVMs and kernels | Many lines separate the classes; which is safest? | Planned: maximal margin, soft margin and C, kernels, the dot-product form | `SVC` |
+| II.10 | Unsupervised learning | The new batch has no labels | Planned: k-means and k-means++, hierarchical, DBSCAN, cluster validation, PCA | `KMeans`, `DBSCAN`, `PCA` |
+| II.11 | Real data: features, pipelines, leakage | Missing values, text columns and a leaking column | Planned: dates, integer versus one-hot encoding, the dummy trap, outliers, missing data | `ColumnTransformer`, `OneHotEncoder`, `SimpleImputer` |
 
 Recommended companions (free): J. VanderPlas, *Python Data Science Handbook*, 2nd edition; G. James, D. Witten,
 T. Hastie, R. Tibshirani and J. Taylor, *An Introduction to Statistical Learning with Applications in Python* (ISLP);

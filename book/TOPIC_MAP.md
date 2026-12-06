@@ -72,6 +72,34 @@ research projects. Each topic is listed under the part that will hold it.
 | XV Production | Testing agents (fake model seam, replay), validation and hallucination detection, observability (traces, telemetry, LangSmith), FastAPI serving and streaming, vLLM, Ollama, prefix caching, Docker, CI/CD, cloud deployment (Azure Foundry, Cloud Run), cost control, A/B tests, responsible AI, authentication, governance, DPDP Act |
 | XVI Interview track and capstones | RAHAT flood control room, PR Review Crew, Hack ShopMate as capstone case studies |
 
+## Classical ML from the handwritten notes
+
+The author's handwritten classroom notebook (61 pages) covers the classical-ML course end to end. Each topic below is
+already written (with the chapter named) or has its home fixed. The notebook's own worked examples are reused where
+they teach well; its slips are corrected in the book.
+
+| Topic from the notes | Home | Status |
+| --- | --- | --- |
+| Data flow (raw data, data engineering, analysis versus product), supervised versus unsupervised, classification versus regression | 0 and II.0 | Covered |
+| OLS slope as r·s_y/s_x, the hours-versus-production table, half-MSE cost and its gradient, MAE, MSE, RMSE | II.3 | Added |
+| OLS assumptions, adjusted R², VIF, Anscombe's quartet | II.3 (adjusted R² and VIF added; assumptions checked through residual plots), I.8 (Anscombe) | Added |
+| Polynomial features and interactions, bias-variance, over and underfitting | II.2, II.5 | Covered |
+| L1, L2, elastic net, penalty geometry (diamond is a cross-polytope, not a hypercube), scikit-learn `alpha` and `l1_ratio` naming | II.5 | Added naming |
+| Standardisation versus min-max, fit on train only, scaling the label | II.1, II.2 leakage | Added |
+| Train, validation and test, k-fold, LOOCV, hold-out set, GridSearchCV | II.2 | Covered |
+| Linear to logistic as one change, odds and log-odds both ways, likelihood product example, log loss, sign of coefficients, Berkson 1944 | II.4 | Added |
+| One-versus-rest and one-versus-one | II.4 Going deeper 1 | Added |
+| Confusion matrix, the 100-person virus example, accuracy paradox, precision, recall, F1, ROC from WW2 radar, AUC | II.6 | Added |
+| k-NN: Minkowski, Manhattan, Euclidean, Chebyshev, ties, grid search for k, pipelines | II.1, II.2 | Added |
+| Decision trees: entropy, Gini, information gain (hostel example), pruning | II.7 | Next |
+| Bagging, random forests, boosting (AdaBoost, gradient boosting, XGBoost) | II.8 | Planned |
+| SVM: hyperplanes, maximal margin, soft margin with slack and C, kernels as feature maps, dot-product form $f(x) = \beta_0 + \sum_{i \in S}\alpha_i\langle x, x_i\rangle$, Cortes and Vapnik 1995 | II.9 | Planned |
+| k-means (inertia, elbow, k-means++ by Arthur and Vassilvitskii 2007, mini-batch by Sculley 2010), hierarchical clustering and dendrograms, DBSCAN (Ester et al. 1996), cluster validation (Rand, Jaccard, purity, entropy, silhouette) | II.10 | Planned |
+| PCA: standardise, covariance, eigenvectors, explained variance ratio from eigenvalues, scree plot | II.10 (seeded by I.3) | Planned |
+| Feature engineering: dates, combining features, integer versus one-hot, dummy trap, outliers by IQR or standard deviation, missing data | II.11 | Planned |
+| Naive Bayes (golf example with Laplace smoothing for zero counts), Gaussian NB, TF-IDF table | VI (seeded by I.5 Bayes) | Planned |
+| ML project lifecycle: HLD, LLD, dev/UAT/prod, KPIs, data sharing agreement, IoT pipeline (MQTT, Kafka), file validation, cluster-then-model, retraining, hypercare; DVC, Docker, CI/CD | XV | Planned |
+
 ## Industry checklist (AI engineer, 2026)
 
 Every item below must appear in the book. Most are already placed above; new ones are given a home here.
