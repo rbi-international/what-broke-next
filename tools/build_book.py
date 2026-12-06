@@ -1,167 +1,427 @@
-"""Build the print-style PDF of Volume 1 from the notebooks.
+"""Build the designed PDF of Volume 1 from the executed notebooks.
 
-The book is generated, never edited by hand: every listing and output comes from the executed
-notebooks, so the book and the code cannot drift apart. Run from the repository root:
+The book is generated, never edited by hand. Every listing, output and picture comes from the
+notebooks, which are tested on every push, so the book and the code cannot drift apart.
+
+Run from the repository root:
 
     python tools/build_book.py
 
-Needs pandoc and XeLaTeX. Writes book/build/what-broke-next-volume-1-draft.pdf.
+Needs: markdown, pymdown-extensions, pygments, nbformat, pypdf, playwright, and Google Chrome.
+Writes book/build/what-broke-next-volume-1.pdf. Box conventions are documented in book/STYLE.md.
 """
 
 import base64
+import html
 import re
 import shutil
 import subprocess
 from pathlib import Path
 
+import markdown
 import nbformat
+from pygments import highlight
+from pygments.formatters import HtmlFormatter
+from pygments.lexers import PythonLexer
+from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "book"
 BUILD = BOOK / "build"
 IMG = BUILD / "img"
+PDF = BUILD / "what-broke-next-volume-1.pdf"
 
 PARTS = [
-    ("Part 0. Before We Begin", "Python, environments, Git, GitHub and VS Code",
-     sorted((ROOT / "part00-workbench").glob("*.ipynb"))),
-    ("Part I. The Language of Learning", "Maths for AI (chapters released so far)",
-     sorted((ROOT / "part01-maths").glob("*.ipynb"))),
+    {
+        "key": "0", "title": "Before We Begin", "sub": "Python, environments, Git, GitHub and VS Code",
+        "problem": "Code that runs on one laptop and breaks on every other, and project folders full of "
+                   "final_v2_really_final.py.",
+        "dir": ROOT / "part00-workbench",
+    },
+    {
+        "key": "I", "title": "The Language of Learning", "sub": "Maths for AI (chapters released so far)",
+        "problem": "Every model in this book, from a perceptron to a transformer, is written in vectors, "
+                   "matrices, derivatives and probabilities. Without them, every later formula is unreadable.",
+        "dir": ROOT / "part01-maths",
+    },
 ]
 
-FRONT = [
-    ("Preface", "03_preface.md"),
-    ("Acknowledgements", "04_acknowledgements.md"),
-    ("How to use this book", "05_how_to_use.md"),
-    ("The book at a glance", "06_book_map.md"),
+FRONT = [("Preface", "03_preface.md"), ("Acknowledgements", "04_acknowledgements.md"),
+         ("How to use this book", "05_how_to_use.md"), ("The book at a glance", "06_book_map.md")]
+
+BOXES = [  # (marker at the start of a blockquote, css class, heading shown)
+    ("💡 **Hint:**", "hint", "Hint"),
+    ("🧠 **Remember:**", "remember", "Remember"),
+    ("⚠️ **Watch out:**", "watch", "Watch out"),
+    ("✍️ **Try it:**", "try", "Try it"),
+    ("🔗 **Connects to:**", "connect", "Connects to"),
+    ("❌ **Myth:**", "myth", "Myth"),
+    ("✅ **Fact:**", "fact", "Fact"),
+    ("🎯 **You will learn**", "goals", "You will learn"),
 ]
+STEPS = {"👀": "see", "🗣️": "words", "✍️": "hand", "🧮": "formula", "💻": "code"}
+AVATARS = {"Ananya": "#7c3aed", "Kabir": "#0d9488", "Ravi": "#ea580c", "Asha": "#db2777"}
+HIDDEN = '<div style="font-size:2px;line-height:2px;color:#ffffff">@@{}@@</div>'
 
-# Characters the book fonts may not have, mapped to safe text
-REPLACE = {"\u21e5": "[Tab]", "\u2026": "...", "\u2192": "->"}
-
-
-def latex(text):
-    return f"\n```{{=latex}}\n{text}\n```\n"
-
-
-def clean_markdown(src, images):
-    lines = []
-    for line in src.split("\n"):
-        if re.match(r'\s*<a id="[^"]+"></a>\s*$', line):
-            continue
-        if re.match(r"\*\*Part .*\| \*What Broke Next", line):
-            continue
-        lines.append(line)
-    text = "\n".join(lines)
-    # Attached images become files on disk
-    def image(m):
-        name = m.group(1)
-        return f"![]({images[name]}){{width=100%}}"
-    text = re.sub(r"!\[[^\]]*\]\(attachment:([\w.-]+)\)", image, text)
-    # In-page and notebook links read as plain text on paper
-    text = re.sub(r"\[([^\]]+)\]\((#[^)]*|[^)]*\.ipynb[^)]*)\)", r"\1", text)
-    for bad, good in REPLACE.items():
-        text = text.replace(bad, good)
-    return separate_lists(text)
+MD = markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", "pymdownx.arithmatex"],
+                       extension_configs={"pymdownx.arithmatex": {"generic": True}})
 
 
-def separate_lists(text):
-    """Pandoc needs a blank line before a list; Jupyter does not. Add one where missing."""
-    out, fenced, prev = [], False, ""
-    for line in text.split("\n"):
-        if line.strip().startswith("```"):
-            fenced = not fenced
-        is_item = re.match(r"\s*(\d+\.|[-*]) ", line) is not None
-        prev_item = re.match(r"\s*(\d+\.|[-*]) ", prev) is not None
-        if (not fenced and is_item and prev.strip() and not prev_item
-                and not prev.startswith("|") and not prev.startswith(" ")):
-            out.append("")
-        out.append(line)
-        prev = line
+def md(text):
+    MD.reset()
+    return MD.convert(text)
+
+
+def inline(text):
+    """Markdown for a short piece of text, without the surrounding paragraph."""
+    out = md(text).strip()
+    return out[3:-4] if out.startswith("<p>") and out.endswith("</p>") else out
+
+
+def unquote(lines):
+    return [re.sub(r"^> ?", "", line) for line in lines]
+
+
+# ----------------------------------------------------------------------------- boxes
+def render_story(lines):
+    body = "\n".join(lines[1:]).strip()
+    out, right = ['<div class="story"><div class="head">Story</div>'], False
+    for para in re.split(r"\n\s*\n", body):
+        para = " ".join(p.strip() for p in para.split("\n"))
+        m = re.match(r"\*\*(\w+):\*\*\s*(.+)", para)
+        if m:
+            name, words = m.group(1), m.group(2)
+            colour = AVATARS.get(name, "#475569")
+            side = " right" if right else ""
+            out.append(f'<div class="bubble{side}"><div class="av" style="background:{colour}">{name[0]}</div>'
+                       f'<div class="say"><div class="who" style="color:{colour}">{name}</div>'
+                       f"{inline(words)}</div></div>")
+            right = not right
+        elif para:
+            out.append(f'<div class="narr">{md(para)}</div>')
+    out.append("</div>")
     return "\n".join(out)
 
 
-def notebook_to_markdown(path, counter):
+def render_old_story(lines):
+    text = " ".join(x.strip() for x in lines).replace("**Story.**", "").strip()
+    return f'<div class="story"><div class="head">Story</div><div class="narr">{md(text)}</div></div>'
+
+
+def render_interview(lines):
+    out = ['<div class="interview"><div class="head">Interview corner</div>']
+    body = "\n".join(lines[1:]).strip()
+    for item in re.split(r"\n(?=\d+\. \*\*Q:\*\*)", body):
+        m = re.match(r"\d+\. \*\*Q:\*\*\s*(.+?)\s*\n\s*\*\*A:\*\*\s*(.+)", item.strip(), re.S)
+        if not m:
+            continue
+        answer = " ".join(x.strip() for x in m.group(2).split("\n"))
+        out.append(f'<div class="qa"><div class="q"><span class="k">Q</span>{inline(m.group(1).strip())}</div>'
+                   f'<div class="a"><span class="k">A</span>{inline(answer)}</div></div>')
+    out.append("</div>")
+    return "\n".join(out)
+
+
+def render_box(lines):
+    first = lines[0].strip()
+    text = "\n".join(lines)
+    if first.startswith("📖 **Story**"):
+        return render_story(lines)
+    if first.startswith("**Story.**"):
+        return render_old_story(lines)
+    if first.startswith("🎤 **Interview**"):
+        return render_interview(lines)
+    if first.startswith("⚡ **Revision sheet**"):
+        return (f'<div class="revision"><div class="head">Revision sheet</div>'
+                f'<div class="body">{md(chr(10).join(lines[1:]))}</div></div>')
+    if first.startswith("✏️"):
+        return f'<div class="pen">{inline(" ".join(x.strip() for x in lines).replace("✏️", "").strip())}</div>'
+    if first.startswith("**Myth:**") and "**Fact:**" in text:
+        myth, fact = text.split("**Fact:**", 1)
+        myth = myth.replace("**Myth:**", "").strip()
+        return (f'<div class="mythfact"><div class="box myth"><div class="head">Myth</div>{md(myth)}</div>'
+                f'<div class="box fact"><div class="head">Fact</div>{md(fact.strip())}</div></div>')
+    for marker, cls, head in BOXES:
+        if first.startswith(marker):
+            body = text[len(marker):].strip()
+            answer = ""
+            if cls == "try" and "*Answer:*" in body:
+                body, ans = body.split("*Answer:*", 1)
+                answer = f'<div class="answer">Answer: {inline(" ".join(ans.split()))}</div>'
+            return f'<div class="box {cls}"><div class="head">{head}</div>{md(body)}{answer}</div>'
+    return f'<div class="box generic">{md(text)}</div>'
+
+
+def heading(line):
+    m = re.match(r"## (\d+)\. (.+)", line)
+    if m:
+        return f'\n<h2 class="section"><span class="n">{m.group(1)}</span>{inline(m.group(2))}</h2>\n'
+    m = re.match(r"## (.+)", line)
+    if m:
+        return f'\n<h2 class="section">{inline(m.group(1))}</h2>\n'
+    m = re.match(r"### (\S+) (.+)", line)
+    if m and m.group(1) in STEPS:
+        return f'\n<h3 class="step step-{STEPS[m.group(1)]}">{inline(line[4:])}</h3>\n'
+    m = re.match(r"### (Going deeper \d+: .+)", line)
+    if m:
+        return f'\n<h3 class="deeper">🔬 {inline(m.group(1))}</h3>\n'
+    return None
+
+
+def render_markdown_cell(src, images):
+    src = re.sub(r'<a id="[^"]+"></a>\n?', "", src)
+    src = re.sub(r"\[([^\]]+)\]\((#[^)]*|[^)]*\.ipynb[^)]*)\)", r"\1", src)
+    src = re.sub(r"!\[[^\]]*\]\(attachment:([\w.-]+)\)",
+                 lambda m: f'\n<figure class="card"><img src="{images[m.group(1)]}"></figure>\n', src)
+    src = re.sub(r"!\[[^\]]*\]\((assets/[^)]+)\)(\{[^}]*\})?",
+                 lambda m: f'\n<figure class="card"><img src="{m.group(1)}"></figure>\n', src)
+
+    out, normal, quote, fenced = [], [], [], False
+
+    def flush_normal():
+        if normal:
+            out.append(md("\n".join(normal)))
+            normal.clear()
+
+    def flush_quote():
+        if quote:
+            out.append(render_box(unquote(quote)))
+            quote.clear()
+
+    for line in src.split("\n"):
+        if line.strip().startswith("```"):
+            fenced = not fenced
+        if not fenced and line.startswith(">"):
+            flush_normal()
+            quote.append(line)
+            continue
+        flush_quote()
+        h = None if fenced else heading(line)
+        if h:
+            flush_normal()
+            out.append(h)
+        else:
+            normal.append(line)
+    flush_quote()
+    flush_normal()
+    out = [o for o in out if o.strip()]
+    merged, i = [], 0
+    while i < len(out):
+        if (out[i].startswith('<div class="box myth"') and i + 1 < len(out)
+                and out[i + 1].startswith('<div class="box fact"')):
+            merged.append(f'<div class="mythfact">{out[i]}{out[i + 1]}</div>')
+            i += 2
+            continue
+        # keep a step label together with the picture or block that follows it
+        if (out[i].lstrip().startswith('<h3 class="step') or out[i].lstrip().startswith('<h2 class="section"')
+                or out[i].lstrip().startswith('<h3 class="deeper"')) and i + 1 < len(out):
+            merged.append(f'<div class="keep">{out[i]}{out[i + 1]}</div>')
+            i += 2
+            continue
+        merged.append(out[i])
+        i += 1
+    return "\n".join(merged).replace("<pre><code", '<pre class="md"><code')
+
+
+def render_code_cell(cell, stem, counter):
+    src = highlight(cell.source, PythonLexer(), HtmlFormatter(cssclass="src"))
+    parts = [f'<div class="cell"><div class="tab">notebook cell</div>{src}']
+    for o in cell.get("outputs", []):
+        text = None
+        if o.get("output_type") == "stream":
+            text = o["text"].rstrip()
+        elif "image/png" in o.get("data", {}):
+            counter[0] += 1
+            f = IMG / f"{stem}_out{counter[0]}.png"
+            f.write_bytes(base64.b64decode(o["data"]["image/png"]))
+            parts.append(f'<figure class="plot"><img src="{f.relative_to(BUILD).as_posix()}"></figure>')
+        elif "text/plain" in o.get("data", {}):
+            text = o["data"]["text/plain"].rstrip()
+        if text:
+            parts.append(f'<div class="out"><div class="lbl">OUTPUT</div><pre>{html.escape(text)}</pre></div>')
+    parts.append("</div>")
+    return "\n".join(parts)
+
+
+def chapter_html(path, part_key, counter):
     nb = nbformat.read(path, as_version=4)
-    out = []
-    for cell in nb.cells:
+    out, meta = [], None
+    for i, cell in enumerate(nb.cells):
         if cell.cell_type == "markdown":
-            if cell.source.startswith("## Contents"):
+            src = cell.source
+            if src.startswith("## Contents"):
                 continue
             images = {}
             for name, data in cell.get("attachments", {}).items():
-                file = IMG / f"{path.stem}_{name}"
-                file.write_bytes(base64.b64decode(data["image/png"]))
-                images[name] = file.as_posix()
-            out.append(clean_markdown(cell.source, images))
+                f = IMG / f"{path.stem}_{name}"
+                f.write_bytes(base64.b64decode(data["image/png"]))
+                images[name] = f.relative_to(BUILD).as_posix()
+            if i == 0:
+                first, _, rest = src.partition("\n")
+                m = re.match(r"# Chapter (\S+): (.+?)(?: \((.+)\))?$", first.strip())
+                num, title, sub = m.group(1), m.group(2), m.group(3) or ""
+                rest = re.sub(r"\*\*Part .*\| \*What Broke Next.*\n", "", rest)
+                out.append(f'<section class="chapter part-{part_key}"><div class="opener">'
+                           f'<div class="label">Part {part_key} &middot; Chapter</div>'
+                           f'<div class="num">{num}</div><h1>{html.escape(title)}</h1>'
+                           f'<div class="subtitle">{html.escape(sub)}</div></div>{HIDDEN.format("CH-" + num)}')
+                out.append(render_markdown_cell(rest, images))
+                meta = (num, title)
+            else:
+                out.append(render_markdown_cell(src, images))
         elif cell.cell_type == "code":
-            out.append(f"```python\n{cell.source}\n```")
-            for o in cell.get("outputs", []):
-                if o.get("output_type") == "stream":
-                    text = o["text"].rstrip()
-                    if text:
-                        out.append(f"```text\n{text}\n```")
-                elif "image/png" in o.get("data", {}):
-                    counter[0] += 1
-                    file = IMG / f"{path.stem}_output_{counter[0]}.png"
-                    file.write_bytes(base64.b64decode(o["data"]["image/png"]))
-                    out.append(f"![]({file.as_posix()}){{width=80%}}")
-                elif "text/plain" in o.get("data", {}):
-                    out.append(f"```text\n{o['data']['text/plain'].rstrip()}\n```")
-    return "\n\n".join(out)
+            out.append(render_code_cell(cell, path.stem, counter))
+    out.append("</section>")
+    return "\n".join(out), meta
 
 
-def title_pages():
-    return latex(r"""
-\begin{titlepage}
-\centering
-\vspace*{3cm}
-{\sffamily\fontsize{30}{36}\selectfont\bfseries What Broke Next\par}
-\vspace{0.6cm}
-{\sffamily\Large From Patterns to Agents\par}
-\vspace{1.2cm}
-{\large A problem-first journey through Machine Learning, NLP,\\ Generative AI and Agentic AI,
-from zero to production\par}
-\vspace{2cm}
-{\sffamily\LARGE\color{accent} Volume 1: Foundations\par}
-\vfill
-{\Large Rohit Bharti\par}
-\vspace{0.4cm}
-{\large Draft edition 0.1, December 2026\par}
-\vspace{0.3cm}
-{\small\color{gray} Draft for review. Generated from the executed notebooks at\\
-github.com/rbi-international/what-broke-next\par}
-\end{titlepage}
-""")
+# ----------------------------------------------------------------------------- front matter
+def cover():
+    return """
+<div class="cover">
+  <div>
+    <div class="kicker">every idea starts with something that broke...</div>
+    <h1>What Broke Next</h1>
+    <div class="sub">From Patterns to Agents</div>
+    <div class="tag">A problem-first, picture-first journey through Machine Learning, NLP, Generative AI and
+    Agentic AI, from zero to production and interview-ready.</div>
+    <div class="vol">Volume 1 &middot; Foundations</div>
+  </div>
+  <div class="journey"><img src="assets/journey.png"></div>
+  <div>
+    <div class="who">Rohit Bharti</div>
+    <div class="draft">Draft edition 0.1, December 2026. Generated from the executed notebooks at
+    github.com/rbi-international/what-broke-next</div>
+  </div>
+</div>"""
 
 
-HEADER = r"""
-\usepackage{xcolor}
-\definecolor{accent}{HTML}{2563EB}
-\definecolor{storybar}{HTML}{7C3AED}
-\usepackage{fvextra}
-\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\},fontsize=\footnotesize}
-\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere,fontsize=\footnotesize}
-\usepackage{framed}
-\renewenvironment{quote}{\def\FrameCommand{{\color{storybar}\vrule width 3pt}\hspace{10pt}}\MakeFramed{\advance\hsize-\width\FrameRestore}}{\endMakeFramed}
-\usepackage{titlesec}
-\titleformat{\chapter}[display]{\sffamily\bfseries\Huge\color{accent}}{}{0pt}{}
-\titlespacing*{\chapter}{0pt}{-10pt}{30pt}
-\titleformat{\section}{\sffamily\bfseries\Large}{}{0pt}{}
-\titleformat{\subsection}{\sffamily\bfseries\large}{}{0pt}{}
-\titleformat{\subsubsection}{\sffamily\bfseries\normalsize}{}{0pt}{}
-\titleformat{\part}[display]{\centering\sffamily\bfseries\Huge\color{accent}}{}{0pt}{}
-\usepackage{fancyhdr}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[LE]{\sffamily\small What Broke Next, Volume 1 (draft)}
-\fancyhead[RO]{\sffamily\small\nouppercase{\leftmark}}
-\fancyfoot[C]{\sffamily\small\thepage}
-\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
-\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\sffamily\small\thepage}\renewcommand{\headrulewidth}{0pt}}
-\setlength{\emergencystretch}{3em}
-\usepackage{etoolbox}
-\AtBeginEnvironment{longtable}{\small}
-"""
+def legend():
+    samples = [
+        ("hint", "Hint", "A shortcut or memory aid."),
+        ("remember", "Remember", "The one idea to keep from a section."),
+        ("watch", "Watch out", "A common mistake or trap."),
+        ("try", "Try it", "A one-minute exercise, with its answer."),
+        ("connect", "Connects to", "Where this idea returns later in the book."),
+        ("goals", "You will learn", "The goals of the chapter."),
+        ("myth", "Myth", "A wrong belief many people hold."),
+        ("fact", "Fact", "What is actually true."),
+    ]
+    boxes = "".join(f'<div class="box {c}"><div class="head">{h}</div><p>{t}</p></div>' for c, h, t in samples)
+    return (f'<h2>The boxes you will meet</h2><div class="legend">{boxes}</div>'
+            '<div class="pen">Handwritten notes like this one are a teacher\'s comments in the margin.</div>')
+
+
+def toc(entries):
+    rows = ['<section class="front toc page-break"><h1>Contents</h1>']
+    for kind, label, title, page, part in entries:
+        if kind == "part":
+            rows.append(f'<div class="part-row part-{part}">Part {label} &middot; {html.escape(title)}'
+                        f'<span style="float:right">{page}</span></div>')
+        else:
+            rows.append(f'<div class="row part-{part}"><span class="num">{label}</span>'
+                        f'<span class="title">{html.escape(title)}</span><span class="pg">{page}</span></div>')
+    rows.append("</section>")
+    return "\n".join(rows)
+
+
+def front_section(title, file):
+    text = (BOOK / "frontmatter" / file).read_text(encoding="utf-8")
+    body = render_markdown_cell(text, {})
+    if file == "05_how_to_use.md":
+        body += legend()
+    return (f'<section class="front page-break"><h1>{title}</h1>{HIDDEN.format("FM-" + title)}'
+            f"{body}</section>")
+
+
+def part_page(part, chapters):
+    items = "".join(f"<li><b>{num}</b>&nbsp;&nbsp;{html.escape(t)}</li>" for num, t in chapters)
+    return (f'<section class="part-{part["key"]} page-break"><div class="part-page">'
+            f'<div class="label">Part {part["key"]}</div><h1>{part["title"]}</h1>'
+            f'<div class="sub">{part["sub"]}</div>'
+            f'<div class="problem"><b>💥 What broke:</b> {html.escape(part["problem"])}</div>'
+            f'<ul>{items}</ul>{HIDDEN.format("PART-" + part["key"])}</div></section>')
+
+
+# ----------------------------------------------------------------------------- assemble and print
+def assemble(pages):
+    counter = [0]
+    metas_by_part, blocks_by_part = [], []
+    for part in PARTS:
+        blocks, metas = [], []
+        for nb in sorted(part["dir"].glob("*.ipynb")):
+            block, meta = chapter_html(nb, part["key"], counter)
+            blocks.append(block)
+            metas.append(meta)
+        metas_by_part.append(metas)
+        blocks_by_part.append(blocks)
+
+    entries = [("front", "", t, pages.get(f"FM-{t}", ""), "I") for t, _ in FRONT]
+    for part, metas in zip(PARTS, metas_by_part):
+        entries.append(("part", part["key"], part["title"], pages.get(f"PART-{part['key']}", ""), part["key"]))
+        entries += [("chapter", n, t, pages.get(f"CH-{n}", ""), part["key"]) for n, t in metas]
+    entries.append(("front", "", "References", pages.get("FM-References", ""), "I"))
+
+    read = lambda *p: (BOOK.joinpath(*p)).read_text(encoding="utf-8")  # noqa: E731
+    body = [cover(),
+            f'<section class="front copyright page-break">{render_markdown_cell(read("frontmatter", "01_copyright.md"), {})}</section>',
+            f'<section class="dedication page-break">{md(read("frontmatter", "02_dedication.md"))}</section>',
+            toc(entries)]
+    body += [front_section(t, f) for t, f in FRONT]
+    for part, metas, blocks in zip(PARTS, metas_by_part, blocks_by_part):
+        body.append(part_page(part, metas))
+        body += blocks
+    body.append(f'<section class="front page-break"><h1>References</h1>{HIDDEN.format("FM-References")}'
+                f'{md(read("backmatter", "references.md"))}</section>')
+    body.append(f'<section class="front page-break"><h1>About the author</h1>'
+                f'{md(read("frontmatter", "90_about_author.md"))}</section>')
+
+    code_css = HtmlFormatter(style="one-dark").get_style_defs(".src")
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../tools/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../tools/book_style.css">
+<style>{code_css}</style>
+<script src="../../tools/vendor/katex/katex.min.js"></script>
+<script src="../../tools/vendor/katex/contrib/auto-render.min.js"></script>
+</head><body>
+{"".join(body)}
+<script>
+document.addEventListener("DOMContentLoaded", () => {{
+  renderMathInElement(document.body, {{delimiters: [
+    {{left: "\\\\[", right: "\\\\]", display: true}}, {{left: "\\\\(", right: "\\\\)", display: false}},
+    {{left: "$$", right: "$$", display: true}}], throwOnError: false}});
+  document.fonts.ready.then(() => {{ window.bookReady = true; }});
+}});
+</script></body></html>"""
+
+
+def print_pdf(html_text):
+    from playwright.sync_api import sync_playwright
+
+    page_file = BUILD / "book.html"
+    page_file.write_text(html_text, encoding="utf-8")
+    footer = ('<div style="width:100%;font-family:Inter,sans-serif;font-size:8px;color:#94a3b8;'
+              'padding:0 16mm;display:flex;justify-content:space-between">'
+              '<span>What Broke Next &middot; Volume 1 &middot; draft 0.1</span>'
+              '<span class="pageNumber"></span></div>')
+    with sync_playwright() as p:
+        browser = p.chromium.launch(channel="chrome")
+        page = browser.new_page()
+        page.goto(page_file.as_uri())
+        page.wait_for_function("window.bookReady === true", timeout=120000)
+        page.pdf(path=str(PDF), format="A4", print_background=True, display_header_footer=True,
+                 header_template="<div></div>", footer_template=footer, prefer_css_page_size=True)
+        browser.close()
+
+
+def find_pages():
+    """Locate the hidden @@markers@@ (pdftotext keeps them intact, page by page)."""
+    text = subprocess.run(["pdftotext", str(PDF), "-"], capture_output=True, text=True, check=True).stdout
+    found = {}
+    for i, page in enumerate(text.split("\f"), start=1):
+        for token in re.findall(r"@@([\w.\- ]+?)@@", page):
+            found.setdefault(token, i)
+    return found
 
 
 def build():
@@ -169,47 +429,11 @@ def build():
         shutil.rmtree(BUILD)
     IMG.mkdir(parents=True)
     shutil.copytree(ROOT / "assets", BUILD / "assets")
-
-    parts = [title_pages()]
-    parts.append(latex(r"\frontmatter" + "\n" + r"\thispagestyle{empty}"))
-    parts.append((BOOK / "frontmatter" / "01_copyright.md").read_text(encoding="utf-8"))
-    parts.append(latex(r"\cleardoublepage\thispagestyle{empty}\vspace*{6cm}\begin{center}\itshape"))
-    parts.append((BOOK / "frontmatter" / "02_dedication.md").read_text(encoding="utf-8"))
-    parts.append(latex(r"\end{center}\cleardoublepage\setcounter{tocdepth}{0}\tableofcontents"))
-    for title, file in FRONT:
-        parts.append(f"# {title}\n\n" + separate_lists((BOOK / "frontmatter" / file).read_text(encoding="utf-8")))
-    parts.append(latex(r"\mainmatter"))
-
-    counter = [0]
-    for part_title, part_sub, notebooks in PARTS:
-        parts.append(latex(r"\part{" + part_title + r"\\[0.5em]{\Large\normalfont " + part_sub + "}}"))
-        for nb in notebooks:
-            parts.append(notebook_to_markdown(nb, counter))
-
-    parts.append(latex(r"\backmatter"))
-    parts.append("# References\n\n" + (BOOK / "backmatter" / "references.md").read_text(encoding="utf-8"))
-    parts.append("# About the author\n\n" + (BOOK / "frontmatter" / "90_about_author.md").read_text(encoding="utf-8"))
-
-    source = BUILD / "book.md"
-    source.write_text("\n\n".join(parts), encoding="utf-8")
-    header = BUILD / "header.tex"
-    header.write_text(HEADER, encoding="utf-8")
-
-    pdf = BUILD / "what-broke-next-volume-1-draft.pdf"
-    cmd = [
-        "pandoc", str(source), "-o", str(pdf),
-        "--from", "markdown+tex_math_dollars+pipe_tables+raw_attribute",
-        "--pdf-engine=xelatex", "--top-level-division=chapter", "--toc-depth=1",
-        "--resource-path", str(BUILD), "--include-in-header", str(header),
-        "--highlight-style=tango",
-        "-V", "documentclass=book", "-V", "classoption=oneside",
-        "-V", "geometry:paperwidth=7in,paperheight=10in,margin=0.8in",
-        "-V", "mainfont=TeX Gyre Pagella", "-V", "sansfont=Inter",
-        "-V", "monofont=DejaVu Sans Mono", "-V", "fontsize=11pt",
-        "-V", "linkcolor=accent", "-V", "colorlinks=true",
-    ]
-    subprocess.run(cmd, check=True, cwd=BUILD)
-    print("wrote", pdf.relative_to(ROOT))
+    print_pdf(assemble({}))
+    pages = find_pages()  # the second pass puts real page numbers into the contents
+    print_pdf(assemble(pages))
+    print("wrote", PDF.relative_to(ROOT), "with", len(PdfReader(str(PDF)).pages), "pages;",
+          len(pages), "contents entries located")
 
 
 if __name__ == "__main__":

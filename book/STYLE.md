@@ -1,0 +1,32 @@
+# House style for notebooks and the book
+
+Every chapter is written once, in its notebook. The same Markdown must look good in Jupyter, VS Code
+and GitHub, and is turned into designed panels in the printed book. These markers are the only way
+to create boxes: start a blockquote with the emoji and the bold label shown.
+
+| Marker (first line of a blockquote) | Purpose | Book design |
+| --- | --- | --- |
+| `> 📖 **Story**` | Opening scene. Dialogue lines are written `**Name:** words` | Comic-style speech bubbles with initials |
+| `> 🎯 **You will learn**` | Chapter goals, as a numbered list | Checklist panel on the chapter opener |
+| `> 💡 **Hint:**` | A helpful shortcut or memory aid | Yellow panel |
+| `> 🧠 **Remember:**` | The one idea to keep | Purple key-idea panel |
+| `> ⚠️ **Watch out:**` | A common mistake or trap | Orange warning panel |
+| `> ✍️ **Try it:**` | A 1-minute exercise; the answer follows `*Answer:*` | Green panel, answer printed upside-down style at the end |
+| `> ✏️ text` | A teacher's handwritten note | Red handwriting in the margin |
+| `> 🔗 **Connects to:**` | Where this idea returns later in the book | Blue link panel |
+| `> ❌ **Myth:**` then `> ✅ **Fact:**` | Myth buster | Two-column myth and fact panel |
+| `> 🎤 **Interview**` | Questions as list items `**Q:** ... **A:** ...` | Question and answer cards |
+| `> ⚡ **Revision sheet**` | The whole chapter on one page | Full-page revision card |
+
+Step headings inside a concept are always, in this order and with these emoji:
+`### 👀 See it`, `### 🗣️ In plain words`, `### ✍️ By hand`, `### 🧮 The formula`, `### 💻 Code`.
+
+Section headings: `## 1. 💥 What broke: ...` for the opening problem, `## ⏭️ What broke next` for the bridge.
+
+Rules:
+
+1. A picture with real numbers comes before any symbol.
+2. Every formula is followed by a list of its symbols with their ranges.
+3. At most one handwritten note per section, so it stays special.
+4. No em dashes anywhere. Use commas, parentheses or a new sentence.
+5. Every number in the text must match a code output in the same notebook.

@@ -1,0 +1,8 @@
+# Extra packages to build the designed PDF with tools/build_book.py (not needed for the notebooks).
+# Also needs Google Chrome installed, and: python -m playwright install-deps (Linux only)
+markdown>=3.6
+pymdown-extensions>=10.8
+pygments>=2.18
+pypdf>=4.3
+playwright>=1.45
+nbformat>=5.10

@@ -19,6 +19,10 @@ from matplotlib.patches import FancyBboxPatch  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "cards"
+FONTS = ROOT / "assets" / "fonts"
+for _font in ("Kalam-Regular.ttf", "Kalam-Bold.ttf"):
+    matplotlib.font_manager.fontManager.addfont(str(FONTS / _font))
+PEN = "#e11d48"  # teacher's red pen for handwritten notes
 
 INK, QUIET, RULE = "#1f2933", "#52606d", "#cbd2d9"
 BLUE, BLUE_F = "#2563eb", "#e3ecfd"
@@ -59,6 +63,16 @@ def formula(fig, ax, y, parts, label="Written the way papers write it:", size=15
                     fontweight="bold", va="center")
         bb = t.get_window_extent(renderer=renderer).transformed(ax.transData.inverted())
         x = bb.x1
+
+
+def scribble(ax, x, y, text, rotation=-3, size=17, color=PEN, arrow_to=None, rad=0.25, arrow_from=None):
+    """A handwritten teacher's note, optionally with a curved arrow pointing at something."""
+    ax.text(x, y, text, fontsize=size, color=color, family="Kalam", fontweight="bold",
+            rotation=rotation, va="center", ha="left")
+    if arrow_to is not None:
+        ax.annotate("", xy=arrow_to, xytext=arrow_from or (x - 6, y),
+                    arrowprops=dict(arrowstyle="-|>", color=color, lw=1.8,
+                                    connectionstyle=f"arc3,rad={rad}", mutation_scale=16))
 
 
 def inset(fig, height, x, y, w, h):
@@ -112,6 +126,7 @@ def vector_two_views():
             ha="center", fontsize=11.5, color=QUIET)
     ax.text(830, 574, "A computer treats 3, 768 or 4,096 numbers exactly the same way.",
             ha="center", fontsize=11.5, color=QUIET)
+    scribble(ax, 350, 356, "same Riya, two views!", arrow_to=(245, 222), rad=0.3)
     save(fig, "vector_two_views.png")
 
 
@@ -150,6 +165,7 @@ def norms_grid():
     formula(fig, ax, 600, [
         ("L2 = sqrt(x1^2 + x2^2)", BLUE), ("    ", INK), ("L1 = |x1| + |x2|", ORANGE),
         ("    ", INK), ("Linf = max(|x1|, |x2|)", PURPLE)], size=14)
+    scribble(ax, 460, 520, "the bird wins: 5 is less than 7", size=16, rotation=-2)
     save(fig, "norms_grid.png")
 
 
@@ -182,6 +198,7 @@ def unit_vector():
     ax.text(470, 404, "vectors so they can compare directions with one quick step.", fontsize=12, color=QUIET)
     formula(fig, ax, 525, [("x_hat = ", INK), ("x", INK), (" / ", INK), ("||x||", BLUE),
                            ("      (each number divided by the length)", QUIET)], size=14)
+    scribble(ax, 470, 452, "same direction, length now exactly 1", size=16, rotation=-2)
     save(fig, "unit_vector.png")
 
 
@@ -217,6 +234,8 @@ def dot_product_bill():
         ("a . b = ", INK), ("a1", BLUE), ("x", INK), ("b1", GREEN), (" + ", INK), ("a2", BLUE),
         ("x", INK), ("b2", GREEN), (" + ", INK), ("a3", BLUE), ("x", INK), ("b3", GREEN),
         ("  =  2x60 + 1x150 + 3x50  =  ", INK), ("420", ORANGE)])
+    scribble(ax, 905, 165, "multiply down,\nthen add across", size=15, rotation=-4)
+    scribble(ax, 900, 262, "one number out!", size=15, arrow_to=(1027, 306), rad=-0.3, arrow_from=(1040, 275))
     save(fig, "dot_product_bill.png")
 
 
@@ -254,6 +273,7 @@ def cosine_angles():
     formula(fig, ax, 565, [("cos(a, b) = ", INK), ("a . b", PURPLE), ("  /  ( ", INK),
                            ("||a||", BLUE), (" x ", INK), ("||b||", GREEN), (" )", INK),
                            ("     dot product divided by both lengths", QUIET)], size=14)
+    scribble(ax, 885, 448, "length does not matter!", size=14, rotation=-3)
     save(fig, "cosine_angles.png")
 
 
@@ -299,6 +319,7 @@ def word_count_vectors():
     formula(fig, ax, 580, [("s1 . s2 = 1+1+0+1+0 = 3", PURPLE), ("   ||s1|| = 2   ||s2|| = 1.73", BLUE),
                            ("   cos = 3 / (2 x 1.73) = ", INK), ("0.87", GREEN)],
             label="The s1 vs s2 number, worked by hand:", size=13.5)
+    scribble(ax, 800, 322, "shared words = bigger cosine", size=14, rotation=-2)
     save(fig, "word_count_vectors.png")
 
 
@@ -357,6 +378,7 @@ def matmul_rows_meet_columns():
     formula(fig, ax, 590, [("Y[i, j] = ", INK), ("row i of X", BLUE), ("  .  ", INK),
                            ("column j of W", GREEN), ("      this is all a neural layer does", QUIET)],
             size=14)
+    scribble(ax, 720, 370, "row meets column, every single time!", size=15, rotation=-2)
     save(fig, "matmul_rows_meet_columns.png")
 
 # ------------------------------------------------------------ chapter I.2 cards
@@ -393,6 +415,7 @@ def transpose_flip():
             fontsize=12.5, color=QUIET)
     formula(fig, ax, 485, [("(X.T)[i, j] = X[j, i]", PURPLE),
                            ("      row and column numbers swap places", QUIET)], size=14)
+    scribble(ax, 360, 300, "just tip it on its side!", size=15, rotation=-3)
     save(fig, "transpose_flip.png")
 
 
@@ -429,6 +452,7 @@ def matrix_transforms():
             fontsize=12.5, color=QUIET)
     formula(fig, ax, 525, [("new point = ", INK), ("M", PURPLE), (" @ ", INK), ("old point", QUIET),
                            ("      e.g.  [[2,0],[0,1]] @ [1, 1] = [2, 1]", BLUE)], size=13.5)
+    scribble(ax, 800, 58, "matrices move space!", size=16, rotation=2)
     save(fig, "matrix_transforms.png")
 
 
@@ -460,6 +484,7 @@ def inverse_bills():
     ax.text(660, 468, "rice Rs 60, oil Rs 150", fontsize=14, color=ORANGE, fontweight="bold")
     formula(fig, ax, 590, [("A @ x = b", INK), ("   =>   ", QUIET), ("x = A^-1 @ b", PURPLE),
                            ("      only works if A has an inverse (next card)", QUIET)], size=14)
+    scribble(ax, 40, 525, "check: 2 x 60 + 150 = 270, correct!", size=15, rotation=-1)
     save(fig, "inverse_bills.png")
 
 
@@ -492,6 +517,7 @@ def determinant_area():
     ax.text(750, 472, "points land on the same spot", ha="center", fontsize=11.5, color=ORANGE)
     formula(fig, ax, 525, [("det([[a, b], [c, d]]) = ", INK), ("a x d", BLUE), (" - ", INK),
                            ("b x c", GREEN), ("     e.g.  2x1 - 1x1 = 1", QUIET)], size=14)
+    scribble(ax, 60, 455, "area 0 = no way back", size=15, rotation=-3)
     save(fig, "determinant_area.png")
 
 
@@ -528,6 +554,7 @@ def rank_redundant():
     formula(fig, ax, 565, [("rank(X) = ", INK), ("number of independent columns", PURPLE),
                            (" = number of independent rows", PURPLE), ("   (always equal)", QUIET)],
             size=13.5)
+    scribble(ax, 660, 345, "a copy in disguise!", size=16, rotation=-3)
     save(fig, "rank_redundant.png")
 
 
@@ -565,6 +592,7 @@ def low_rank_table():
     formula(fig, ax, 590, [("rank-r table = ", INK), ("B", BLUE), (" @ ", INK), ("A", GREEN),
                            ("     B is (d x r), A is (r x k), with r much smaller than d and k", QUIET)],
             size=13.5)
+    scribble(ax, 640, 468, "12 numbers rebuild all 36!", size=16, rotation=-2)
     save(fig, "low_rank_table.png")
 
 
@@ -592,6 +620,7 @@ def lora_params():
          PURPLE, PURPLE_F, size=13.5)
     formula(fig, ax, 630, [("W_new = W", INK), (" + ", INK), ("B", BLUE), (" @ ", INK), ("A", GREEN),
                            ("      only B and A are trained", QUIET)], size=14)
+    scribble(ax, 690, 185, "only these two get trained!", size=16, rotation=-3)
     save(fig, "lora_params.png")
 
 
