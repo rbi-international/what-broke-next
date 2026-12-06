@@ -30,3 +30,4 @@ select = ["E", "W", "F", "I", "N", "UP"]
 "*.ipynb" = ["E402", "E501"]
 # Diagram labels are long text strings; splitting them would hurt readability
 "tools/make_diagrams.py" = ["E501"]
+"tools/make_concept_cards.py" = ["E501", "N806"]

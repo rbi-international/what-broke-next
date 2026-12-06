@@ -43,7 +43,7 @@ Every chapter answers four questions:
 | Story | A short scene where the problem appears in real work |
 | What broke | The limitation of the previous method, with an example |
 | Layman, then technical | An everyday analogy, and where the analogy stops being true |
-| Diagram | The idea drawn, embedded in the notebook |
+| See it | A picture-first concept card with real numbers before any symbol, formula colour-matched to the picture |
 | Maths you need | Only the formulas you will use, every symbol explained, one example by hand |
 | Code lab | Runnable cells with expected outputs saved in the notebook |
 | Real-world case and paper corner | One company or open-source case, and the original paper with a link |
@@ -146,7 +146,8 @@ what-broke-next/
 ├── pyproject.toml            project metadata and Ruff settings (PEP 8, line length 88)
 ├── assets/                   diagrams used in the README and notebooks
 ├── tools/
-│   └── make_diagrams.py      regenerates every diagram in assets/
+│   ├── make_diagrams.py      regenerates every diagram in assets/
+│   └── make_concept_cards.py picture-first concept cards in assets/cards/
 ├── part00-workbench/         Part 0 notebooks (0.1 to 0.7)
 ├── part01-maths/             Part I notebooks (maths for AI)
 ├── .vscode/                  shared VS Code settings and recommended extensions
