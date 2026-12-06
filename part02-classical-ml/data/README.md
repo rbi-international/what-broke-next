@@ -27,3 +27,23 @@ Every chapter of Part II uses it, so students follow one problem from the first 
 4. **Unequal branches:** placement rates differ by branch, and CE has far fewer students than CSE.
 5. **A column that only exists after the fact:** `package_lpa` is known only once a student is placed. Using it to
    predict `placed` is cheating (data leakage, Chapter II.11).
+
+# The Palmer penguins dataset
+
+`penguins.csv` holds 344 penguins (342 with all four body measurements) of three species, Adélie, Chinstrap and
+Gentoo, from three islands near Palmer Station, Antarctica, 2007 to 2009. Chapter II.10 uses it as a dataset with a
+known answer (the species) for checking clustering methods.
+
+Data collected by Dr. Kristen Gorman and the Palmer Station Long Term Ecological Research Program. Packaged by
+A. M. Horst, A. P. Hill and K. B. Gorman, *palmerpenguins: Palmer Archipelago (Antarctica) penguin data*, 2020
+(<https://allisonhorst.github.io/palmerpenguins/>). Released under CC0 1.0 (public domain).
+
+| Column | Meaning |
+| --- | --- |
+| `species` | Adelie, Chinstrap or Gentoo |
+| `island` | Biscoe, Dream or Torgersen |
+| `bill_length_mm`, `bill_depth_mm` | Bill (culmen) size in millimetres |
+| `flipper_length_mm` | Flipper length in millimetres |
+| `body_mass_g` | Body mass in grams |
+| `sex`, `year` | Sex (some missing) and year of the study |
+

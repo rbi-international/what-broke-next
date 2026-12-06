@@ -551,5 +551,47 @@
   "II.9",
   "a price attached to a constraint in an optimisation",
   true
+ ],
+ [
+  "k-means",
+  "k-means|KMeans",
+  "II.10",
+  "clustering by moving k centres to the means of their nearest points",
+  true
+ ],
+ [
+  "clustering",
+  "\\bclustering\\b|\\bclusters?\\b",
+  "II.10",
+  "grouping unlabelled points so that similar ones share a group",
+  false
+ ],
+ [
+  "silhouette",
+  "silhouette",
+  "II.10",
+  "how much closer a point is to its own cluster than to the next one",
+  true
+ ],
+ [
+  "DBSCAN",
+  "DBSCAN",
+  "II.10",
+  "density-based clustering that also labels noise",
+  true
+ ],
+ [
+  "PCA",
+  "\\bPCA\\b|principal component",
+  "II.10",
+  "new axes along the directions of greatest variance",
+  true
+ ],
+ [
+  "dendrogram",
+  "dendrogram",
+  "II.10",
+  "the tree of merges in hierarchical clustering",
+  true
  ]
 ]

@@ -136,4 +136,22 @@ References are listed in the order in which they first appear in this volume.
 134. A. Jacot, F. Gabriel and C. Hongler. Neural tangent kernel: convergence and generalization in neural networks. *NeurIPS*, 2018. arXiv:1806.07572
 135. K. Choromanski et al. Rethinking attention with Performers. *ICLR*, 2021. arXiv:2009.14794
 136. I. Guyon. Data mining history: the invention of support vector machines. KDnuggets, July 2016.
+137. S. P. Lloyd. Least squares quantization in PCM. *IEEE Transactions on Information Theory*, 28(2):129 to 137, 1982 (Bell Labs memo, 1957).
+138. J. MacQueen. Some methods for classification and analysis of multivariate observations. *Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability*, 1:281 to 297, 1967.
+139. D. Arthur and S. Vassilvitskii. k-means++: the advantages of careful seeding. *Proceedings of SODA*, 1027 to 1035, 2007.
+140. D. Sculley. Web-scale k-means clustering. *Proceedings of WWW*, 1177 to 1178, 2010.
+141. J. H. Ward. Hierarchical grouping to optimize an objective function. *Journal of the American Statistical Association*, 58(301):236 to 244, 1963.
+142. M. Ester, H.-P. Kriegel, J. Sander and X. Xu. A density-based algorithm for discovering clusters in large spatial databases with noise. *Proceedings of KDD*, 226 to 231, 1996.
+143. P. J. Rousseeuw. Silhouettes: a graphical aid to the interpretation and validation of cluster analysis. *Journal of Computational and Applied Mathematics*, 20:53 to 65, 1987.
+144. W. M. Rand. Objective criteria for the evaluation of clustering methods. *Journal of the American Statistical Association*, 66(336):846 to 850, 1971.
+145. L. Hubert and P. Arabie. Comparing partitions. *Journal of Classification*, 2:193 to 218, 1985.
+146. K. Pearson. On lines and planes of closest fit to systems of points in space. *Philosophical Magazine*, 2(11):559 to 572, 1901.
+147. H. Hotelling. Analysis of a complex of statistical variables into principal components. *Journal of Educational Psychology*, 24:417 to 441, 1933.
+148. R. Agrawal and R. Srikant. Fast algorithms for mining association rules. *Proceedings of VLDB*, 487 to 499, 1994.
+149. L. Sirovich and M. Kirby. Low-dimensional procedure for the characterization of human faces. *Journal of the Optical Society of America A*, 4(3):519 to 524, 1987.
+150. M. Turk and A. Pentland. Eigenfaces for recognition. *Journal of Cognitive Neuroscience*, 3(1):71 to 86, 1991.
+151. A. M. Horst, A. P. Hill and K. B. Gorman. palmerpenguins: Palmer Archipelago (Antarctica) penguin data. 2020. doi:10.5281/zenodo.3960218
+152. L. McInnes, J. Healy and J. Melville. UMAP: uniform manifold approximation and projection for dimension reduction. 2018. arXiv:1802.03426
+153. M. Caron, P. Bojanowski, A. Joulin and M. Douze. Deep clustering for unsupervised learning of visual features. *ECCV*, 2018. arXiv:1807.05520
+154. A. Abbas, K. Tirumala, D. Simig, S. Ganguli and A. S. Morcos. SemDeDup: data-efficient learning at web-scale through semantic deduplication. 2023. arXiv:2303.09540
 

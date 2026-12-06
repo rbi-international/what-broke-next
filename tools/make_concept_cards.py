@@ -2690,6 +2690,147 @@ def svm_timeline():
     save(fig, "svm_timeline.png")
 
 
+def kmeans_card():
+    H = 660
+    fig, ax = card(H, "k-means: assign, move, repeat",
+                   "Five students' CGPA, k = 2, a deliberately poor start at 5 and 6")
+    pts = [5, 6, 7, 9, 10]
+    rounds = [([5, 6], [0, 1, 1, 1, 1]), ([5, 8], [0, 0, 1, 1, 1]), ([5.5, 8.667], [0, 0, 0, 1, 1]), ([6, 9.5], [0, 0, 0, 1, 1])]
+    cols = [ORANGE, GREEN]
+    for r, (cent, lab) in enumerate(rounds):
+        yy = 150 + r * 95
+        ax.plot([120, 1000], [yy, yy], color=RULE, lw=2)
+        ax.text(40, yy + 5, f"round {r}" if r else "start", fontsize=12.5, color=INK, va="center", fontweight="bold")
+        for x, g in zip(pts, lab):
+            px = 120 + (x - 4.5) * 140
+            ax.scatter([px], [yy], s=170, color=cols[g], zorder=3)
+            if r == 0:
+                ax.text(px, yy - 32, str(x), ha="center", fontsize=12, color=INK)
+        for c, col in zip(cent, cols):
+            px = 120 + (c - 4.5) * 140
+            ax.scatter([px], [yy], s=420, marker="x", color=col, lw=3.5, zorder=4)
+            ax.text(px, yy + 34, f"{c:g}", ha="center", fontsize=11, color=col, fontweight="bold")
+    ax.text(40, 545, "1. pick k centres   2. give each student the nearest centre   3. move each centre to its students' mean   4. repeat",
+            fontsize=12.3, color=INK)
+    ax.text(40, 572, "Nobody changes group in the last round, so it stops: groups {5, 6, 7} and {9, 10}, total squared distance 2.5.",
+            fontsize=12.3, color=INK)
+    formula(fig, ax, 640, [("WCSS = ", INK), ("sum over clusters", ORANGE), (" of ", INK), ("sum ||x - centre||^2", GREEN),
+                           ("     each step can only lower it", QUIET)], size=14)
+    scribble(ax, 820, 70, "x = centre, dot = student", size=14, rotation=-2)
+    save(fig, "kmeans_card.png")
+
+
+def linkage_card():
+    H = 640
+    fig, ax = card(H, "Hierarchical clustering: merge the closest, draw the family tree",
+                   "Five points on a line, 1, 2, 5, 7, 12: single and complete linkage merge in the same order at different heights")
+    from scipy.cluster.hierarchy import dendrogram, linkage
+    pts = np.array([[1.0], [2.0], [5.0], [7.0], [12.0]])
+    for k, (meth, col, note) in enumerate([("single", BLUE, "distance between the closest pair"),
+                                           ("complete", PEN, "distance between the farthest pair")]):
+        a = inset(fig, H, 60 + k * 520, 110, 440, 330)
+        dendrogram(linkage(pts, meth), labels=["1", "2", "5", "7", "12"], ax=a, color_threshold=0,
+                   above_threshold_color=col, link_color_func=lambda _k: col)
+        a.set_title(f"{meth} linkage: {note}", fontsize=12, color=INK)
+        a.set_ylabel("merge height")
+        a.grid(alpha=0.25, axis="y")
+    ax.text(40, 500, "Single: {1,2} at 1, {5,7} at 2, both groups at 3, then 12 at 5.   Complete: 1, 2, then 6, then 11.",
+            fontsize=12.3, color=INK)
+    ax.text(40, 527, "Cut the tree at any height to get clusters. Ward linkage merges the pair that raises WCSS the least.",
+            fontsize=12.3, color=INK)
+    formula(fig, ax, 620, [("single: ", INK), ("min d(a, b)", BLUE), ("    complete: ", INK), ("max d(a, b)", PEN),
+                           ("    average: ", INK), ("mean d(a, b)", GREEN)], size=14)
+    scribble(ax, 720, 565, "no k needed in advance", size=15, rotation=-2)
+    save(fig, "linkage_card.png")
+
+
+def dbscan_card():
+    H = 640
+    fig, ax = card(H, "DBSCAN: crowds are clusters, loners are noise",
+                   "eps = 1.5, min_samples = 3 (counting the point itself)")
+    pts = [1, 2, 3, 8, 9, 10, 20]
+    kind = ["border", "core", "border", "border", "core", "border", "noise"]
+    colmap = {"core": GREEN, "border": BLUE, "noise": PEN}
+    ax.plot([80, 1040], [250, 250], color=RULE, lw=2)
+    for x, k in zip(pts, kind):
+        px = 80 + (x - 0.5) * 48
+        if k == "core":
+            ax.add_patch(plt.Circle((px, 250), 1.5 * 48, color=GREEN_F, alpha=0.6, zorder=1))
+        ax.scatter([px], [250], s=260, color=colmap[k], zorder=3)
+        ax.text(px, 205, str(x), ha="center", fontsize=13, color=INK)
+        ax.text(px, 305, k, ha="center", fontsize=11, color=colmap[k], fontweight="bold")
+    rows = ["core: at least 3 points (itself included) within eps.   2 has {1, 2, 3}; 9 has {8, 9, 10}.",
+            "border: not core, but within eps of a core point.   1, 3, 8, 10.",
+            "noise: neither.   20 is alone, so DBSCAN refuses to put it in any cluster.",
+            "clusters grow from core points through their neighbours: {1, 2, 3} and {8, 9, 10}. No k was chosen."]
+    for i, t in enumerate(rows):
+        ax.text(40, 390 + i * 32, t, fontsize=12.3, color=INK)
+    formula(fig, ax, 620, [("core point: ", INK), ("|{ j : d(x, x_j) <= eps }|", GREEN), (" >= min_samples", BLUE)], size=14)
+    scribble(ax, 760, 140, "any shape, plus an outlier list", size=15, rotation=-2)
+    save(fig, "dbscan_card.png")
+
+
+def pca_card():
+    H = 660
+    fig, ax = card(H, "PCA: turn the axes to follow the spread",
+                   "Four students, two centred scores: one new axis keeps 90% of the variance")
+    P = np.array([[-2.0, -1.0], [-1.0, -2.0], [1.0, 2.0], [2.0, 1.0]])
+    a = inset(fig, H, 60, 110, 420, 380)
+    a.scatter(P[:, 0], P[:, 1], s=90, color=INK, zorder=3)
+    t = np.linspace(-3, 3, 10)
+    a.plot(t, t, color=GREEN, lw=2.6, label="PC1: direction (1, 1)/root 2")
+    a.plot(t, -t, color=ORANGE, lw=2, ls="--", label="PC2: direction (1, -1)/root 2")
+    for x, yv in P:
+        m = (x + yv) / 2
+        a.plot([x, m], [yv, m], color=QUIET, lw=1.2, ls=":")
+    a.set_xlim(-3, 3)
+    a.set_ylim(-3, 3)
+    a.set_aspect("equal")
+    a.axhline(0, color=RULE, lw=1)
+    a.axvline(0, color=RULE, lw=1)
+    a.legend(fontsize=9.5, loc="upper left")
+    a.set_title("dotted: each student's shadow on PC1", fontsize=12, color=INK)
+    lines = ["1. centre each feature (mean 0)", "2. covariance matrix:  [[2.5, 2], [2, 2.5]]",
+             "3. its eigenvectors are the new axes", "    eigenvalues 4.5 and 0.5", "4. share of variance: 4.5 / 5 = 90%",
+             "5. keep PC1: one number per student,", "    -2.12, -2.12, 2.12, 2.12"]
+    cell(ax, 540, 120, 500, 340, "", BLUE, BLUE_F)
+    for i, tx in enumerate(lines):
+        ax.text(560, 160 + i * 42, tx, fontsize=12.5, color=INK, family="monospace")
+    formula(fig, ax, 630, [("Sigma w = ", INK), ("lambda", ORANGE), (" w", INK), ("     variance along w = ", QUIET),
+                           ("lambda", ORANGE), ("     keep the largest", QUIET)], size=14)
+    scribble(ax, 600, 520, "same data, better axes", size=15, rotation=-2)
+    save(fig, "pca_card.png")
+
+
+def unsupervised_timeline():
+    H = 720
+    fig, ax = card(H, "From planes of closest fit to clusters of everything", "Where unsupervised learning came from")
+    events = [
+        (1901, "Karl\nPearson", "statistics", "Lines and planes\nof closest fit:\nthe idea of PCA", ORANGE, ORANGE_F),
+        (1933, "Harold\nHotelling", "statistics", "Names principal\ncomponents;\neigenvectors", BLUE, BLUE_F),
+        (1957, "Stuart\nLloyd", "Bell Labs", "k-means for\nsignal coding\n(published 1982)", GREEN, GREEN_F),
+        (1963, "Joe H.\nWard", "statistics", "Hierarchical\nclustering by\nleast increase", PEN, "#fde8ec"),
+        (1996, "Ester, Kriegel,\nSander, Xu", "databases", "DBSCAN: clusters\nof any shape,\nplus noise", PURPLE, PURPLE_F),
+        (2007, "Arthur and\nVassilvitskii", "algorithms", "k-means++: smart\nstarts, proven\nguarantee", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 272, who, ha="center", va="center", fontsize=11.5, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 340, field, ha="center", va="center", fontsize=10.5, color=col, fontweight="bold", style="italic")
+        ax.text(cx, 450, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "None of these needed a single label. They ask what the data looks like on its own: which points",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "belong together, and which few directions carry most of the variation.",
+            fontsize=12.5, color=INK)
+    scribble(ax, 640, 670, "structure first, labels later", size=15, rotation=-2)
+    save(fig, "unsupervised_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -2767,3 +2908,8 @@ if __name__ == "__main__":
     svm_margin_card()
     kernel_card()
     svm_timeline()
+    kmeans_card()
+    linkage_card()
+    dbscan_card()
+    pca_card()
+    unsupervised_timeline()
