@@ -18,7 +18,7 @@ import nbformat
 
 SITE = bb.BOOK / "site"
 REPO_URL = "https://github.com/rbi-international/what-broke-next"
-PDF_URL = REPO_URL + "/releases/latest/download/what-broke-next-volume-1.pdf"
+PDF_URL = "what-broke-next-volume-1.pdf"  # copied into the site by the workflow
 
 
 def slug(num):

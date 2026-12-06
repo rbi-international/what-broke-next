@@ -54,7 +54,7 @@ Every chapter answers four questions:
 ## Read the book
 
 - **Online, one page per chapter:** [rbi-international.github.io/what-broke-next](https://rbi-international.github.io/what-broke-next/)
-- **PDF:** [download the latest draft](https://github.com/rbi-international/what-broke-next/releases/latest/download/what-broke-next-volume-1.pdf), or see all drafts on the [releases page](https://github.com/rbi-international/what-broke-next/releases).
+- **PDF:** [download the latest draft](https://rbi-international.github.io/what-broke-next/what-broke-next-volume-1.pdf), rebuilt with the website.
 
 Both are generated from the executed notebooks in this repository, so they always match the code. The website
 rebuilds itself after every push. To build them yourself: `cd tools && python build_site.py` for the website, and
