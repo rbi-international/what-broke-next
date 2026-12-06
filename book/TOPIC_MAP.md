@@ -116,6 +116,37 @@ fresh for the book; Krish Naik and Sudhanshu Kumar are to be thanked in the ackn
 | II.15 Selection and tuning | Univariate filters (chi-square, mutual information), correlation pruning, tree and permutation importance, grid versus randomised search, Bayesian optimisation (hyperopt), Optuna, genetic search (TPOT, brief), one leak-free pipeline end to end |
 | Time series (home to be fixed) | Forecasting with Prophet (now the `prophet` package), time-series cross-validation |
 
+## Placement of the second notebook (ML A-Z and Lazy Programmer courses)
+
+The author's second handwritten notebook follows Kirill Eremenko and Hadelin de Ponteves's *Machine Learning A-Z* and
+Lazy Programmer's NumPy and *Advanced Computer Vision* courses. It sets the **style target** for the whole book:
+intuition first, a small worked example by hand, the algorithm as numbered steps, a picture, then a few lines of code.
+Topics go where they first become necessary.
+
+| Topic from the notebook | Home |
+| --- | --- |
+| NumPy as linear algebra, vectors 1-D in NumPy, dot product, matrix multiplication shapes, element-wise product, where they are used | I.1, I.2 (already covered; add the "13 places matrices appear" list) |
+| Preprocessing steps, standardisation versus normalisation | II.1, II.13 |
+| Simple, multiple, polynomial regression, OLS assumptions, R squared and adjusted R squared | II.3 (done) |
+| All-in, backward, forward, bidirectional, all-possible-models selection (2^N - 1) | II.15, taught as history with its p-value trap |
+| SVR, epsilon tube, kernel SVM, RBF, sigmoid and polynomial kernels | II.9 |
+| Decision tree and random forest regression | II.7 (done), II.8 |
+| Bayes wrench example, Naive Bayes walkers and drivers | I.5 (Bayes), VI (Naive Bayes) |
+| Confusion matrix, accuracy paradox, CAP curve and its grading | II.6 (CAP to add) |
+| k-means, random initialisation trap, k-means++, WCSS and elbow, hierarchical clustering, linkages, dendrograms | II.10 |
+| Apriori (support, confidence, lift), Eclat | II.10 Going deeper (market baskets) |
+| Multi-armed bandit, regret, UCB, Thompson sampling | I.10 (Thompson, done), V (UCB) |
+| Bag of words, classical versus deep NLP | VI |
+| PCA, LDA, kernel PCA (QDA moves to classifiers) | II.10 |
+| k-fold, grid search, XGBoost, CatBoost | II.2 (done), II.8 |
+| CNN: convolution by hand, ReLU, max pooling, flattening, full connection, softmax and cross-entropy table | IV |
+| VGG, transfer learning ("chop off the head"), fine-tuning, feature-extraction pipeline, greedy layer-wise pre-training | IV |
+| ResNet identity and conv blocks, Inception, 1x1 convolution cost (315M to 88M multiplies), global pooling, numerically stable softmax | IV |
+| Object localisation, sliding windows, R-CNN, SSD, default boxes, RetinaNet, IoU and Jaccard, non-max suppression, Pascal VOC and COCO formats | IV (detection chapter) |
+| Neural style transfer: content loss, Gram matrix style loss, L-BFGS on the input image | IV, X |
+| Class activation maps | IV, and XV explainability |
+| Boltzmann machines (pages still to come) | III history box, X generative models |
+
 ## Learning sources, credits and data
 
 The author learned from these courses, and the book thanks them in the acknowledgements. Nothing is copied: every
@@ -129,6 +160,8 @@ per cell, plain variable names), in the spirit these teachers taught.
 | Jose Portilla, Pierian Data: *TensorFlow 2 with Keras* | Parts III and IV (ANNs, CNNs, RNNs), autoencoders, GANs, deployment |
 | Lazy Programmer: TensorFlow 2 notebooks | Part III and IV first networks (Fashion-MNIST, CIFAR-10), text CNN for spam |
 | *Modern Natural Language Processing* (Udemy) | Part VI, a CNN for sentiment on Sentiment140 |
+| Kirill Eremenko and Hadelin de Ponteves, SuperDataScience: *Machine Learning A-Z* | Part II order, model-building methods, CAP curve, association rules, bandits |
+| Lazy Programmer: *Advanced Computer Vision* and NumPy courses | Part IV architectures, detection, style transfer, CAM |
 | CampusX (Nitish Singh) | Throughout (already credited) |
 
 **Data policy.** Each part keeps a `data/` folder with a README naming every file's origin and licence. Small open
