@@ -16,6 +16,7 @@ to create boxes: start a blockquote with the emoji and the bold label shown.
 | `> 🔗 **Connects to:**` | Where this idea returns later in the book | Blue link panel |
 | `> 🕰️ **Why it came:**` | Who built it, what they were stuck on, and the hurdles on the way. Every chapter has one, near "What broke" | Old-paper panel in a serif font |
 | `> 🎉 **Fun fact:**` | A true, checkable surprise about the topic. Every chapter has at least one | Pink confetti panel |
+| `> 🔬 **Research frontier:**` | Where the idea is still moving: recent papers with links, open problems, how large companies do it at scale. Every chapter has one, before the Myth buster | Dark navy panel |
 | `> ❌ **Myth:**` then `> ✅ **Fact:**` | Myth buster | Two-column myth and fact panel |
 | `> 🤔 **Think**` | Open questions with no single answer, as a numbered list | Confused cartoon with a thought cloud |
 | `> 🎤 **Interview**` | List items `**Q:** ...`, `**A:** ...`, `**Find it:** ...` on separate lines | One card per question: confused cartoon asks, lightbulb cartoon answers, a pointer to the section |
@@ -37,3 +38,12 @@ Rules:
 Interview answers are written the way a well-prepared candidate would say them aloud: first person where natural,
 short sentences, one concrete example or number, no lists inside an answer. Every answer ends with **Find it:**,
 naming the section, card or Going deeper part that teaches it.
+
+## Every chapter must have
+
+A calm 🌅 Opening, a 📖 Story with a real problem and an emotional turn, 🎯 goals, 💥 What broke, a 🕰️ Why it came box
+(who, what they were stuck on, the hurdles), at least one 🎉 Fun fact, picture cards before formulas, a 🔬 Research
+frontier box, a Myth buster, a ⚡ Revision sheet, 🤔 Think questions, a 🎤 Interview corner with Find it pointers, and
+⏭️ What broke next. When an idea has a dramatic origin (as backpropagation does), give it a full "The story behind"
+section with a timeline card and a small code demo of the problem that was stuck. Every fact must be checked against a
+source before it goes in.

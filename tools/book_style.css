@@ -278,3 +278,6 @@ mark { background: #facc15; color: #1e1b4b; padding: 0 0.28em; border-radius: 4p
 .history { background: #fbf6ea; border-color: #d6bf8a; font-family: "Lora", serif; }
 .history::before { content: "🕰️"; } .history .head { color: #8a6d2b; font-family: "Poppins", sans-serif; }
 .history p { line-height: 1.65; }
+.frontier { background: linear-gradient(135deg, #0b1020 0%, #1e1b4b 100%); border-color: #4338ca; color: #e2e8f0; }
+.frontier::before { content: "🔬"; } .frontier .head { color: #67e8f9; }
+.frontier a { color: #7dd3fc; } .frontier strong { color: #ffffff; } .frontier code { background: #1e293b; color: #e2e8f0; }

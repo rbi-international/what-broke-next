@@ -60,6 +60,7 @@ BOXES = [  # (marker at the start of a blockquote, css class, heading shown)
     ("🎯 **You will learn**", "goals", "You will learn"),
     ("🎉 **Fun fact:**", "fun", "Fun fact"),
     ("🕰️ **Why it came:**", "history", "Why it came"),
+    ("🔬 **Research frontier:**", "frontier", "Research frontier"),
 ]
 STEPS = {"👀": "see", "🗣️": "words", "✍️": "hand", "🧮": "formula", "💻": "code"}
 AVATARS = {"Ananya": "#7c3aed", "Kabir": "#0d9488", "Ravi": "#ea580c", "Asha": "#db2777"}
@@ -330,6 +331,7 @@ def legend():
         ("opening", "Opening", "A calm story that starts every chapter. Each sentence teaches one thing."),
         ("history", "Why it came", "The real people, the problem they were stuck on, and the hurdles."),
         ("fun", "Fun fact", "A true story or surprise worth telling a friend."),
+        ("frontier", "Research frontier", "Where the idea is still moving: recent papers and open problems."),
         ("myth", "Myth", "A wrong belief many people hold."),
         ("fact", "Fact", "What is actually true."),
     ]
