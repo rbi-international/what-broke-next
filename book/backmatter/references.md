@@ -36,3 +36,9 @@ References are listed in the order in which they first appear in this volume.
 34. E. Fix and J. L. Hodges. Discriminatory analysis, nonparametric discrimination: consistency properties. USAF School of Aviation Medicine, 1951; reprinted in *International Statistical Review*, 57(3):238 to 247, 1989.
 35. M. Stone. Cross-validatory choice and assessment of statistical predictions. *Journal of the Royal Statistical Society, Series B*, 36(2):111 to 147, 1974.
 36. B. Recht, R. Roelofs, L. Schmidt and V. Shankar. Do ImageNet classifiers generalize to ImageNet? *ICML*, 2019. arXiv:1902.10811
+37. A.-M. Legendre. *Nouvelles méthodes pour la détermination des orbites des comètes*. Paris: F. Didot, 1805. Appendix: Sur la méthode des moindres quarrés.
+38. C. F. Gauss. *Theoria motus corporum coelestium in sectionibus conicis solem ambientium*. Hamburg: Perthes and Besser, 1809.
+39. F. Galton. Regression towards mediocrity in hereditary stature. *Journal of the Anthropological Institute of Great Britain and Ireland*, 15:246 to 263, 1886. doi:10.2307/2841583
+40. G. Alain and Y. Bengio. Understanding intermediate layers using linear classifier probes. 2016. arXiv:1610.01644
+41. K. Park, Y. J. Choe and V. Veitch. The linear representation hypothesis and the geometry of large language models. 2023. arXiv:2311.03658
+42. D. Kahneman. *Thinking, Fast and Slow*. New York: Farrar, Straus and Giroux, 2011.

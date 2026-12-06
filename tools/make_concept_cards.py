@@ -1748,6 +1748,73 @@ def kfold_card():
     save(fig, "kfold_card.png")
 
 
+
+def least_squares_card():
+    H = 620
+    fig, ax = card(H, "Least squares: the line that makes the squares smallest",
+                   "Package against CGPA for 10 placed students. Each square shows one prediction error, squared")
+    rng = np.random.default_rng(5)
+    x = np.sort(rng.uniform(6, 9.5, 10))
+    y = 4.5 + 1.1 * (x - 7) + rng.normal(0, 0.7, 10)
+    b1, b0 = np.polyfit(x, y, 1)
+    ia = inset(fig, H, 60, 100, 520, 420)
+    xs = np.linspace(5.8, 9.7, 50)
+    ia.plot(xs, b0 + b1 * xs, color=GREEN, lw=2.6)
+    for xi, yi in zip(x, y):
+        yh = b0 + b1 * xi
+        side = abs(yi - yh)
+        ia.add_patch(plt.Rectangle((xi, min(yi, yh)), side * 0.55, side, facecolor=ORANGE, alpha=0.25, edgecolor=ORANGE))
+        ia.plot([xi, xi], [yi, yh], color=ORANGE, lw=1.5)
+    ia.scatter(x, y, color=INK, s=30, zorder=3)
+    ia.set_xlabel("CGPA")
+    ia.set_ylabel("package (lakh per year)")
+    ia.set_aspect(0.55)
+    ia.grid(alpha=0.3)
+    sse = np.sum((y - (b0 + b1 * x)) ** 2)
+    ax.text(620, 150, "The green line:", fontsize=13.5, fontweight="bold", color=GREEN)
+    ax.text(620, 182, f"package = {b0:.2f} + {b1:.2f} x CGPA", fontsize=14, family="monospace", color=GREEN, fontweight="bold")
+    ax.text(620, 232, "Orange: each error (actual - predicted),", fontsize=12.8, color=INK)
+    ax.text(620, 256, "drawn as a square of that size.", fontsize=12.8, color=INK)
+    ax.text(620, 296, f"Total area of the squares = {sse:.2f}", fontsize=13.5, family="monospace", color=ORANGE, fontweight="bold")
+    cell(ax, 620, 330, 440, 110, "", PURPLE, PURPLE_F)
+    ax.text(640, 362, "Move or tilt the line in any way and", fontsize=13, color=INK)
+    ax.text(640, 388, "the total area grows. That is what", fontsize=13, color=INK)
+    ax.text(640, 414, "'least squares' means.", fontsize=13, fontweight="bold", color=PURPLE)
+    formula(fig, ax, 590, [("minimise  ", INK), ("sum of ", QUIET), ("(y - ", ORANGE), ("Xw", GREEN), (")^2", ORANGE),
+                           ("     solution: w = (X^T X)^-1 X^T y", PURPLE)], size=14)
+    scribble(ax, 640, 500, "smallest total square = best line!", size=15, rotation=-2)
+    save(fig, "least_squares_card.png")
+
+
+def regression_timeline():
+    H = 720
+    fig, ax = card(H, "A lost planet, a priority fight, and tall parents",
+                   "How the most used formula in statistics was born, and why it is called 'regression'")
+    events = [
+        (1801, "Giuseppe\nPiazzi", "astronomer", "Finds the dwarf\nplanet Ceres, then\nloses it behind\nthe Sun", ORANGE, ORANGE_F),
+        (1801, "Carl Friedrich\nGauss, age 24", "mathematician", "Predicts where Ceres\nwill reappear. It is\nfound there on\n31 December", BLUE, BLUE_F),
+        (1805, "Adrien-Marie\nLegendre", "mathematician", "First to publish\nleast squares, for\nthe orbits of\ncomets", GREEN, GREEN_F),
+        (1809, "Gauss\nagain", "mathematician", "Publishes it and\nsays he used it\nsince 1795. Legendre\nis furious", PEN, "#fde8ec"),
+        (1886, "Francis\nGalton", "polymath", "Tall parents' children\nare tall, but less so:\n'regression towards\nmediocrity'", PURPLE, PURPLE_F),
+        (2020, "Scaling\nlaws", "AI labs", "A straight line on\na log-log plot\nplans billion-dollar\ntraining runs", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 262, who, ha="center", va="center", fontsize=11.5, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 318, field, ha="center", va="center", fontsize=10.8, color=col, fontweight="bold", style="italic")
+        ax.text(cx, 440, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "The method was invented to find planets and comets from a few noisy telescope readings. The name came",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "eighty years later from heights of families, and stuck to the method forever.", fontsize=12.5, color=INK)
+    scribble(ax, 420, 670, "a planet found with a pencil!", size=16, rotation=-1)
+    save(fig, "regression_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -1796,3 +1863,5 @@ if __name__ == "__main__":
     split_three()
     overfit_poly()
     kfold_card()
+    least_squares_card()
+    regression_timeline()
