@@ -624,6 +624,87 @@ def lora_params():
     save(fig, "lora_params.png")
 
 
+# ------------------------------------------------------------ Part 0 cards
+def file_tile(ax, x, y, w, h, name, who, lines, edge, fill, crossed=False):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=10",
+                                lw=1.8, edgecolor=edge, facecolor=fill))
+    ax.add_patch(plt.Polygon([[x + w - 28, y], [x + w, y], [x + w, y + 28]], color="white", zorder=3))
+    ax.plot([x + w - 28, x + w - 28, x + w], [y, y + 28, y + 28], color=edge, lw=1.5, zorder=4)
+    ax.text(x + 14, y + 28, name, fontsize=13.5, fontweight="bold", color=INK, family="monospace")
+    ax.text(x + 14, y + 52, who, fontsize=11, color=edge, fontweight="bold")
+    for i, line in enumerate(lines):
+        ax.text(x + 14, y + 80 + 19 * i, line, fontsize=10.5, color=QUIET, family="monospace")
+    if crossed:
+        ax.plot([x + 8, x + w - 8], [y + 8, y + h - 8], color=PEN, lw=4, alpha=0.85)
+        ax.plot([x + w - 8, x + 8], [y + 8, y + h - 8], color=PEN, lw=4, alpha=0.85)
+
+
+def which_file():
+    H = 600
+    fig, ax = card(H, "Which file records what?",
+                   "Commit the recipe, never the kitchen. Each file answers a different question")
+    tiles = [
+        ("requirements.txt", "for pip", ["numpy>=2.0", "matplotlib>=3.9", "ruff>=0.6"], BLUE, BLUE_F, False),
+        ("pyproject.toml", "the standard project file", ["[project]", "name = \"what-broke-next\"", "[tool.ruff]"], PURPLE, PURPLE_F, False),
+        ("environment.yml", "for conda", ["channels: [conda-forge]", "- python=3.12", "- pip: [-r ...]"], GREEN, GREEN_F, False),
+        ("uv.lock", "exact versions of everything", ["numpy==2.1.3", "pillow==11.0.0", "... every package"], ORANGE, ORANGE_F, False),
+        ("package.json", "JavaScript only!", ["\"dependencies\": {", "  \"react\": \"^19\"", "}"], QUIET, GREY_F, False),
+        (".venv/", "the installed environment", ["hundreds of MB", "machine specific", "rebuild it instead"], PEN, "#fff1f2", True),
+    ]
+    for i, (name, who, lines, edge, fill, crossed) in enumerate(tiles):
+        x = 40 + (i % 3) * 345
+        y = 105 + (i // 3) * 200
+        file_tile(ax, x, y, 315, 170, name, who, lines, edge, fill, crossed)
+    scribble(ax, 720, 530, "recipe, not kitchen!", size=18, rotation=-3)
+    ax.text(40, 530, "Green light: commit the first four.  Red cross: never commit .venv/", fontsize=12.5,
+            color=QUIET)
+    save(fig, "which_file.png")
+
+
+def red_pen_review():
+    H = 640
+    fig, ax = card(H, "A code review in red pen: what PEP 8 asks for",
+                   "Left: what Ananya submitted, marked by the reviewer. Right: the version that was approved")
+    messy = ["import os, sys", "import numpy as np", "def TrainModel( LearningRate,epochs ):",
+             "    if LearningRate == None :", "        LearningRate=0.01", "    try:",
+             "        result = LearningRate*epochs", "    except:", "        result = 0",
+             "    return result", "class data_loader:", "    pass"]
+    clean = ['"""Toy training helpers."""', "", "DEFAULT_LR = 0.01", "", "",
+             "def train_model(learning_rate, epochs):", "    if learning_rate is None:",
+             "        learning_rate = DEFAULT_LR", "    return learning_rate * epochs", "", "",
+             "class DataLoader:", '    """Placeholder."""']
+    ax.add_patch(FancyBboxPatch((40, 100), 640, 440, boxstyle="round,pad=0,rounding_size=12", lw=1.8,
+                                edgecolor=ORANGE, facecolor="#fffbf5"))
+    ax.add_patch(FancyBboxPatch((700, 100), 360, 440, boxstyle="round,pad=0,rounding_size=12", lw=1.8,
+                                edgecolor=GREEN, facecolor="#f6fef8"))
+    ax.text(60, 128, "Before", fontsize=14, fontweight="bold", color=ORANGE)
+    ax.text(716, 128, "After", fontsize=14, fontweight="bold", color=GREEN)
+    cw, x0, y0 = 10.3, 60, 168
+    for i, line in enumerate(messy):
+        ax.text(x0, y0 + 28 * i, line, fontsize=11.5, family="monospace", color=INK)
+    for i, line in enumerate(clean):
+        ax.text(716, y0 + 28 * i, line, fontsize=9.8, family="monospace", color=INK)
+
+    def mark_box(row, c0, c1):
+        ax.add_patch(plt.Rectangle((x0 + c0 * cw - 4, y0 + 28 * row - 17), (c1 - c0) * cw + 8, 24,
+                                   fill=False, ec=PEN, lw=2.2))
+
+    def mark_line(row, c0, c1):
+        ax.plot([x0 + c0 * cw, x0 + c1 * cw], [y0 + 28 * row + 6] * 2, color=PEN, lw=2.6)
+
+    mark_box(0, 0, 14)
+    mark_box(2, 4, 14)
+    mark_line(3, 20, 27)
+    mark_box(7, 4, 11)
+    mark_box(10, 6, 17)
+    for row, note in [(0, "one import per line!"), (2, "snake_case names!"),
+                      (3, "use:  is None"), (7, "which error? name it!"), (10, "CapWords for classes")]:
+        scribble(ax, 470, y0 + 28 * row - 6, note, size=13, rotation=-2)
+    scribble(ax, 890, 262, "approved!", size=20, rotation=-6, color=GREEN)
+    ax.text(40, 590, "Ruff fixes the spacing and imports automatically. Names and error types need a human decision.",
+            fontsize=12.5, color=QUIET)
+    save(fig, "red_pen_review.png")
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -639,3 +720,5 @@ if __name__ == "__main__":
     rank_redundant()
     low_rank_table()
     lora_params()
+    which_file()
+    red_pen_review()

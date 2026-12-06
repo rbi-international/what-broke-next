@@ -18,6 +18,9 @@ from matplotlib.patches import FancyBboxPatch  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets"
+for _font in ("Kalam-Regular.ttf", "Kalam-Bold.ttf"):
+    matplotlib.font_manager.fontManager.addfont(str(ROOT / "assets" / "fonts" / _font))
+PEN = "#e11d48"
 
 INK = "#1f2933"
 QUIET = "#52606d"
@@ -106,6 +109,12 @@ def arrow(ax, x1, y1, x2, y2, label="", color=EDGE, label_dy=-10, rad=0.0):
         )
 
 
+def scribble(ax, x, y, text, size=17, rotation=-3):
+    """A teacher's handwritten note in red pen."""
+    ax.text(x, y, text, fontsize=size, color=PEN, family="Kalam", fontweight="bold",
+            rotation=rotation, va="center", ha="left")
+
+
 def title(ax, text, sub=""):
     ax.text(30, 34, text, fontsize=16, fontweight="bold", color=INK, va="center")
     if sub:
@@ -168,6 +177,7 @@ def git_three_areas():
         family="monospace",
         fontweight="bold",
     )
+    scribble(ax, 760, 64, "4 places, 3 commands!")
     save(fig, "git_three_areas.png")
 
 
@@ -241,6 +251,7 @@ def git_branching():
         fontweight="bold",
     )
     ax.text(860, main_y + 56, "merge commit", ha="center", fontsize=10, color=PURPLE)
+    scribble(ax, 50, 300, "a branch is just a sticky label")
     save(fig, "git_branching.png")
 
 
@@ -309,6 +320,7 @@ def merge_vs_rebase():
         fontsize=11,
         color=ORANGE,
     )
+    scribble(ax, 600, 296, "rebase only YOUR commits!", size=16)
     save(fig, "merge_vs_rebase.png")
 
 
@@ -350,11 +362,12 @@ def team_workflow():
         fontsize=10.5,
         color=ORANGE,
     )
+    scribble(ax, 300, 242, "never push straight to main!", size=16, rotation=-2)
     save(fig, "team_workflow.png")
 
 
 def conda_envs():
-    fig, ax = canvas(1100, 400)
+    fig, ax = canvas(1100, 440)
     title(
         ax,
         "One laptop, many isolated Python environments",
@@ -417,6 +430,7 @@ def conda_envs():
         family="monospace",
         fontweight="bold",
     )
+    scribble(ax, 50, 408, "base is for conda only. Never install projects there!", size=16, rotation=-1)
     save(fig, "conda_envs.png")
 
 
@@ -514,6 +528,7 @@ def vscode_layout():
     ax.text(x0 + 30, y0 + h - 20, "5. Status bar:  branch name   |   errors and warnings   |   "
             "Python interpreter   |   line, column",
             fontsize=10.5, color=INK, va="center", family="monospace")
+    scribble(ax, 420, 250, "you will live here", size=20)
     save(fig, "vscode_layout.png")
 
 
@@ -538,6 +553,7 @@ def three_pythons():
     ax.text(550, 420, "Check: run  import sys; print(sys.executable)  in each one. "
             "All three paths should end in envs/what-broke-next.",
             ha="center", fontsize=11, color=INK)
+    scribble(ax, 740, 345, "all three must match!", size=17)
     save(fig, "vscode_three_pythons.png")
 
 
