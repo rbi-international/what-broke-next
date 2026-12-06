@@ -3,10 +3,10 @@ name: Publish the online book
 # Builds one web page per chapter from the executed notebooks and publishes it with GitHub Pages.
 # Online only: the PDF is not published while the book is a draft.
 
-# Switched off while the repository is private (GitHub Pages needs a public repository on the free plan).
-# To publish again: make the repository public, then run this workflow by hand from the Actions tab,
-# or put back the "push: branches: [main]" trigger.
+# Runs on every push to main, and can also be started by hand from the Actions tab.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
