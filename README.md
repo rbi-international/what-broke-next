@@ -1,11 +1,16 @@
 <div align="center">
 
-# What Broke Next: From Patterns to Agents
+<a href="https://rbi-international.github.io/what-broke-next/"><img src="assets/readme/banner.png" alt="What Broke Next: From Patterns to Agents" width="100%"></a>
 
-**A free, problem-first journey through Machine Learning, NLP, Generative AI and Agentic AI,
+**A free, problem-first, picture-first journey through Machine Learning, NLP, Generative AI and Agentic AI,
 from zero to production and interview-ready.**
 
+<a href="https://rbi-international.github.io/what-broke-next/"><img src="https://img.shields.io/badge/📖%20Read%20the%20book%20online-4338ca?style=for-the-badge" alt="Read the book online"></a>
+&nbsp;
+<a href="https://rbi-international.github.io/what-broke-next/what-broke-next-volume-1.pdf"><img src="https://img.shields.io/badge/⬇%20Download%20the%20PDF-facc15?style=for-the-badge&labelColor=facc15&color=facc15" alt="Download the PDF"></a>
+
 [![Check notebooks](https://github.com/rbi-international/what-broke-next/actions/workflows/notebooks.yml/badge.svg)](https://github.com/rbi-international/what-broke-next/actions/workflows/notebooks.yml)
+[![Publish the online book](https://github.com/rbi-international/what-broke-next/actions/workflows/pages.yml/badge.svg)](https://github.com/rbi-international/what-broke-next/actions/workflows/pages.yml)
 ![Python](https://img.shields.io/badge/python-3.12-blue)
 ![Code licence](https://img.shields.io/badge/code-MIT-green)
 ![Content licence](https://img.shields.io/badge/content-CC%20BY--NC--SA%204.0-lightgrey)
@@ -13,6 +18,42 @@ from zero to production and interview-ready.**
 </div>
 
 ---
+
+## A look inside
+
+**Read it on the web, chapter by chapter.** A left index on every page, Previous and Next buttons, and it works on a phone.
+
+<table>
+<tr>
+<td width="72%"><a href="https://rbi-international.github.io/what-broke-next/"><img src="assets/readme/site_desktop.png" alt="A chapter page of the online book"></a></td>
+<td width="28%"><a href="https://rbi-international.github.io/what-broke-next/"><img src="assets/readme/site_mobile.png" alt="The online book on a phone"></a></td>
+</tr>
+</table>
+
+**Or read the designed PDF.** Every chapter opens with a calm story, then a chat between the characters, then the idea
+picture-first. It ends with a revision sheet, a "think about it" box and an interview corner where every answer
+says where in the chapter to find it.
+
+<a href="https://rbi-international.github.io/what-broke-next/what-broke-next-volume-1.pdf"><img src="assets/readme/pdf_front.png" alt="Front pages of the PDF: cover, dedication and contents"></a>
+
+<a href="https://rbi-international.github.io/what-broke-next/what-broke-next-volume-1.pdf"><img src="assets/readme/pdf_inside.png" alt="Inside a chapter: opening story, chat, revision sheet and interview corner"></a>
+
+**Every idea gets a picture card with real numbers before any symbol**, with a teacher's red-pen notes.
+
+<table>
+<tr>
+<td><img src="assets/cards/dot_product_bill.png" alt="Dot product as a shopping bill"></td>
+<td><img src="assets/cards/cosine_angles.png" alt="Cosine similarity as an angle"></td>
+</tr>
+<tr>
+<td><img src="assets/cards/lora_params.png" alt="LoRA trains two thin strips"></td>
+<td><img src="assets/cards/rank1_layers.png" alt="A photo rebuilt from SVD layers"></td>
+</tr>
+<tr>
+<td><img src="assets/cards/svd_steps.png" alt="SVD as rotate, stretch, rotate"></td>
+<td><img src="assets/cards/red_pen_review.png" alt="A PEP 8 code review in red pen"></td>
+</tr>
+</table>
 
 ## Why this book exists
 
@@ -53,12 +94,15 @@ Every chapter answers four questions:
 
 ## Read the book
 
-- **Online, one page per chapter:** [rbi-international.github.io/what-broke-next](https://rbi-international.github.io/what-broke-next/)
-- **PDF:** [download the latest draft](https://rbi-international.github.io/what-broke-next/what-broke-next-volume-1.pdf), rebuilt with the website.
+| | Where | Notes |
+| --- | --- | --- |
+| 🌐 | **[Online, one page per chapter](https://rbi-international.github.io/what-broke-next/)** | Left index, works on phones, rebuilt after every push |
+| 📕 | **[PDF, Volume 1 (draft)](https://rbi-international.github.io/what-broke-next/what-broke-next-volume-1.pdf)** | The designed book, rebuilt with the website |
+| 💻 | **The notebooks in this repository** | Run every example yourself: start with [Part 0](part00-workbench/) |
 
-Both are generated from the executed notebooks in this repository, so they always match the code. The website
-rebuilds itself after every push. To build them yourself: `cd tools && python build_site.py` for the website, and
-`python tools/build_book.py` for the PDF (see `book/requirements-book.txt`).
+Both the website and the PDF are generated from the executed notebooks, so they always match the code. To build them
+yourself: `cd tools && python build_site.py` for the website, and `python tools/build_book.py` for the PDF (see
+`book/requirements-book.txt`).
 
 ## Book map
 
