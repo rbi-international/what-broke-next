@@ -91,7 +91,7 @@ they teach well; its slips are corrected in the book.
 | One-versus-rest and one-versus-one | II.4 Going deeper 1 | Added |
 | Confusion matrix, the 100-person virus example, accuracy paradox, precision, recall, F1, ROC from WW2 radar, AUC | II.6 | Added |
 | k-NN: Minkowski, Manhattan, Euclidean, Chebyshev, ties, grid search for k, pipelines | II.1, II.2 | Added |
-| Decision trees: entropy, Gini, information gain (hostel example), pruning | II.7 | Next |
+| Decision trees: entropy, Gini, information gain (hostel example), pruning | II.7 | Written |
 | Bagging, random forests, boosting (AdaBoost, gradient boosting, XGBoost) | II.8 | Planned |
 | SVM: hyperplanes, maximal margin, soft margin with slack and C, kernels as feature maps, dot-product form $f(x) = \beta_0 + \sum_{i \in S}\alpha_i\langle x, x_i\rangle$, Cortes and Vapnik 1995 | II.9 | Planned |
 | k-means (inertia, elbow, k-means++ by Arthur and Vassilvitskii 2007, mini-batch by Sculley 2010), hierarchical clustering and dendrograms, DBSCAN (Ester et al. 1996), cluster validation (Rand, Jaccard, purity, entropy, silhouette) | II.10 | Planned |

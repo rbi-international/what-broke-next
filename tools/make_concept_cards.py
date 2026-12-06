@@ -2360,6 +2360,114 @@ def metrics_timeline():
     scribble(ax, 430, 670, "hits, misses and false alarms", size=16, rotation=-1)
     save(fig, "metrics_timeline.png")
 
+def tree_rule_card():
+    H = 660
+    fig, ax = card(H, "A tree asks one question at a time",
+                   "Mrs. Kaur's rule as a tree (left) and as boxes on the CGPA-internships map (right)")
+    # the tree, drawn by hand
+    nodes = {"root": (180, 110, "CGPA > 8 ?"), "intern": (90, 230, "internships >= 2 ?"),
+             "cg65": (190, 350, "CGPA > 6.5 ?")}
+    for key, (x, y, t) in nodes.items():
+        cell(ax, x, y, 200, 56, t, BLUE, BLUE_F, size=13.5)
+    leaves = [(380, 230, "safe", GREEN, GREEN_F), (20, 350, "not safe", PEN, "#fde8ec"),
+              (110, 470, "not safe", PEN, "#fde8ec"), (300, 470, "safe", GREEN, GREEN_F)]
+    for x, y, t, e, f in leaves:
+        cell(ax, x, y, 120, 50, t, e, f, size=13.5)
+    edges = [((330, 166), (440, 230), "yes"), ((230, 166), (190, 230), "no"),
+             ((150, 286), (80, 350), "no"), ((230, 286), (290, 350), "yes"),
+             ((240, 406), (170, 470), "no"), ((330, 406), (360, 470), "yes")]
+    for (x0, y0), (x1, y1), lab in edges:
+        ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.6))
+        ax.text((x0 + x1) / 2 + 6, (y0 + y1) / 2, lab, fontsize=11.5, color=QUIET, fontweight="bold")
+    # the map
+    rng = np.random.default_rng(7)
+    cg = rng.uniform(5, 10, 260)
+    it = rng.integers(0, 4, 260) + rng.uniform(-0.2, 0.2, 260)
+    safe = (cg > 8) | ((cg > 6.5) & (np.round(it) >= 2))
+    a = inset(fig, H, 600, 110, 450, 420)
+    a.add_patch(plt.Rectangle((8, -0.5), 2, 4, color=GREEN, alpha=0.12))
+    a.add_patch(plt.Rectangle((6.5, 1.5), 1.5, 2, color=GREEN, alpha=0.12))
+    a.scatter(cg[safe], it[safe], s=16, color=GREEN, label="safe")
+    a.scatter(cg[~safe], it[~safe], s=16, color=PEN, label="not safe")
+    a.plot([5, 10], [3.6, -0.9], color=ORANGE, lw=2.4, ls="--", label="one straight line")
+    a.set_xlim(5, 10)
+    a.set_ylim(-1.2, 3.5)
+    a.set_xlabel("CGPA")
+    a.set_ylabel("internships")
+    a.legend(fontsize=10, loc="lower center", ncol=3)
+    a.grid(alpha=0.3)
+    formula(fig, ax, 630, [("safe = ", INK), ("(CGPA > 8)", GREEN), (" OR ", PURPLE), ("(CGPA > 6.5", BLUE),
+                           (" AND ", PURPLE), ("internships >= 2)", BLUE)], label="Written as a rule:", size=14)
+    scribble(ax, 40, 560, "boxes, not one line", size=15, rotation=-3)
+    save(fig, "tree_rule_card.png")
+
+
+def impurity_card():
+    H = 640
+    fig, ax = card(H, "How mixed is a group? Three answers",
+                   "Impurity of a two-class group against the share p of one class. All are 0 when pure, largest at 50:50")
+    a = inset(fig, H, 60, 100, 560, 400)
+    pp = np.linspace(0, 1, 401)
+    ent = -(np.where(pp > 0, pp * np.log2(np.clip(pp, 1e-12, 1)), 0)
+            + np.where(pp < 1, (1 - pp) * np.log2(np.clip(1 - pp, 1e-12, 1)), 0))
+    a.plot(pp, ent, color=PURPLE, lw=2.8, label="entropy (bits)")
+    a.plot(pp, 2 * pp * (1 - pp), color=BLUE, lw=2.8, label="Gini = 1 - p^2 - (1-p)^2")
+    a.plot(pp, np.minimum(pp, 1 - pp), color=ORANGE, lw=2.4, ls="--", label="error = min(p, 1-p)")
+    p0 = 8 / 13
+    a.scatter([p0], [2 * p0 * (1 - p0)], s=60, color=BLUE, zorder=3)
+    a.annotate("hostel root, 8 of 13:\nGini 0.473", (p0, 0.473), (0.7, 0.6), fontsize=11, color=BLUE,
+               arrowprops=dict(arrowstyle="->", color=BLUE))
+    a.set_xlabel("p, share of one class in the group")
+    a.set_ylabel("impurity")
+    a.legend(fontsize=10.5, loc="upper left")
+    a.grid(alpha=0.3)
+    cell(ax, 660, 120, 400, 110, "", BLUE, BLUE_F)
+    ax.text(680, 152, "Gini: pick two students at random.", fontsize=12.5, color=INK)
+    ax.text(680, 180, "How often do their labels differ?", fontsize=12.5, color=INK)
+    ax.text(680, 208, "(Corrado Gini, 1912)", fontsize=12, color=BLUE, fontweight="bold")
+    cell(ax, 660, 250, 400, 110, "", PURPLE, PURPLE_F)
+    ax.text(680, 282, "Entropy: how many yes-or-no", fontsize=12.5, color=INK)
+    ax.text(680, 310, "questions to learn the label?", fontsize=12.5, color=INK)
+    ax.text(680, 338, "(Shannon, 1948; Chapter I.6)", fontsize=12, color=PURPLE, fontweight="bold")
+    cell(ax, 660, 380, 400, 110, "", ORANGE, ORANGE_F)
+    ax.text(680, 412, "Error: too flat to choose between", fontsize=12.5, color=INK)
+    ax.text(680, 440, "splits, so it is used for pruning,", fontsize=12.5, color=INK)
+    ax.text(680, 468, "not for growing.", fontsize=12.5, color=ORANGE, fontweight="bold")
+    formula(fig, ax, 610, [("Gini = 1 - ", BLUE), ("sum p_k^2", BLUE), ("      entropy = - ", PURPLE),
+                           ("sum p_k log2 p_k", PURPLE)], size=14)
+    scribble(ax, 640, 535, "a split is good if the children are purer", size=14, rotation=-2)
+    save(fig, "impurity_card.png")
+
+
+def trees_timeline():
+    H = 720
+    fig, ax = card(H, "From a survey office to every spreadsheet of tables",
+                   "Where decision trees came from")
+    events = [
+        (1912, "Corrado\nGini", "statistics", "A measure of how\nmixed a set of\ncategories is", ORANGE, ORANGE_F),
+        (1963, "Morgan and\nSonquist", "survey research", "AID: split survey\ndata again and\nagain, the first\nregression tree", BLUE, BLUE_F),
+        (1984, "Breiman, Friedman,\nOlshen, Stone", "statistics", "CART: binary\nsplits, Gini, and\npruning by cost-\ncomplexity", GREEN, GREEN_F),
+        (1986, "J. R.\nQuinlan", "machine learning", "ID3: entropy and\ninformation gain;\nC4.5 followed\nin 1993", PEN, "#fde8ec"),
+        (2001, "Leo\nBreiman", "statistics", "Random forests:\nmany trees vote\n(Chapter II.8)", PURPLE, PURPLE_F),
+        (2022, "Grinsztajn,\nOyallon, Varoquaux", "benchmarks", "Tree ensembles still\nbeat deep nets on\nmedium-sized\ntables", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 262, who, ha="center", va="center", fontsize=11, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 322, field, ha="center", va="center", fontsize=10.5, color=col, fontweight="bold", style="italic")
+        ax.text(cx, 445, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "Statisticians and computer scientists invented trees separately, with different impurity measures,",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "and met in the middle: scikit-learn's trees are CART, but accept Quinlan's entropy as an option.",
+            fontsize=12.5, color=INK)
+    scribble(ax, 640, 670, "sixty years old, still winning on tables", size=15, rotation=-2)
+    save(fig, "trees_timeline.png")
+
 
 if __name__ == "__main__":
     vector_two_views()
@@ -2428,3 +2536,6 @@ if __name__ == "__main__":
     confusion_card()
     threshold_card()
     metrics_timeline()
+    tree_rule_card()
+    impurity_card()
+    trees_timeline()

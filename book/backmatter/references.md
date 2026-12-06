@@ -98,3 +98,12 @@ References are listed in the order in which they first appear in this volume.
 96. M. Chen et al. Evaluating large language models trained on code. 2021. arXiv:2107.03374
 97. L. Zheng et al. Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. *NeurIPS*, 2023. arXiv:2306.05685
 98. P. Christen, D. J. Hand and N. Kirielle. A review of the F-measure: its history, properties, criticism, and alternatives. *ACM Computing Surveys*, 56(3), 2024.
+99. J. N. Morgan and J. A. Sonquist. Problems in the analysis of survey data, and a proposal. *Journal of the American Statistical Association*, 58(302):415 to 434, 1963.
+100. L. Breiman, J. H. Friedman, R. A. Olshen and C. J. Stone. *Classification and Regression Trees*. Wadsworth, 1984.
+101. J. R. Quinlan. Induction of decision trees. *Machine Learning*, 1(1):81 to 106, 1986.
+102. J. R. Quinlan. *C4.5: Programs for Machine Learning*. Morgan Kaufmann, 1993.
+103. C. Gini. *Variabilità e Mutabilità*. Bologna: C. Cuppini, 1912. English translation of the second part: L. Ceriani and P. Verme, Gini on mutability, *METRON*, 82(3):269 to 292, 2024.
+104. X. Hu, C. Rudin and M. Seltzer. Optimal sparse decision trees. *NeurIPS*, 2019. arXiv:1904.12847
+105. L. Grinsztajn, E. Oyallon and G. Varoquaux. Why do tree-based models still outperform deep learning on typical tabular data? *NeurIPS Datasets and Benchmarks*, 2022. arXiv:2207.08815
+106. N. Hollmann et al. Accurate predictions on small data with a tabular foundation model. *Nature*, 637:319 to 326, 2025.
+107. L. Breiman. Random forests. *Machine Learning*, 45(1):5 to 32, 2001.
