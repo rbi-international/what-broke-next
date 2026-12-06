@@ -16,7 +16,8 @@ SciPy and scikit-learn.
 | II.3 | [Linear regression](03_linear_regression.ipynb) | k-NN predicts no numbers and gives no formula | Least squares, the normal equation (derived by hand), coefficients, MAE, RMSE, R², residuals | SciPy `linalg.lstsq`, `LinearRegression` |
 | II.4 | [Logistic regression](04_logistic_regression.ipynb) | A straight line predicts "placed" as 1.58 or -0.37 | Sigmoid and log-odds, log loss and its gradient (derived by hand), odds ratios, decision boundary, calibration | `LogisticRegression`, `calibration_curve`, `make_pipeline` |
 | II.5 | [Regularisation: ridge and lasso](05_regularisation_ridge_lasso.ipynb) | 94 features and 200 students: 100% on training, 64% on new students | L2 and L1 penalties (both derived), ridge and ISTA from scratch, why L1 gives zeros, bias-variance (derived), weight decay | `Ridge`, `Lasso`, `LogisticRegression(C=...)`, `GridSearchCV` |
-| II.6 | Evaluation metrics | Accuracy hides which mistakes a model makes | Coming next | `classification_report`, `roc_auc_score` |
+| II.6 | [Evaluation metrics: precision, recall, F1, ROC](06_evaluation_metrics.ipynb) | 93% accuracy on dream offers, when saying "no" to everyone scores 91% | Confusion matrix, base-rate effect, F1, AUC as a probability, cost-optimal threshold (all derived), PR curves, bootstrap CIs for metrics, pass@k, ranking metrics | `confusion_matrix`, `roc_auc_score`, `average_precision_score`, `precision_recall_curve` |
+| II.7 | Decision trees | A straight boundary cannot say "or" and "and" | Coming next | `DecisionTreeClassifier`, `export_text` |
 | II.4 | Logistic regression | Regression outputs 1.3 for "placed" | Planned | `LogisticRegression` |
 | II.5 | Regularisation and cross-validation | Fifty features make the model memorise | Planned | `Ridge`, `Lasso` |
 | II.6 | Metrics beyond accuracy | "Always no" scores 95% on a rare class | Planned | `sklearn.metrics` |

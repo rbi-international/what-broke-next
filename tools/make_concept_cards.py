@@ -2260,6 +2260,107 @@ def regularisation_timeline():
     save(fig, "regularisation_timeline.png")
 
 
+
+def confusion_card():
+    H = 640
+    fig, ax = card(H, "The confusion matrix: four kinds of answer, not one",
+                   "1,200 students; the model flags 'at risk' (not placed) when P(at risk) is 0.5 or more")
+    cells_ = [(0, 0, "True negative", "458", "safe, called safe", GREEN, GREEN_F),
+              (0, 1, "False positive", "150", "safe, but flagged:\nan extra mock interview", ORANGE, ORANGE_F),
+              (1, 0, "False negative", "148", "at risk, but missed:\nthe costly mistake", PEN, "#fde8ec"),
+              (1, 1, "True positive", "444", "at risk, and caught", BLUE, BLUE_F)]
+    ox, oy, w, h = 170, 140, 240, 170
+    ax.text(ox + w, 112, "model says", ha="center", fontsize=13, color=QUIET, fontweight="bold")
+    ax.text(ox + w / 2, 132, "safe", ha="center", fontsize=12, color=INK)
+    ax.text(ox + 1.5 * w, 132, "at risk", ha="center", fontsize=12, color=INK)
+    ax.text(60, oy + h, "truth", ha="center", fontsize=13, color=QUIET, fontweight="bold", rotation=90)
+    ax.text(122, oy + h / 2, "safe", ha="center", va="center", fontsize=12, color=INK)
+    ax.text(122, oy + 1.5 * h, "at risk", ha="center", va="center", fontsize=12, color=INK)
+    for r, c, name, num, desc, col, fill in cells_:
+        x, y = ox + c * w, oy + r * h
+        cell(ax, x + 4, y + 4, w - 8, h - 8, "", col, fill)
+        ax.text(x + w / 2, y + 40, name, ha="center", fontsize=13, fontweight="bold", color=col)
+        ax.text(x + w / 2, y + 85, num, ha="center", fontsize=26, fontweight="bold", color=INK)
+        ax.text(x + w / 2, y + 130, desc, ha="center", va="center", fontsize=10.8, color=INK, linespacing=1.3)
+    ax.text(680, 170, "Precision = 444 / 594 = 0.75", fontsize=13.5, family="monospace", color=BLUE, fontweight="bold")
+    ax.text(680, 198, "of the students we flag, how many need help", fontsize=11.5, color=QUIET)
+    ax.text(680, 250, "Recall = 444 / 592 = 0.75", fontsize=13.5, family="monospace", color=PEN, fontweight="bold")
+    ax.text(680, 278, "of the students who need help, how many we flag", fontsize=11.5, color=QUIET)
+    ax.text(680, 330, "Accuracy = 902 / 1200 = 0.75", fontsize=13.5, family="monospace", color=INK, fontweight="bold")
+    ax.text(680, 358, "treats both mistakes as equally bad", fontsize=11.5, color=QUIET)
+    cell(ax, 670, 400, 380, 90, "", PURPLE, PURPLE_F)
+    ax.text(690, 435, "Mrs. Kaur cares most about the", fontsize=12.8, color=INK)
+    ax.text(690, 462, "148 missed students: recall.", fontsize=12.8, color=PURPLE, fontweight="bold")
+    formula(fig, ax, 600, [("precision = TP / (TP + FP)", BLUE), ("      ", INK), ("recall = TP / (TP + FN)", PEN)], size=14)
+    scribble(ax, 760, 540, "which mistake hurts more?", size=15, rotation=-2)
+    save(fig, "confusion_card.png")
+
+
+def threshold_card():
+    H = 640
+    fig, ax = card(H, "Move the threshold, trade one mistake for the other",
+                   "Scores of safe and at-risk students overlap. Wherever the line goes, someone is on the wrong side")
+    rng = np.random.default_rng(4)
+    safe = rng.normal(-1.0, 1.0, 4000)
+    risk = rng.normal(1.0, 1.0, 4000)
+    a = inset(fig, H, 60, 100, 660, 400)
+    bins = np.linspace(-4.5, 4.5, 60)
+    a.hist(safe, bins=bins, color=GREEN, alpha=0.5, label="safe students")
+    a.hist(risk, bins=bins, color=PEN, alpha=0.5, label="at-risk students")
+    for t, col, lab in [(0.0, INK, "threshold 0.5"), (-0.9, PURPLE, "lower threshold")]:
+        a.axvline(t, color=col, lw=2.5, ls="-" if t == 0 else "--")
+        a.text(t + 0.08 if t == 0 else t - 2.5, 262, lab, color=col, fontsize=11, fontweight="bold")
+    a.set_xlabel("model score (log-odds of 'at risk')")
+    a.set_ylabel("students")
+    a.legend(fontsize=10.5, loc="upper left")
+    a.set_ylim(0, 280)
+    a.grid(alpha=0.3)
+    for t, y0, col in [(0.0, 150, INK), (-0.9, 300, PURPLE)]:
+        rec = np.mean(risk >= t)
+        prec = np.sum(risk >= t) / (np.sum(risk >= t) + np.sum(safe >= t))
+        ax.text(760, y0, "threshold 0.5" if t == 0 else "lower threshold", fontsize=13, color=col, fontweight="bold")
+        ax.text(760, y0 + 30, f"recall {rec:.2f}   precision {prec:.2f}", fontsize=13, family="monospace", color=col)
+    cell(ax, 750, 380, 340, 110, "", BLUE, BLUE_F)
+    ax.text(770, 415, "Lower the line: catch more at-risk", fontsize=12.5, color=INK)
+    ax.text(770, 442, "students, but flag more safe ones.", fontsize=12.5, color=INK)
+    ax.text(770, 469, "No line removes both mistakes.", fontsize=12.5, color=BLUE, fontweight="bold")
+    formula(fig, ax, 600, [("best threshold on P(at risk) = ", INK), ("cost of a false alarm", ORANGE), (" / (", INK),
+                           ("false alarm", ORANGE), (" + ", INK), ("miss", PEN), (")", INK)], size=13.5)
+    scribble(ax, 780, 548, "the threshold is a business decision", size=14, rotation=-2)
+    save(fig, "threshold_card.png")
+
+
+def metrics_timeline():
+    H = 720
+    fig, ax = card(H, "From radar screens to library catalogues to code benchmarks",
+                   "Where the metrics of this chapter were born")
+    events = [
+        (1941, "Pearl\nHarbor", "radar", "A radar blip of\nincoming planes is\ndismissed as\nfriendly bombers", ORANGE, ORANGE_F),
+        (1954, "Peterson,\nBirdsall, Fox", "signal detection", "The 'receiver\noperating\ncharacteristic'\ncurve", BLUE, BLUE_F),
+        (1955, "Kent and\ncolleagues", "information\nscientists", "Measure search\nby 'relevance' and\nby what fraction\nis found", GREEN, GREEN_F),
+        (1979, "C. J. van\nRijsbergen", "information\nretrieval", "Combines precision\nand recall into one\nmeasure: the\nF-score", PEN, "#fde8ec"),
+        (1982, "Hanley and\nMcNeil", "radiologists", "The area under the\nROC curve, read as\na probability", PURPLE, PURPLE_F),
+        (2021, "pass@k", "code models", "Was any of k\ngenerated programs\ncorrect? An\nunbiased estimate", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 262, who, ha="center", va="center", fontsize=11.5, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 322, field, ha="center", va="center", fontsize=10.5, color=col, fontweight="bold", style="italic",
+                linespacing=1.1)
+        ax.text(cx, 445, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "Every field that had to make yes-or-no calls under uncertainty reinvented the same four boxes, and",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "each named them differently: hits and false alarms, sensitivity and specificity, precision and recall.",
+            fontsize=12.5, color=INK)
+    scribble(ax, 430, 670, "hits, misses and false alarms", size=16, rotation=-1)
+    save(fig, "metrics_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -2324,3 +2425,6 @@ if __name__ == "__main__":
     penalty_shapes()
     bias_variance_card()
     regularisation_timeline()
+    confusion_card()
+    threshold_card()
+    metrics_timeline()

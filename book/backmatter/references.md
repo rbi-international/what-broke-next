@@ -90,3 +90,11 @@ References are listed in the order in which they first appear in this volume.
 88. P. Nakkiran et al. Deep double descent: where bigger models and more data hurt. *ICLR*, 2020. arXiv:1912.02292
 89. A. Power, Y. Burda, H. Edwards, I. Babuschkin and V. Misra. Grokking: generalization beyond overfitting on small algorithmic datasets. 2022. arXiv:2201.02177
 90. Y. Koren, R. Bell and C. Volinsky. Matrix factorization techniques for recommender systems. *IEEE Computer*, 42(8):30 to 37, 2009.
+91. W. Peterson, T. Birdsall and W. Fox. The theory of signal detectability. *Transactions of the IRE Professional Group on Information Theory*, 4(4):171 to 212, 1954.
+92. A. Kent, M. M. Berry, F. U. Luehrs and J. W. Perry. Machine literature searching VIII. Operational criteria for designing information retrieval systems. *American Documentation*, 6(2):93 to 101, 1955.
+93. C. J. van Rijsbergen. *Information Retrieval*. 2nd edition. London: Butterworths, 1979.
+94. J. A. Hanley and B. J. McNeil. The meaning and use of the area under a receiver operating characteristic (ROC) curve. *Radiology*, 143(1):29 to 36, 1982.
+95. G. Gigerenzer, W. Gaissmaier, E. Kurz-Milcke, L. M. Schwartz and S. Woloshin. Helping doctors and patients make sense of health statistics. *Psychological Science in the Public Interest*, 8(2):53 to 96, 2007.
+96. M. Chen et al. Evaluating large language models trained on code. 2021. arXiv:2107.03374
+97. L. Zheng et al. Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. *NeurIPS*, 2023. arXiv:2306.05685
+98. P. Christen, D. J. Hand and N. Kirielle. A review of the F-measure: its history, properties, criticism, and alternatives. *ACM Computing Surveys*, 56(3), 2024.
