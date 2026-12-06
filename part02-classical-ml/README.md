@@ -15,7 +15,8 @@ SciPy and scikit-learn.
 | II.2 | [Training, testing and overfitting](02_training_testing_overfitting.ipynb) | k = 1 scores 100% on seen data and fails on new students; choosing on the test set inflates it | Three-way splits, cross-validation, grid search, learning curves, leakage | `cross_val_score`, `GridSearchCV`, `learning_curve` |
 | II.3 | [Linear regression](03_linear_regression.ipynb) | k-NN predicts no numbers and gives no formula | Least squares, the normal equation (derived by hand), coefficients, MAE, RMSE, R², residuals | SciPy `linalg.lstsq`, `LinearRegression` |
 | II.4 | [Logistic regression](04_logistic_regression.ipynb) | A straight line predicts "placed" as 1.58 or -0.37 | Sigmoid and log-odds, log loss and its gradient (derived by hand), odds ratios, decision boundary, calibration | `LogisticRegression`, `calibration_curve`, `make_pipeline` |
-| II.5 | Regularisation | Hundreds of features make the weights grow wild | Coming next | `Ridge`, `Lasso`, `C` |
+| II.5 | [Regularisation: ridge and lasso](05_regularisation_ridge_lasso.ipynb) | 94 features and 200 students: 100% on training, 64% on new students | L2 and L1 penalties (both derived), ridge and ISTA from scratch, why L1 gives zeros, bias-variance (derived), weight decay | `Ridge`, `Lasso`, `LogisticRegression(C=...)`, `GridSearchCV` |
+| II.6 | Evaluation metrics | Accuracy hides which mistakes a model makes | Coming next | `classification_report`, `roc_auc_score` |
 | II.4 | Logistic regression | Regression outputs 1.3 for "placed" | Planned | `LogisticRegression` |
 | II.5 | Regularisation and cross-validation | Fifty features make the model memorise | Planned | `Ridge`, `Lasso` |
 | II.6 | Metrics beyond accuracy | "Always no" scores 95% on a rare class | Planned | `sklearn.metrics` |

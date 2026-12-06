@@ -2164,6 +2164,102 @@ def bayes_history_timeline():
     save(fig, "bayes_history_timeline.png")
 
 
+
+def penalty_shapes():
+    H = 690
+    fig, ax = card(H, "Why L1 makes weights exactly zero and L2 only makes them small",
+                   "Two weights. Ellipses: equal loss. Shaded: the weights the penalty allows. The answer is where they first touch")
+    w1, w2 = np.meshgrid(np.linspace(-1.5, 2.5, 300), np.linspace(-1.5, 2.5, 300))
+    loss = 2.2 * (w1 - 1.6) ** 2 + 0.9 * (w2 - 0.9) ** 2 + 1.0 * (w1 - 1.6) * (w2 - 0.9)
+    for k, (title, col, fill) in enumerate([("L2 (ridge): a circle", BLUE, BLUE_F), ("L1 (lasso): a diamond", ORANGE, ORANGE_F)]):
+        a = inset(fig, H, 60 + k * 540, 130, 440, 370)
+        a.contour(w1, w2, loss, levels=[0.15, 0.6, 1.3, 2.3, 3.6], colors=QUIET, linewidths=1)
+        a.scatter([1.6], [0.9], color=INK, s=40, zorder=4)
+        a.text(1.68, 0.98, "no penalty", fontsize=10.5, color=INK)
+        if k == 0:
+            a.add_patch(plt.Circle((0, 0), 1.0, color=col, alpha=0.25))
+            a.scatter([0.913], [0.408], color=col, s=80, zorder=5)
+            a.text(0.35, -0.35, "touches at (0.91, 0.41):\nboth weights small,\nneither zero", fontsize=10.5, color=col, fontweight="bold")
+        else:
+            a.add_patch(plt.Polygon([[1.2, 0], [0, 1.2], [-1.2, 0], [0, -1.2]], color=col, alpha=0.25))
+            a.scatter([1.2], [0.0], color=col, s=80, zorder=5)
+            a.text(0.3, -0.75, "touches at a corner:\nw2 = 0 exactly", fontsize=10.5, color=col, fontweight="bold")
+        a.axhline(0, color=RULE, lw=1)
+        a.axvline(0, color=RULE, lw=1)
+        a.set_xlim(-1.5, 2.5)
+        a.set_ylim(-1.5, 2.5)
+        a.set_aspect("equal")
+        a.set_xlabel("w1")
+        a.set_ylabel("w2")
+        a.set_title(title, fontsize=13, color=col, fontweight="bold")
+    formula(fig, ax, 600, [("loss ", INK), ("+ lambda x sum w^2", BLUE), ("    or    ", QUIET), ("loss ", INK),
+                           ("+ lambda x sum |w|", ORANGE)], size=14)
+    scribble(ax, 600, 668, "corners stick out, so they get hit first!", size=15, rotation=-1)
+    save(fig, "penalty_shapes.png")
+
+
+def bias_variance_card():
+    H = 620
+    fig, ax = card(H, "Bias and variance: the price of being too free or too strict",
+                   "Ridge regression on 60 students at a time, repeated 300 times; error split into its two parts")
+    alphas = np.array([0.01, 1, 10, 30, 100, 300])
+    bias2 = np.array([0.093, 0.094, 0.238, 0.507, 1.011, 1.538])
+    var = np.array([4.629, 2.505, 0.813, 0.415, 0.165, 0.079])
+    a = inset(fig, H, 60, 100, 640, 400)
+    a.plot(alphas, var, "-o", color=PEN, lw=2.4, label="variance (wobble between training sets)")
+    a.plot(alphas, bias2, "-o", color=BLUE, lw=2.4, label="bias squared (systematic miss)")
+    a.plot(alphas, bias2 + var, "-o", color=INK, lw=3, label="total error")
+    a.set_xscale("log")
+    a.set_xlabel("penalty strength lambda (log scale)")
+    a.set_ylabel("squared error (lakh squared)")
+    a.axvspan(15, 60, color=GREEN, alpha=0.12)
+    a.text(16, 3.4, "sweet\nspot", color=GREEN, fontsize=12, fontweight="bold")
+    a.legend(fontsize=10, loc="upper right")
+    a.grid(alpha=0.3)
+    cell(ax, 740, 140, 350, 150, "", PEN, "#fde8ec")
+    ax.text(760, 175, "Small lambda: free weights.", fontsize=12.8, color=INK, fontweight="bold")
+    ax.text(760, 203, "Each training set gives a very", fontsize=12.5, color=INK)
+    ax.text(760, 228, "different model: high variance.", fontsize=12.5, color=INK)
+    cell(ax, 740, 320, 350, 150, "", BLUE, BLUE_F)
+    ax.text(760, 355, "Large lambda: weights pinned", fontsize=12.8, color=INK, fontweight="bold")
+    ax.text(760, 383, "near zero. Stable, but wrong", fontsize=12.5, color=INK)
+    ax.text(760, 408, "in the same way: high bias.", fontsize=12.5, color=INK)
+    formula(fig, ax, 590, [("expected error = ", INK), ("bias^2", BLUE), (" + ", INK), ("variance", PEN),
+                           (" + noise", QUIET)], size=14.5)
+    scribble(ax, 760, 520, "regularisation buys stability", size=15, rotation=-2)
+    save(fig, "bias_variance_card.png")
+
+
+def regularisation_timeline():
+    H = 720
+    fig, ax = card(H, "Taming wild weights: from Moscow to modern LLM training",
+                   "The same idea, a small penalty for complexity, invented again and again")
+    events = [
+        (1943, "Andrey\nTikhonov", "mathematician", "Stabilises unsolvable\n'ill-posed' equations\nby preferring\nsmall solutions", ORANGE, ORANGE_F),
+        (1970, "Hoerl and\nKennard", "industrial\nstatisticians", "Ridge regression:\nadd a ridge to the\ndiagonal, fix\ncollinearity", BLUE, BLUE_F),
+        (1991, "Krogh and\nHertz", "physicists", "Weight decay makes\nneural networks\ngeneralise\nbetter", GREEN, GREEN_F),
+        (1996, "Robert\nTibshirani", "statistician", "The lasso: the\nabsolute-value\npenalty selects\nfeatures", PEN, "#fde8ec"),
+        (2012, "Hinton's\ngroup", "deep learning", "Dropout: switch\noff random neurons\nwhile training", PURPLE, PURPLE_F),
+        (2017, "Loshchilov\nand Hutter", "AdamW", "Decoupled weight\ndecay, now in\nalmost every LLM\ntraining run", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 262, who, ha="center", va="center", fontsize=11.5, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 322, field, ha="center", va="center", fontsize=10.5, color=col, fontweight="bold", style="italic",
+                linespacing=1.1)
+        ax.text(cx, 445, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "A mathematician's trick for unstable equations became the default setting of logistic regression in",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "scikit-learn and of every large language model's optimiser.", fontsize=12.5, color=INK)
+    scribble(ax, 420, 670, "one tiny penalty, five inventions", size=16, rotation=-1)
+    save(fig, "regularisation_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -2225,3 +2321,6 @@ if __name__ == "__main__":
     bayes_update_card()
     distribution_zoo()
     bayes_history_timeline()
+    penalty_shapes()
+    bias_variance_card()
+    regularisation_timeline()

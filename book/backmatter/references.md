@@ -80,3 +80,13 @@ References are listed in the order in which they first appear in this volume.
 78. S. M. Xie, A. Raghunathan, P. Liang and T. Ma. An explanation of in-context learning as implicit Bayesian inference. *ICLR*, 2022. arXiv:2111.02080
 79. J. Ho, A. Jain and P. Abbeel. Denoising diffusion probabilistic models. *NeurIPS*, 2020. arXiv:2006.11239
 80. J. Cohen. *Statistical Power Analysis for the Behavioral Sciences*. 2nd edition. Hillsdale, NJ: Lawrence Erlbaum, 1988.
+81. A. N. Tikhonov. On the stability of inverse problems. *Doklady Akademii Nauk SSSR*, 39(5):195 to 198, 1943.
+82. A. E. Hoerl and R. W. Kennard. Ridge regression: biased estimation for nonorthogonal problems. *Technometrics*, 12(1):55 to 67, 1970.
+83. A. Krogh and J. A. Hertz. A simple weight decay can improve generalization. *NeurIPS*, 1991.
+84. R. Tibshirani. Regression shrinkage and selection via the lasso. *Journal of the Royal Statistical Society, Series B*, 58(1):267 to 288, 1996.
+85. H. Zou and T. Hastie. Regularization and variable selection via the elastic net. *Journal of the Royal Statistical Society, Series B*, 67(2):301 to 320, 2005.
+86. G. E. Hinton, N. Srivastava, A. Krizhevsky, I. Sutskever and R. R. Salakhutdinov. Improving neural networks by preventing co-adaptation of feature detectors. 2012. arXiv:1207.0580
+87. I. Loshchilov and F. Hutter. Decoupled weight decay regularization. *ICLR*, 2019. arXiv:1711.05101
+88. P. Nakkiran et al. Deep double descent: where bigger models and more data hurt. *ICLR*, 2020. arXiv:1912.02292
+89. A. Power, Y. Burda, H. Edwards, I. Babuschkin and V. Misra. Grokking: generalization beyond overfitting on small algorithmic datasets. 2022. arXiv:2201.02177
+90. Y. Koren, R. Bell and C. Volinsky. Matrix factorization techniques for recommender systems. *IEEE Computer*, 42(8):30 to 37, 2009.
