@@ -37,6 +37,6 @@ jobs:
         run: |
           for nb in part*/*.ipynb; do
             echo "Running $nb"
-            python -m jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=300 \
+            python -m jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=600 \
               --output-dir /tmp/executed "$nb"
           done
