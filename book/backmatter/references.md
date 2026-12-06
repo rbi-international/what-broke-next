@@ -1,0 +1,13 @@
+References are listed in the order in which they first appear in this volume.
+
+1. Python Software Foundation. *PEP 8: Style Guide for Python Code*. peps.python.org/pep-0008/
+2. Python Software Foundation. *PEP 257: Docstring Conventions*. peps.python.org/pep-0257/
+3. Python Software Foundation. *PEP 484: Type Hints*. peps.python.org/pep-0484/
+4. Python Software Foundation. *PEP 621: Storing project metadata in pyproject.toml*. peps.python.org/pep-0621/
+5. Anaconda, Inc. *Terms of Service*. anaconda.com/legal
+6. Astral. *Ruff documentation*. docs.astral.sh/ruff/
+7. G. Salton, A. Wong and C. S. Yang. A vector space model for automatic indexing. *Communications of the ACM*, 18(11):613 to 620, 1975. doi:10.1145/361219.361220
+8. P. Covington, J. Adams and E. Sargin. Deep neural networks for YouTube recommendations. *Proceedings of the 10th ACM Conference on Recommender Systems (RecSys)*, 2016.
+9. A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, L. Kaiser and I. Polosukhin. Attention is all you need. *Advances in Neural Information Processing Systems 30*, 2017. arXiv:1706.03762
+10. E. J. Hu, Y. Shen, P. Wallis, Z. Allen-Zhu, Y. Li, S. Wang, L. Wang and W. Chen. LoRA: Low-rank adaptation of large language models. arXiv:2106.09685, 2021.
+11. T. Dettmers, A. Pagnoni, A. Holtzman and L. Zettlemoyer. QLoRA: Efficient finetuning of quantized LLMs. arXiv:2305.14314, 2023.
