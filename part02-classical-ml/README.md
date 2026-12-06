@@ -1,0 +1,28 @@
+# Part II. Pattern Classification and Classical Machine Learning
+
+**Driving problem:** hand-written rules break on every case their author did not imagine, and a model that is perfect
+on the data it has seen can fail on the data it has not.
+
+The whole part follows **one problem**: predicting which students will be placed, on an invented but realistic dataset
+of 1,200 students ([data/README.md](data/README.md)). Every model is built **from scratch in NumPy first**, then with
+scikit-learn, and the two must agree. This is also where the scientific Python libraries arrive: pandas, Matplotlib,
+SciPy and scikit-learn.
+
+| # | Notebook | What broke | What fixes it | Libraries introduced |
+| --- | --- | --- | --- | --- |
+| II.0 | [The data toolkit](00_data_toolkit_pandas_sklearn.ipynb) | Spreadsheets break when sorted and cannot be re-run | pandas, cleaning in code, plots, the scikit-learn pattern, a baseline | pandas, Matplotlib, scikit-learn |
+| II.1 | [The pattern problem and k-NN](01_pattern_problem_knn.ipynb) | Hand-written rules fail on students nobody imagined | Learning from examples: k-nearest neighbours, feature scaling, pipelines | `KNeighborsClassifier`, `StandardScaler`, `Pipeline` |
+| II.2 | Training, testing and overfitting | k = 1 scores 100% on seen data and fails on new students | Coming next | `cross_val_score`, `GridSearchCV` |
+| II.3 | Linear regression | k-NN is slow and gives no formula | Planned | SciPy, `LinearRegression` |
+| II.4 | Logistic regression | Regression outputs 1.3 for "placed" | Planned | `LogisticRegression` |
+| II.5 | Regularisation and cross-validation | Fifty features make the model memorise | Planned | `Ridge`, `Lasso` |
+| II.6 | Metrics beyond accuracy | "Always no" scores 95% on a rare class | Planned | `sklearn.metrics` |
+| II.7 | Decision trees | The placement officer asks "why?" | Planned | `DecisionTreeClassifier` |
+| II.8 | Ensembles: forests and boosting | One tree flips with every new batch | Planned | `RandomForestClassifier`, gradient boosting |
+| II.9 | SVMs and kernels | Many lines separate the classes; which is safest? | Planned | `SVC` |
+| II.10 | Unsupervised learning | The new batch has no labels | Planned | `KMeans`, `PCA` |
+| II.11 | Real data: features, pipelines, leakage | Missing values, text columns and a leaking column | Planned | `ColumnTransformer` |
+
+Recommended companions (free): J. VanderPlas, *Python Data Science Handbook*, 2nd edition; G. James, D. Witten,
+T. Hastie, R. Tibshirani and J. Taylor, *An Introduction to Statistical Learning with Applications in Python* (ISLP);
+the scikit-learn user guide.

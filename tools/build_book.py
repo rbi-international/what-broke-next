@@ -44,6 +44,13 @@ PARTS = [
                    "matrices, derivatives and probabilities. Without them, every later formula is unreadable.",
         "dir": ROOT / "part01-maths",
     },
+    {
+        "key": "II", "title": "Pattern Classification and Classical Machine Learning",
+        "sub": "One placement dataset, from a hand-written rule to a full project (chapters released so far)",
+        "problem": "Hand-written rules break on every case their author did not imagine, and a model that is perfect "
+                   "on the data it has seen can fail on the data it has not.",
+        "dir": ROOT / "part02-classical-ml",
+    },
 ]
 
 FRONT = [("Preface", "03_preface.md"), ("Acknowledgements", "04_acknowledgements.md"),

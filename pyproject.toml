@@ -27,9 +27,10 @@ select = ["E", "W", "F", "I", "N", "UP"]
 
 [tool.ruff.lint.per-file-ignores]
 # Teaching notebooks keep long explanatory lines and import inside the cell where an idea is introduced
-"*.ipynb" = ["E402", "E501"]
+"*.ipynb" = ["E402", "E501", "N803", "N806"]  # X for a data matrix is the ML convention
 # Diagram labels are long text strings; splitting them would hurt readability
 "tools/make_diagrams.py" = ["E501"]
 "tools/make_concept_cards.py" = ["E501", "N806"]
 "tools/build_book.py" = ["E501"]
 "tools/build_site.py" = ["E501"]
+"tools/make_placement_data.py" = ["E501"]

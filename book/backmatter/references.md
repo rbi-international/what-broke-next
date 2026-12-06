@@ -29,3 +29,8 @@ References are listed in the order in which they first appear in this volume.
 27. I. Loshchilov and F. Hutter. Decoupled weight decay regularization. *ICLR*, 2019. arXiv:1711.05101
 28. H. Robbins and S. Monro. A stochastic approximation method. *Annals of Mathematical Statistics*, 22(3):400 to 407, 1951.
 29. T. B. Brown et al. Language models are few-shot learners. *NeurIPS*, 2020. arXiv:2005.14165
+30. W. McKinney. Data structures for statistical computing in Python. *Proceedings of the 9th Python in Science Conference*, 56 to 61, 2010.
+31. F. Pedregosa et al. Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research*, 12:2825 to 2830, 2011.
+32. C. R. Harris et al. Array programming with NumPy. *Nature*, 585:357 to 362, 2020.
+33. T. Cover and P. Hart. Nearest neighbor pattern classification. *IEEE Transactions on Information Theory*, 13(1):21 to 27, 1967.
+34. E. Fix and J. L. Hodges. Discriminatory analysis, nonparametric discrimination: consistency properties. USAF School of Aviation Medicine, 1951; reprinted in *International Statistical Review*, 57(3):238 to 247, 1989.

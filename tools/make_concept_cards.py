@@ -1470,6 +1470,199 @@ def optim_timeline():
     save(fig, "optim_timeline.png")
 
 
+# ------------------------------------------------------------ Part II cards
+def _placement():
+    import pandas as pd
+    return pd.read_csv(ROOT / "part02-classical-ml" / "data" / "placement.csv")
+
+
+def dataframe_anatomy():
+    H = 670
+    fig, ax = card(H, "Anatomy of a DataFrame: a table that knows its own column names",
+                   "The first rows of the placement dataset, read with pd.read_csv('placement.csv')")
+    df = _placement()
+    cols = ["branch", "cgpa", "backlogs", "communication", "aptitude", "placed"]
+    rows = df.loc[[0, 1, 2, 3, 4], cols].copy()
+    nan_row = df.index[df["communication"].isna()][0]
+    rows.loc[nan_row] = df.loc[nan_row, cols]
+    x0, cw, y0, rh = 160, 140, 170, 46
+    for j, c in enumerate(cols):
+        cell(ax, x0 + j * cw, y0, cw - 6, rh, c, BLUE, BLUE_F, size=12)
+    dtypes = {"branch": "object", "cgpa": "float64", "backlogs": "int64", "communication": "float64",
+              "aptitude": "float64", "placed": "int64"}
+    for j, c in enumerate(cols):
+        ax.text(x0 + j * cw + (cw - 6) / 2, y0 - 16, dtypes[c], ha="center", fontsize=10.5, family="monospace", color=QUIET)
+    for i, (idx, r) in enumerate(rows.iterrows()):
+        y = y0 + (i + 1) * (rh + 4)
+        cell(ax, 60, y, 90, rh, str(idx), GREEN, GREEN_F, size=12)
+        for j, c in enumerate(cols):
+            v = r[c]
+            is_nan = isinstance(v, float) and np.isnan(v)
+            cell(ax, x0 + j * cw, y, cw - 6, rh, "NaN" if is_nan else (f"{v:g}" if not isinstance(v, str) else v),
+                 PEN if is_nan else RULE, "#fde8ec" if is_nan else "white", size=12.5, bold=is_nan, color=PEN if is_nan else INK)
+    ax.text(105, y0 + 23, "index", ha="center", fontsize=12, color=GREEN, fontweight="bold")
+    ax.text(40, 575, "Columns have names and types (dtypes). Rows have an index. A missing value is NaN, 'not a number'.",
+            fontsize=12.5, color=INK)
+    formula(fig, ax, 640, [("df[", INK), ("'cgpa'", BLUE), ("]", INK), ("  one column (a Series)      ", QUIET),
+                           ("df.loc[", INK), ("5", GREEN), (", ", INK), ("'cgpa'", BLUE), ("]", INK), ("  one cell", QUIET)], size=13.5)
+    scribble(ax, 690, 120, "a spreadsheet you can program!", size=15, rotation=-2)
+    save(fig, "dataframe_anatomy.png")
+
+
+def groupby_split_apply():
+    H = 600
+    fig, ax = card(H, "groupby: split, apply, combine",
+                   "Placement rate by branch, in one line: df.groupby('branch')['placed'].mean()")
+    df = _placement()
+    rates = df.groupby("branch")["placed"].agg(["mean", "count"])
+    colors = {"CSE": BLUE, "ECE": GREEN, "EE": ORANGE, "ME": PURPLE, "CE": PEN}
+    fills = {"CSE": BLUE_F, "ECE": GREEN_F, "EE": ORANGE_F, "ME": PURPLE_F, "CE": "#fde8ec"}
+    cell(ax, 40, 120, 200, 320, "", QUIET, GREY_F)
+    ax.text(140, 150, "1,200 students", ha="center", fontsize=13, fontweight="bold", color=INK)
+    for k, b in enumerate(df["branch"].sample(60, random_state=1)):
+        ax.add_patch(plt.Circle((65 + (k % 6) * 30, 185 + (k // 6) * 24), 9, color=colors[b]))
+    ax.text(300, 262, "split", fontsize=15, fontweight="bold", color=INK, ha="center")
+    ax.annotate("", xy=(355, 280), xytext=(250, 280), arrowprops=dict(arrowstyle="-|>", color=INK, lw=2))
+    for k, b in enumerate(["CSE", "ECE", "EE", "ME", "CE"]):
+        y = 120 + k * 66
+        cell(ax, 370, y, 230, 54, f"{b}: {int(rates.loc[b, 'count'])} students", colors[b], fills[b], size=12.5)
+    ax.text(666, 250, "apply\nmean()", fontsize=14, fontweight="bold", color=INK, ha="center", va="center")
+    ax.annotate("", xy=(720, 280), xytext=(612, 280), arrowprops=dict(arrowstyle="-|>", color=INK, lw=2))
+    for k, b in enumerate(["CSE", "ECE", "EE", "ME", "CE"]):
+        y = 120 + k * 66
+        r = rates.loc[b, "mean"]
+        ax.add_patch(plt.Rectangle((740, y + 10), 300 * r, 34, color=colors[b], alpha=0.85))
+        ax.text(748 + 300 * r, y + 27, f"{100 * r:.0f}%", va="center", fontsize=13, fontweight="bold", color=colors[b])
+    ax.text(890, 470, "combine: one number per branch", ha="center", fontsize=12.5, color=QUIET)
+    formula(fig, ax, 570, [("df.groupby(", INK), ("'branch'", BLUE), (")[", INK), ("'placed'", GREEN), ("].", INK),
+                           ("mean()", ORANGE), ("     the mean of a 0/1 column is a rate", QUIET)], size=14)
+    scribble(ax, 640, 505, "CSE places most, CE least!", size=16, rotation=-2)
+    save(fig, "groupby_split_apply.png")
+
+
+def sklearn_api():
+    H = 600
+    fig, ax = card(H, "scikit-learn: every model speaks the same three words",
+                   "Learn the pattern once, and you can use hundreds of models")
+    steps = [("1. create", "model = KNeighborsClassifier(n_neighbors=5)", "choose the model and its settings", BLUE, BLUE_F),
+             ("2. fit", "model.fit(X_train, y_train)", "learn from examples with answers", GREEN, GREEN_F),
+             ("3. predict", "model.predict(X_new)", "answer for students it has never seen", ORANGE, ORANGE_F),
+             ("4. score", "model.score(X_test, y_test)", "accuracy on held-out students", PURPLE, PURPLE_F)]
+    for k, (name, code_, what, col, fill) in enumerate(steps):
+        y = 110 + k * 88
+        cell(ax, 40, y, 160, 70, name, col, fill, size=15)
+        ax.text(230, y + 28, code_, fontsize=14.5, family="monospace", color=col, fontweight="bold")
+        ax.text(230, y + 54, what, fontsize=12.5, color=INK)
+    cell(ax, 760, 110, 300, 334, "", QUIET, GREY_F)
+    ax.text(780, 140, "Swap one line, keep the rest:", fontsize=12.5, fontweight="bold", color=INK)
+    for k, name in enumerate(["KNeighborsClassifier()", "LogisticRegression()", "DecisionTreeClassifier()",
+                              "RandomForestClassifier()", "SVC()", "DummyClassifier()"]):
+        ax.text(780, 180 + k * 40, name, fontsize=12.5, family="monospace", color=INK)
+    ax.text(40, 490, "X: a table of features (one row per student).  y: the answers (placed or not).", fontsize=12.8, color=INK)
+    formula(fig, ax, 572, [("X", BLUE), (" -> ", INK), ("fit", GREEN), (" -> ", INK), ("predict", ORANGE), (" -> ", INK),
+                           ("score", PURPLE), ("     transformers use fit + transform instead", QUIET)], size=14)
+    scribble(ax, 700, 520, "same API for every model!", size=16, rotation=-2)
+    save(fig, "sklearn_api.png")
+
+
+def pydata_timeline():
+    H = 720
+    fig, ax = card(H, "The tools were built by people who were stuck",
+                   "Each library in this chapter started as one person's fix for their own daily frustration")
+    events = [
+        (2001, "Fernando\nPerez", "physics PhD\nstudent", "IPython: a better\ninteractive shell.\nBecomes Jupyter\nin 2014", BLUE, BLUE_F),
+        (2003, "John\nHunter", "neurobiologist", "Matplotlib, to plot\nbrain recordings of\nepilepsy patients\nwithout MATLAB", ORANGE, ORANGE_F),
+        (2006, "Travis\nOliphant", "professor", "NumPy 1.0 unites\ntwo rival array\nlibraries that had\nsplit the community", GREEN, GREEN_F),
+        (2007, "David\nCournapeau", "student,\nGoogle Summer\nof Code", "scikit-learn starts\nas a summer project;\nINRIA releases\nit in 2010", PEN, "#fde8ec"),
+        (2008, "Wes\nMcKinney", "hedge-fund\nanalyst", "pandas, because\nhis financial data\ntools were too slow\nand clumsy", PURPLE, PURPLE_F),
+        (2020, "Ritchie\nVink", "engineer", "Polars, a DataFrame\nlibrary in Rust,\nmuch faster on\nlarge tables", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 330, "", col, fill)
+        ax.text(cx, 262, who, ha="center", va="center", fontsize=11.5, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 328, field, ha="center", va="center", fontsize=10.6, color=col, fontweight="bold", style="italic",
+                linespacing=1.1)
+        ax.text(cx, 452, what, ha="center", va="center", fontsize=10.4, color=INK, linespacing=1.4)
+    ax.text(40, 598, "None of these began at a big company or with a grant for 'AI tools'. They began as someone's annoyance",
+            fontsize=12.5, color=INK)
+    ax.text(40, 624, "with their own work, shared for free, and improved by thousands of volunteers.", fontsize=12.5, color=INK)
+    scribble(ax, 430, 676, "frustration, then open source!", size=16, rotation=-1)
+    save(fig, "pydata_timeline.png")
+
+
+def knn_vote():
+    H = 620
+    fig, ax = card(H, "k-nearest neighbours: ask the students most like you",
+                   "Each dot is a past student. A new student (star) gets the majority answer of the k closest ones")
+    df = _placement()
+    d = df[(df["cgpa"] < 10) & df["aptitude"].notna()].sample(160, random_state=3)
+    ia = inset(fig, H, 70, 100, 510, 380)
+    for val, col, name in [(1, GREEN, "placed"), (0, PEN, "not placed")]:
+        sub = d[d["placed"] == val]
+        ia.scatter(sub["cgpa"], sub["aptitude"], s=22, color=col, alpha=0.75, label=name)
+    q = np.array([6.8, 60.0])
+    xs = (d["cgpa"] - q[0]) / d["cgpa"].std()
+    ys = (d["aptitude"] - q[1]) / d["aptitude"].std()
+    near = d.iloc[np.argsort(np.hypot(xs, ys).to_numpy())[:5]]
+    for _, r in near.iterrows():
+        ia.plot([q[0], r["cgpa"]], [q[1], r["aptitude"]], color=INK, lw=1.2)
+    ia.scatter(*q, marker="*", s=380, color=PURPLE, zorder=4, edgecolor="white")
+    ia.set_xlabel("CGPA")
+    ia.set_ylabel("aptitude score")
+    ia.legend(loc="lower right")
+    ia.grid(alpha=0.3)
+    votes = int(near["placed"].sum())
+    ax.text(620, 150, "New student: CGPA 6.8, aptitude 60", fontsize=13.5, fontweight="bold", color=PURPLE)
+    ax.text(620, 190, "Her 5 nearest past students:", fontsize=13, color=INK)
+    for k, (_, r) in enumerate(near.iterrows()):
+        col = GREEN if r["placed"] == 1 else PEN
+        ax.text(640, 225 + k * 30, f"CGPA {r['cgpa']:.2f}, aptitude {r['aptitude']:.0f}:  "
+                + ("placed" if r["placed"] == 1 else "not placed"), fontsize=12.5, color=col, family="monospace")
+    cell(ax, 620, 390, 440, 70, f"{votes} of 5 placed, 3 not: predict " + ("PLACED" if votes >= 3 else "NOT PLACED"),
+         PURPLE, PURPLE_F, size=14)
+    formula(fig, ax, 590, [("prediction = ", INK), ("majority vote", GREEN), (" of the ", INK), ("k nearest", PURPLE),
+                           (" training points", INK), ("    no formula learned", QUIET)], size=14)
+    scribble(ax, 640, 520, "a close call: k matters!", size=16, rotation=-2)
+    save(fig, "knn_vote.png")
+
+
+def feature_scaling():
+    H = 600
+    fig, ax = card(H, "Scale your features, or one column shouts over the others",
+                   "Distance between two students: CGPA differs by 2 points, aptitude by 5 marks")
+    ax.text(40, 130, "Raw numbers", fontsize=15, fontweight="bold", color=PEN)
+    ax.text(40, 170, "CGPA:     8.5 vs 6.5   difference 2", fontsize=13.5, family="monospace", color=INK)
+    ax.text(40, 200, "aptitude: 60  vs 55    difference 5", fontsize=13.5, family="monospace", color=INK)
+    ax.text(40, 240, "distance = sqrt(2^2 + 5^2) = 5.39", fontsize=13.5, family="monospace", color=PEN, fontweight="bold")
+    ax.text(40, 268, "aptitude decides almost everything, because", fontsize=12.5, color=INK)
+    ax.text(40, 292, "its numbers are simply bigger", fontsize=12.5, color=INK)
+    ax.text(580, 130, "Standardised (z-scores)", fontsize=15, fontweight="bold", color=GREEN)
+    ax.text(580, 170, "CGPA:     std 1.0 -> 2.0 std apart", fontsize=13.5, family="monospace", color=INK)
+    ax.text(580, 200, "aptitude: std 15  -> 0.33 std apart", fontsize=13.5, family="monospace", color=INK)
+    ax.text(580, 240, "distance = sqrt(2.0^2 + 0.33^2) = 2.03", fontsize=13.5, family="monospace", color=GREEN,
+            fontweight="bold")
+    ax.text(580, 268, "now the big CGPA gap counts and the", fontsize=12.5, color=INK)
+    ax.text(580, 292, "small aptitude gap does not", fontsize=12.5, color=INK)
+    for x, share, col, label in [(40, [4, 25], PEN, "raw"), (580, [4.0, 0.11], GREEN, "scaled")]:
+        tot = sum(share)
+        w1 = 440 * share[0] / tot
+        ax.add_patch(plt.Rectangle((x, 340), w1, 44, color=BLUE))
+        ax.add_patch(plt.Rectangle((x + w1, 340), 440 - w1, 44, color=ORANGE))
+        ax.text(x, 405, f"share of the squared distance: CGPA {100 * share[0] / tot:.0f}%, aptitude {100 * share[1] / tot:.0f}%",
+                fontsize=12, color=col)
+    cell(ax, 40, 440, 1020, 54, "Any method built on distance (k-NN, k-means, SVMs) needs scaled features. Trees do not.",
+         PURPLE, PURPLE_F, size=13)
+    formula(fig, ax, 572, [("z = ", INK), ("(x - mean)", BLUE), (" / ", INK), ("std", ORANGE),
+                           ("      StandardScaler in scikit-learn", QUIET)], size=14)
+    scribble(ax, 720, 520, "units can lie to distances!", size=16, rotation=-2)
+    save(fig, "feature_scaling.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -1509,3 +1702,9 @@ if __name__ == "__main__":
     momentum_valley()
     adam_recipe()
     optim_timeline()
+    dataframe_anatomy()
+    groupby_split_apply()
+    sklearn_api()
+    pydata_timeline()
+    knn_vote()
+    feature_scaling()

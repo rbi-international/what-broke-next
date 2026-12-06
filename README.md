@@ -109,7 +109,7 @@ available now.
 | --- | --- | --- | --- |
 | 1. Foundations | 0 | [Before We Begin: Python, environments, Git, GitHub and VS Code](part00-workbench/) | **Available** |
 | 1. Foundations | I | [The Language of Learning: maths for AI](part01-maths/) | **Available** |
-| 1. Foundations | II | Pattern Classification and Classical Machine Learning | Planned |
+| 1. Foundations | II | [Pattern Classification and Classical Machine Learning](part02-classical-ml/) | **In progress**: II.0 and II.1 available |
 | 2. Neurons | III | The Artificial Neuron and Neural Networks | Planned |
 | 2. Neurons | IV | Deep Learning: vision, depth and representation | Planned |
 | 2. Neurons | V | Reinforcement Learning | Planned |
@@ -199,6 +199,7 @@ what-broke-next/
 │   └── make_concept_cards.py picture-first concept cards in assets/cards/
 ├── part00-workbench/         Part 0 notebooks (0.1 to 0.7)
 ├── part01-maths/             Part I notebooks (maths for AI)
+├── part02-classical-ml/      Part II notebooks and the placement dataset
 ├── .vscode/                  shared VS Code settings and recommended extensions
 ├── .github/workflows/        CI: lint with Ruff, then run every notebook on Ubuntu and Windows
 ├── CONTRIBUTING.md           branch, commit and pull request rules for contributors

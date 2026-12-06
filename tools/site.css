@@ -74,6 +74,7 @@ img { height: auto; }
 .side a.here { background: #facc15; color: #1e1b4b; font-weight: 700; }
 .side a.ch b { color: #93c5fd; margin-right: 4px; }
 .side a.ch.part-0 b { color: #5eead4; }
+.side a.ch.part-II b { color: #fdba74; }
 .side a.here b { color: #1e1b4b !important; }
 .side-home { font-family: "Poppins", sans-serif; font-weight: 700; color: #ffffff !important; }
 .side-group { margin: 14px 10px 4px; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 0.72rem;

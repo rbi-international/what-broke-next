@@ -24,6 +24,7 @@
 }
 .part-0 { --part: #0d9488; --part-soft: #ccfbf1; }
 .part-I { --part: #2563eb; --part-soft: #dbeafe; }
+.part-II { --part: #c2410c; --part-soft: #ffedd5; }
 
 @page { size: A4; margin: 16mm 16mm 18mm 16mm; }
 * { box-sizing: border-box; }
@@ -59,7 +60,7 @@ img { max-width: 100%; }
 .toc h1 { font-size: 26pt; font-weight: 800; color: #1e3a8a; }
 .toc .part-row { font-family: "Poppins"; font-weight: 700; font-size: 12pt; margin: 1.1em 0 0.3em; padding: 0.35em 0.7em;
   border-radius: 8px; color: white; }
-.toc .part-row.part-0 { background: #0d9488; } .toc .part-row.part-I { background: #2563eb; }
+.toc .part-row.part-0 { background: #0d9488; } .toc .part-row.part-I { background: #2563eb; } .toc .part-row.part-II { background: #c2410c; }
 .toc .row { display: flex; align-items: baseline; gap: 0.5em; padding: 0.25em 0.2em; border-bottom: 1px dotted #cbd2d9; }
 .toc .row .num { font-family: "Poppins"; font-weight: 700; color: var(--part); min-width: 3.2em; }
 .toc .row .title { flex: 1; }
@@ -254,7 +255,7 @@ hr { border: none; border-top: 2px dashed var(--rule); margin: 1.4em 0; }
 .dedication.dark { height: 297mm; flex-direction: column; line-height: 1.6; color: #fde68a; font-size: 21pt; text-align: center; padding: 0 30mm; }
 .toc.dark .row { border-bottom-color: #334155; }
 .toc.dark .row .pg { color: #cbd5e1; }
-.toc.dark .row.part-0 .num { color: #5eead4; } .toc.dark .row.part-I .num { color: #93c5fd; }
+.toc.dark .row.part-0 .num { color: #5eead4; } .toc.dark .row.part-I .num { color: #93c5fd; } .toc.dark .row.part-II .num { color: #fdba74; }
 .cover-page { padding: 12mm 14mm; }
 .cover-page .cover { height: 273mm; background: none; border-radius: 0; }
 mark { background: #facc15; color: #1e1b4b; padding: 0 0.28em; border-radius: 4px; font-weight: 600; }
