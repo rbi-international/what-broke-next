@@ -359,6 +359,241 @@ def matmul_rows_meet_columns():
             size=14)
     save(fig, "matmul_rows_meet_columns.png")
 
+# ------------------------------------------------------------ chapter I.2 cards
+def transpose_flip():
+    H = 520
+    fig, ax = card(H, "The transpose flips a table: rows become columns",
+                   "Same numbers, turned on their side. Row 1 becomes column 1, row 2 becomes column 2")
+    X = [["6", "7", "0.9"], ["5", "8", "0.85"]]
+    c = 70
+    ax.text(100 + 1.5 * c, 118, "X   (2 x 3)", ha="center", fontsize=14, fontweight="bold", color=INK)
+    for r in range(2):
+        for k in range(3):
+            edge, fill = (BLUE, BLUE_F) if r == 0 else (GREEN, GREEN_F)
+            cell(ax, 100 + k * c, 135 + r * c, c - 6, c - 6, X[r][k], edge, fill, size=15)
+    ax.text(90, 135 + 32, "Riya", ha="right", va="center", fontsize=11.5, color=BLUE)
+    ax.text(90, 205 + 32, "Arjun", ha="right", va="center", fontsize=11.5, color=GREEN)
+    ax.annotate("", xy=(560, 210), xytext=(340, 210),
+                arrowprops=dict(arrowstyle="-|>", color=PURPLE, lw=2.5, mutation_scale=22))
+    ax.text(450, 190, "transpose", ha="center", fontsize=13, color=PURPLE, fontweight="bold")
+    ax.text(450, 240, "X.T", ha="center", fontsize=15, color=PURPLE, family="monospace",
+            fontweight="bold")
+    ax.text(600 + c, 118, "X.T   (3 x 2)", ha="center", fontsize=14, fontweight="bold", color=INK)
+    for r in range(3):
+        for k in range(2):
+            edge, fill = (BLUE, BLUE_F) if k == 0 else (GREEN, GREEN_F)
+            cell(ax, 600 + k * c, 135 + r * c, c - 6, c - 6, X[k][r], edge, fill, size=15)
+    ax.text(830, 170, "Riya's row is now", fontsize=12.5, color=INK)
+    ax.text(830, 194, "the first column.", fontsize=12.5, color=BLUE, fontweight="bold")
+    ax.text(830, 240, "Shape (2 x 3)", fontsize=12.5, color=INK)
+    ax.text(830, 264, "becomes (3 x 2).", fontsize=12.5, color=INK)
+    ax.text(40, 400, "Why it matters: to compare every row with every other row you need X @ X.T,",
+            fontsize=12.5, color=QUIET)
+    ax.text(40, 424, "and attention in transformers needs Q @ K.T. Transpose is how shapes are made to fit.",
+            fontsize=12.5, color=QUIET)
+    formula(fig, ax, 485, [("(X.T)[i, j] = X[j, i]", PURPLE),
+                           ("      row and column numbers swap places", QUIET)], size=14)
+    save(fig, "transpose_flip.png")
+
+
+HOUSE = np.array([[0, 0], [1, 0], [1, 1], [0.5, 1.5], [0, 1], [0, 0]]).T
+
+
+def matrix_transforms():
+    H = 560
+    fig, ax = card(H, "A matrix is a machine that moves every point",
+                   "Multiply each corner of the little house by the matrix and redraw it")
+    mats = [("Identity: nothing moves", [[1, 0], [0, 1]], QUIET),
+            ("Stretch sideways x2", [[2, 0], [0, 1]], BLUE),
+            ("Rotate 90 degrees", [[0, -1], [1, 0]], GREEN),
+            ("Shear (slant)", [[1, 1], [0, 1]], PURPLE)]
+    for i, (name, m, color) in enumerate(mats):
+        x = 40 + i * 262
+        ia = inset(fig, H, x + 10, 140, 220, 220)
+        ia.fill(*HOUSE, color="#d9dee3", alpha=0.6)
+        moved = np.array(m) @ HOUSE
+        ia.fill(*moved, color=color, alpha=0.35)
+        ia.plot(*moved, color=color, lw=2)
+        ia.set_xlim(-1.8, 2.8)
+        ia.set_ylim(-0.8, 2.6)
+        ia.set_aspect("equal")
+        ia.grid(alpha=0.3)
+        ia.set_xticks([])
+        ia.set_yticks([])
+        ax.text(x + 120, 118, name, ha="center", fontsize=12.5, fontweight="bold", color=INK)
+        ax.text(x + 120, 395, f"[[{m[0][0]}, {m[0][1]}],", ha="center", fontsize=13,
+                family="monospace", color=color, fontweight="bold")
+        ax.text(x + 120, 420, f" [{m[1][0]}, {m[1][1]}]]", ha="center", fontsize=13,
+                family="monospace", color=color, fontweight="bold")
+    ax.text(40, 470, "Grey: the house before.  Colour: after.  The identity matrix is the 'multiply by 1' of matrices.",
+            fontsize=12.5, color=QUIET)
+    formula(fig, ax, 525, [("new point = ", INK), ("M", PURPLE), (" @ ", INK), ("old point", QUIET),
+                           ("      e.g.  [[2,0],[0,1]] @ [1, 1] = [2, 1]", BLUE)], size=13.5)
+    save(fig, "matrix_transforms.png")
+
+
+def inverse_bills():
+    H = 640
+    fig, ax = card(H, "The inverse is an undo button: recover the prices from two bills",
+                   "Two shops, same prices, different baskets. Can we work out the price of each item?")
+    cell(ax, 40, 110, 480, 92, "", BLUE, BLUE_F)
+    ax.text(60, 140, "Shop 1 bill", fontsize=13, fontweight="bold", color=BLUE)
+    ax.text(60, 176, "2 kg rice + 1 L oil = Rs 270", fontsize=14, family="monospace", color=INK)
+    cell(ax, 40, 218, 480, 92, "", GREEN, GREEN_F)
+    ax.text(60, 248, "Shop 2 bill", fontsize=13, fontweight="bold", color=GREEN)
+    ax.text(60, 284, "1 kg rice + 1 L oil = Rs 210", fontsize=14, family="monospace", color=INK)
+    ax.text(580, 140, "Written with a matrix:", fontsize=13, color=INK, fontweight="bold")
+    ax.text(580, 182, "[[2, 1],    [rice,    [270,", fontsize=15, family="monospace", color=INK)
+    ax.text(580, 208, " [1, 1]]  @  oil ]  =   210]", fontsize=15, family="monospace", color=INK)
+    ax.text(580, 245, "    A     @   x     =    b", fontsize=15, family="monospace", color=PURPLE,
+            fontweight="bold")
+    ax.text(580, 290, "A mixes the prices into bills.", fontsize=12.5, color=QUIET)
+    ax.text(40, 360, "Undo the mixing:  x = A_inverse @ b", fontsize=15, fontweight="bold", color=PURPLE)
+    ax.text(40, 398, "A_inverse = [[1, -1], [-1, 2]]   (check: A @ A_inverse gives the identity)",
+            fontsize=13, family="monospace", color=INK)
+    ax.text(40, 438, "rice =  1 x 270  -  1 x 210 =  60", fontsize=15, family="monospace", color=BLUE,
+            fontweight="bold")
+    ax.text(40, 470, "oil  = -1 x 270  +  2 x 210 = 150", fontsize=15, family="monospace", color=GREEN,
+            fontweight="bold")
+    cell(ax, 640, 410, 420, 76, "", ORANGE, ORANGE_F)
+    ax.text(660, 440, "Same prices as the Chapter I.1 bill:", fontsize=12.5, color=INK)
+    ax.text(660, 468, "rice Rs 60, oil Rs 150", fontsize=14, color=ORANGE, fontweight="bold")
+    formula(fig, ax, 590, [("A @ x = b", INK), ("   =>   ", QUIET), ("x = A^-1 @ b", PURPLE),
+                           ("      only works if A has an inverse (next card)", QUIET)], size=14)
+    save(fig, "inverse_bills.png")
+
+
+def determinant_area():
+    H = 560
+    fig, ax = card(H, "The determinant tells how much a matrix stretches area",
+                   "Watch what happens to a 1 x 1 square. If the area becomes 0, there is no undo")
+    cases = [("[[2, 0], [0, 3]]", [[2, 0], [0, 3]], "area 1  ->  area 6", "det = 6", GREEN),
+             ("[[2, 1], [1, 1]]", [[2, 1], [1, 1]], "area 1  ->  area 1", "det = 1", BLUE),
+             ("[[1, 2], [2, 4]]", [[1, 2], [2, 4]], "square squashed flat", "det = 0", ORANGE)]
+    sq = np.array([[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]).T
+    for i, (label, m, story, det, color) in enumerate(cases):
+        x = 40 + i * 350
+        ia = inset(fig, H, x + 30, 125, 260, 240)
+        ia.fill(*sq, color="#d9dee3", alpha=0.7)
+        moved = np.array(m) @ sq
+        ia.fill(*moved, color=color, alpha=0.3)
+        ia.plot(*moved, color=color, lw=2.5)
+        ia.set_xlim(-0.5, 3.6)
+        ia.set_ylim(-0.5, 6.2)
+        ia.grid(alpha=0.3)
+        ia.set_xticks([])
+        ia.set_yticks([])
+        ax.text(x + 160, 112, label, ha="center", fontsize=13, family="monospace", color=color,
+                fontweight="bold")
+        ax.text(x + 160, 395, story, ha="center", fontsize=12.5, color=INK)
+        ax.text(x + 160, 425, det, ha="center", fontsize=16, family="monospace", color=color,
+                fontweight="bold")
+    ax.text(750, 452, "no inverse: two different", ha="center", fontsize=11.5, color=ORANGE)
+    ax.text(750, 472, "points land on the same spot", ha="center", fontsize=11.5, color=ORANGE)
+    formula(fig, ax, 525, [("det([[a, b], [c, d]]) = ", INK), ("a x d", BLUE), (" - ", INK),
+                           ("b x c", GREEN), ("     e.g.  2x1 - 1x1 = 1", QUIET)], size=14)
+    save(fig, "determinant_area.png")
+
+
+def rank_redundant():
+    H = 600
+    fig, ax = card(H, "Rank counts the columns that carry new information",
+                   "A column you can rebuild from the others adds nothing new, so it does not raise the rank")
+    headers = ["Maths\n(out of 50)", "Maths\n(%)", "Physics\n(out of 50)"]
+    rows = [["40", "80", "35"], ["25", "50", "30"], ["45", "90", "20"]]
+    names = ["Riya", "Arjun", "Meena"]
+    x0, cw = 140, 150
+    colors = [(BLUE, BLUE_F), (ORANGE, ORANGE_F), (GREEN, GREEN_F)]
+    for j, h in enumerate(headers):
+        cell(ax, x0 + j * cw, 105, cw - 10, 56, h, colors[j][0], colors[j][1], size=11.5)
+    for i, row in enumerate(rows):
+        ax.text(x0 - 15, 192 + i * 52, names[i], ha="right", va="center", fontsize=12, color=QUIET)
+        for j, v in enumerate(row):
+            cell(ax, x0 + j * cw, 170 + i * 52, cw - 10, 44, v, colors[j][0], "white", size=14)
+    ax.text(x0 + 1.5 * cw - 5, 350, "Maths % = 2 x (Maths out of 50) for every student",
+            ha="center", fontsize=12.5, color=ORANGE, fontweight="bold")
+    cell(ax, 640, 110, 420, 190, "", PURPLE, PURPLE_F)
+    ax.text(660, 145, "3 columns, but rank = 2", fontsize=16, fontweight="bold", color=PURPLE)
+    ax.text(660, 180, "Only 2 columns are truly independent.", fontsize=12.5, color=INK)
+    ax.text(660, 206, "The orange one is a copy in disguise.", fontsize=12.5, color=INK)
+    ax.text(660, 246, "Full rank would be 3:", fontsize=12.5, color=INK)
+    ax.text(660, 272, "no column rebuildable from others.", fontsize=12.5, color=INK)
+    ax.text(40, 410, "Why it matters:", fontsize=13, fontweight="bold", color=INK)
+    ax.text(40, 438, "1. A rank-deficient square matrix has determinant 0 and no inverse (previous card).",
+            fontsize=12.5, color=INK)
+    ax.text(40, 464, "2. Redundant features confuse models such as linear regression (Part II).",
+            fontsize=12.5, color=INK)
+    ax.text(40, 490, "3. Low rank means the table can be stored far more compactly (next card).",
+            fontsize=12.5, color=INK)
+    formula(fig, ax, 565, [("rank(X) = ", INK), ("number of independent columns", PURPLE),
+                           (" = number of independent rows", PURPLE), ("   (always equal)", QUIET)],
+            size=13.5)
+    save(fig, "rank_redundant.png")
+
+
+def low_rank_table():
+    H = 620
+    fig, ax = card(H, "A rank-1 table: 36 numbers built from just 12",
+                   "Every entry of a multiplication table is (row number) x (column number)")
+    c = 50
+    x0, y0 = 150, 165
+    for j in range(6):
+        cell(ax, x0 + j * c, y0 - c, c - 6, c - 6, str(j + 1), GREEN, GREEN_F, size=13)
+    for i in range(6):
+        cell(ax, x0 - c, y0 + i * c, c - 6, c - 6, str(i + 1), BLUE, BLUE_F, size=13)
+        for j in range(6):
+            hl = i == 3 and j == 4
+            cell(ax, x0 + j * c, y0 + i * c, c - 6, c - 6, str((i + 1) * (j + 1)),
+                 PURPLE if hl else RULE, PURPLE_F if hl else "white", size=12.5, bold=hl)
+    ax.text(x0 - c + 20, y0 - c + 22, "x", ha="center", va="center", fontsize=15, color=INK)
+    ax.text(620, 150, "Store the whole table as:", fontsize=13.5, fontweight="bold", color=INK)
+    ax.text(620, 186, "column u = [1, 2, 3, 4, 5, 6]", fontsize=14, family="monospace", color=BLUE,
+            fontweight="bold")
+    ax.text(620, 216, "row    v = [1, 2, 3, 4, 5, 6]", fontsize=14, family="monospace", color=GREEN,
+            fontweight="bold")
+    ax.text(620, 256, "table = u @ v.T", fontsize=15, family="monospace", color=PURPLE,
+            fontweight="bold")
+    ax.text(620, 296, "purple cell: 4 x 5 = 20", fontsize=13, color=PURPLE)
+    cell(ax, 620, 330, 440, 110, "", ORANGE, ORANGE_F)
+    ax.text(640, 362, "6 x 6 = 36 numbers  vs  6 + 6 = 12", fontsize=14, fontweight="bold", color=ORANGE)
+    ax.text(640, 392, "For a 4096 x 4096 table: 16.8 million", fontsize=12.5, color=INK)
+    ax.text(640, 418, "numbers vs 8,192. Same table, if rank is 1.", fontsize=12.5, color=INK)
+    ax.text(40, 500, "Real tables are rarely exactly rank 1, but many are close to low rank: a few such (column x row)",
+            fontsize=12.5, color=QUIET)
+    ax.text(40, 524, "pieces added together rebuild them almost perfectly. That is the idea behind LoRA.",
+            fontsize=12.5, color=QUIET)
+    formula(fig, ax, 590, [("rank-r table = ", INK), ("B", BLUE), (" @ ", INK), ("A", GREEN),
+                           ("     B is (d x r), A is (r x k), with r much smaller than d and k", QUIET)],
+            size=13.5)
+    save(fig, "low_rank_table.png")
+
+
+def lora_params():
+    H = 670
+    fig, ax = card(H, "LoRA: train two thin strips instead of one huge square",
+                   "One weight matrix of a 4096-wide language model layer, changed during fine-tuning")
+    ax.add_patch(plt.Rectangle((60, 125), 300, 300, facecolor=ORANGE_F, edgecolor=ORANGE, lw=2))
+    ax.text(210, 260, "change to W", ha="center", fontsize=15, fontweight="bold", color=ORANGE)
+    ax.text(210, 290, "4096 x 4096", ha="center", fontsize=13, family="monospace", color=INK)
+    ax.text(210, 455, "full fine-tuning:", ha="center", fontsize=12.5, color=INK)
+    ax.text(210, 483, "16,777,216 numbers", ha="center", fontsize=15, fontweight="bold", color=ORANGE)
+    ax.text(430, 277, "~", ha="center", va="center", fontsize=32, color=INK)
+    ax.add_patch(plt.Rectangle((500, 125), 22, 300, facecolor=BLUE_F, edgecolor=BLUE, lw=2))
+    ax.text(485, 277, "B", ha="right", va="center", fontsize=14, fontweight="bold", color=BLUE)
+    ax.text(535, 277, "4096 x 8", fontsize=12, family="monospace", color=BLUE)
+    ax.text(650, 277, "@", ha="center", va="center", fontsize=24, color=INK)
+    ax.add_patch(plt.Rectangle((690, 265), 300, 22, facecolor=GREEN_F, edgecolor=GREEN, lw=2))
+    ax.text(840, 253, "A   8 x 4096", ha="center", fontsize=12, family="monospace", color=GREEN,
+            fontweight="bold")
+    ax.text(790, 455, "LoRA with rank r = 8:", ha="center", fontsize=12.5, color=INK)
+    ax.text(790, 483, "32,768 + 32,768 = 65,536 numbers", ha="center", fontsize=15, fontweight="bold",
+            color=PURPLE)
+    cell(ax, 40, 515, 1020, 46, "256 times fewer numbers to train for this matrix. The original W stays frozen.",
+         PURPLE, PURPLE_F, size=13.5)
+    formula(fig, ax, 630, [("W_new = W", INK), (" + ", INK), ("B", BLUE), (" @ ", INK), ("A", GREEN),
+                           ("      only B and A are trained", QUIET)], size=14)
+    save(fig, "lora_params.png")
+
 
 if __name__ == "__main__":
     vector_two_views()
@@ -368,3 +603,10 @@ if __name__ == "__main__":
     cosine_angles()
     word_count_vectors()
     matmul_rows_meet_columns()
+    transpose_flip()
+    matrix_transforms()
+    inverse_bills()
+    determinant_area()
+    rank_redundant()
+    low_rank_table()
+    lora_params()

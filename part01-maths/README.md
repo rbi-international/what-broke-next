@@ -3,14 +3,14 @@
 **Driving problem:** every model in this book, from a perceptron to a transformer, is written in vectors,
 matrices, derivatives and probabilities. Without them, every later formula is unreadable.
 
-Each chapter teaches only the maths that later chapters use, with one example worked by hand and the same example
-in NumPy.
+Each chapter teaches only the maths that later chapters use. Every concept is picture-first: a concept card with
+real numbers, then plain words, a worked example by hand, the formula, and the same example in NumPy.
 
 | # | Notebook | What broke | What fixes it | Used later in |
 | --- | --- | --- | --- | --- |
 | I.1 | [Vectors, norms, dot product, cosine similarity](01_vectors_norms_dot_product_cosine.ipynb) | Exact matching cannot say *how* similar two things are | Vectors, distances, cosine similarity, matrices as data | k-NN, neural layers, embeddings, vector databases, attention |
-| I.2 | Matrix operations, inverse and rank | Coming next | | Linear regression, LoRA |
-| I.3 | Eigenvectors and SVD | Planned | | PCA, compression |
+| I.2 | [Matrix operations, inverse, determinant and rank](02_matrix_operations_inverse_rank.ipynb) | We can combine matrices but not undo or compress them | Inverse, determinant, rank, low-rank factorization | Linear regression, LoRA and QLoRA |
+| I.3 | Eigenvectors and SVD | Coming next | | PCA, compression |
 | I.4 | Derivatives, gradients and the chain rule | Planned | | Backpropagation |
 | I.5 | Probability and Bayes' theorem | Planned | | Naive Bayes, language models |
 | I.6 | Entropy, cross-entropy and KL divergence | Planned | | Loss functions, RLHF, distillation |
