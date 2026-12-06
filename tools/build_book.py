@@ -109,17 +109,30 @@ def render_old_story(lines):
 
 
 def render_interview(lines):
-    out = ['<div class="interview"><div class="head">Interview corner</div>']
     body = "\n".join(lines[1:]).strip()
-    for item in re.split(r"\n(?=\d+\. \*\*Q:\*\*)", body):
-        m = re.match(r"\d+\. \*\*Q:\*\*\s*(.+?)\s*\n\s*\*\*A:\*\*\s*(.+)", item.strip(), re.S)
+    items = [x for x in re.split(r"\n(?=\d+\. \*\*Q:\*\*)", body) if x.strip()]
+    out = ['<div class="interview-head"><img src="assets/art/thinking.svg"><div><div class="t">Interview corner</div>'
+           f'<div class="s">{len(items)} questions interviewers really ask. Try each one aloud before you read the answer.</div>'
+           "</div></div>"]
+    for n, item in enumerate(items, start=1):
+        flat = " ".join(x.strip() for x in item.split("\n"))
+        m = re.match(r"\d+\. \*\*Q:\*\*\s*(.+?)\s*\*\*A:\*\*\s*(.+?)(?:\s*\*\*Find it:\*\*\s*(.+))?$", flat)
         if not m:
             continue
-        answer = " ".join(x.strip() for x in m.group(2).split("\n"))
-        out.append(f'<div class="qa"><div class="q"><span class="k">Q</span>{inline(m.group(1).strip())}</div>'
-                   f'<div class="a"><span class="k">A</span>{inline(answer)}</div></div>')
-    out.append("</div>")
+        q, a, find = m.group(1), m.group(2), m.group(3)
+        find_html = f'<div class="find">📍 <b>Find it:</b> {inline(find)}</div>' if find else ""
+        out.append(f'<div class="iq"><div class="iq-n">Question {n} of {len(items)}</div>'
+                   f'<div class="iq-row"><img class="toon" src="assets/art/thinking.svg">'
+                   f'<div class="iq-q">{inline(q)}</div></div>'
+                   f'<div class="iq-row ans"><div class="iq-a"><div class="who">How I would answer</div>{inline(a)}</div>'
+                   f'<img class="toon" src="assets/art/aha.svg"></div>{find_html}</div>')
     return "\n".join(out)
+
+
+def render_think(lines):
+    body = md("\n".join(lines[1:]))
+    return (f'<div class="think"><img class="toon" src="assets/art/thinking.svg">'
+            f'<div class="cloud"><div class="head">Think about it</div>{body}</div></div>')
 
 
 def render_box(lines):
@@ -131,6 +144,8 @@ def render_box(lines):
         return render_old_story(lines)
     if first.startswith("🎤 **Interview**"):
         return render_interview(lines)
+    if first.startswith("🤔 **Think**"):
+        return render_think(lines)
     if first.startswith("⚡ **Revision sheet**"):
         return (f'<div class="revision"><div class="head">Revision sheet</div>'
                 f'<div class="body">{md(chr(10).join(lines[1:]))}</div></div>')

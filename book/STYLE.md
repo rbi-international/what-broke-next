@@ -15,7 +15,8 @@ to create boxes: start a blockquote with the emoji and the bold label shown.
 | `> ✏️ text` | A teacher's handwritten note | Red handwriting in the margin |
 | `> 🔗 **Connects to:**` | Where this idea returns later in the book | Blue link panel |
 | `> ❌ **Myth:**` then `> ✅ **Fact:**` | Myth buster | Two-column myth and fact panel |
-| `> 🎤 **Interview**` | Questions as list items `**Q:** ... **A:** ...` | Question and answer cards |
+| `> 🤔 **Think**` | Open questions with no single answer, as a numbered list | Confused cartoon with a thought cloud |
+| `> 🎤 **Interview**` | List items `**Q:** ...`, `**A:** ...`, `**Find it:** ...` on separate lines | One card per question: confused cartoon asks, lightbulb cartoon answers, a pointer to the section |
 | `> ⚡ **Revision sheet**` | The whole chapter on one page | Full-page revision card |
 
 Step headings inside a concept are always, in this order and with these emoji:
@@ -30,3 +31,7 @@ Rules:
 3. At most one handwritten note per section, so it stays special.
 4. No em dashes anywhere. Use commas, parentheses or a new sentence.
 5. Every number in the text must match a code output in the same notebook.
+
+Interview answers are written the way a well-prepared candidate would say them aloud: first person where natural,
+short sentences, one concrete example or number, no lists inside an answer. Every answer ends with **Find it:**,
+naming the section, card or Going deeper part that teaches it.

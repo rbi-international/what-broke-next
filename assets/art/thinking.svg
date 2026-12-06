@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 175 170">
+  <!-- thought cloud -->
+  <circle cx="100" cy="64" r="4" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="110" cy="50" r="6" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M104 22 a13 13 0 0 1 18 -14 a14 14 0 0 1 24 4 a11 11 0 0 1 4 22 a13 13 0 0 1 -22 8 a13 13 0 0 1 -22 -6 a10 10 0 0 1 -2 -14z"
+        fill="#fff" stroke="#94a3b8" stroke-width="2.5"/>
+  <text x="127" y="35" font-family="Kalam, sans-serif" font-weight="700" font-size="26" fill="#e11d48" text-anchor="middle">?</text>
+  <!-- body -->
+  <path d="M28 170 C28 132 44 120 64 120 C84 120 100 132 100 170 Z" fill="#7c3aed"/>
+  <path d="M56 120 L64 132 L72 120" fill="#ede9fe"/>
+  <!-- neck and head -->
+  <rect x="58" y="104" width="12" height="18" rx="4" fill="#e8b48a"/>
+  <circle cx="64" cy="80" r="30" fill="#f2c094"/>
+  <!-- hair -->
+  <path d="M34 78 C30 50 52 40 66 44 C84 40 98 54 94 76 C90 66 84 60 74 60 C66 66 50 66 42 62 C38 68 36 74 34 78 Z" fill="#2b2118"/>
+  <!-- eyebrows: one raised -->
+  <path d="M46 72 Q53 66 60 71" stroke="#2b2118" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M69 74 Q76 72 83 75" stroke="#2b2118" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- eyes looking up -->
+  <circle cx="54" cy="80" r="3.6" fill="#1f2933"/><circle cx="76" cy="81" r="3.6" fill="#1f2933"/>
+  <circle cx="55.2" cy="78.8" r="1.2" fill="#fff"/><circle cx="77.2" cy="79.8" r="1.2" fill="#fff"/>
+  <!-- unsure mouth -->
+  <path d="M56 96 Q61 93 65 96 Q69 99 73 95" stroke="#9a3412" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <!-- arm scratching head -->
+  <path d="M34 140 C18 124 18 96 30 74" stroke="#7c3aed" stroke-width="13" fill="none" stroke-linecap="round"/>
+  <circle cx="32" cy="66" r="9" fill="#f2c094"/>
+  <path d="M28 59 l-4 -5 M33 57 l0 -6 M38 59 l4 -5" stroke="#f2c094" stroke-width="4" stroke-linecap="round"/>
+  <!-- scratch marks -->
+  <path d="M14 56 l-7 -3 M14 64 l-8 1 M17 48 l-5 -6" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

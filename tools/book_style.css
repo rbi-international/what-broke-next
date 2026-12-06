@@ -205,3 +205,31 @@ hr { border: none; border-top: 2px dashed var(--rule); margin: 1.4em 0; }
 
 /* a heading that ends a page pulls its first block with it, but long blocks may still split */
 .keep > .cell, .keep > p { break-inside: auto; }
+
+/* ---------- interview, one question per card ---------- */
+.interview-head { display: flex; align-items: center; gap: 0.8em; background: #eef2ff; border-radius: 14px; padding: 0.6em 1em;
+  margin: 1em 0 0.6em; break-after: avoid; }
+.interview-head img { width: 64px; }
+.interview-head .t { font-family: "Poppins"; font-weight: 800; font-size: 15pt; color: #3730a3; }
+.interview-head .s { color: #4338ca; font-size: 9.5pt; }
+.iq { border: 2px solid #c7d2fe; border-radius: 16px; padding: 0.6em 0.8em 0.7em; margin: 0.8em 0; break-inside: avoid;
+  background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%); }
+.iq-n { display: inline-block; font-family: "Poppins"; font-weight: 700; font-size: 8pt; letter-spacing: 1pt; text-transform: uppercase;
+  color: white; background: #4f46e5; padding: 0.2em 0.8em; border-radius: 999px; }
+.iq-row { display: flex; align-items: center; gap: 0.7em; margin-top: 0.45em; }
+.iq-row .toon { width: 62px; flex: none; }
+.iq-q { flex: 1; background: #eef2ff; border-radius: 4px 16px 16px 16px; padding: 0.55em 0.9em; font-family: "Poppins";
+  font-weight: 600; font-size: 10.8pt; color: #1e1b4b; }
+.iq-row.ans { justify-content: flex-end; }
+.iq-a { flex: 1; background: #f0fdfa; border: 1.5px solid #99f6e4; border-radius: 16px 4px 16px 16px; padding: 0.5em 0.9em; }
+.iq-a .who { font-family: "Kalam"; font-weight: 700; color: #0f766e; font-size: 11pt; }
+.find { margin-top: 0.5em; display: inline-block; background: #fff7ed; border: 1.5px dashed #fb923c; color: #9a3412;
+  border-radius: 999px; padding: 0.2em 0.9em; font-size: 9pt; }
+
+/* ---------- think box ---------- */
+.think { display: flex; align-items: flex-start; gap: 0.6em; margin: 1em 0; break-inside: avoid; }
+.think .toon { width: 90px; flex: none; margin-top: 0.6em; }
+.think .cloud { flex: 1; background: #ffffff; border: 2.5px solid #94a3b8; border-radius: 40px; padding: 0.8em 1.4em; position: relative; }
+.think .cloud::before { content: ""; position: absolute; left: -16px; top: 30px; width: 14px; height: 14px; border-radius: 50%;
+  border: 2.5px solid #94a3b8; background: white; }
+.think .head { font-family: "Kalam"; font-weight: 700; font-size: 15pt; color: #e11d48; }
