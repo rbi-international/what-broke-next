@@ -1911,6 +1911,100 @@ def logistic_timeline():
     save(fig, "logistic_timeline.png")
 
 
+
+def mean_median_card():
+    H = 620
+    fig, ax = card(H, "One student, one crore: the mean moves, the median does not",
+                   "Packages of 11 placed students (lakh per year), before and after one dream offer")
+    base = np.array([3.2, 3.6, 3.8, 4.0, 4.2, 4.5, 4.8, 5.0, 5.5, 6.0, 6.5])
+    for k, (vals, title) in enumerate([(base, "Without the outlier"), (np.r_[base[:-1], 100.0], "One student gets 100")]):
+        a = inset(fig, H, 50 + k * 540, 125, 490, 250)
+        show = np.minimum(vals, 14)
+        a.scatter(show, np.zeros_like(show), s=90, color=BLUE, zorder=3)
+        if vals.max() > 14:
+            a.annotate("100 lakh\n(off the chart)", (14, 0), (11.2, 0.55), fontsize=11, color=PEN, fontweight="bold",
+                       arrowprops=dict(arrowstyle="->", color=PEN))
+        a.axvline(np.mean(vals), color=ORANGE, lw=2.6)
+        a.axvline(np.median(vals), color=GREEN, lw=2.6, ls="--")
+        a.text(np.mean(vals) + (0.15 if vals.max() < 14 else -2.6), -0.7, f"mean {np.mean(vals):.1f}", color=ORANGE, fontsize=12, fontweight="bold")
+        a.text(np.median(vals) + 0.15, 0.75, f"median {np.median(vals):.1f}", color=GREEN, fontsize=12, fontweight="bold")
+        a.set_xlim(2.5, 14.5)
+        a.set_ylim(-1, 1.2)
+        a.set_yticks([])
+        a.set_xlabel("package (lakh per year)")
+        a.set_title(title, fontsize=13, color=INK, fontweight="bold")
+        a.grid(alpha=0.3, axis="x")
+    cell(ax, 60, 440, 1000, 80, "", PURPLE, PURPLE_F)
+    ax.text(80, 472, "Brochure: 'Average package 13.1 lakh!'   Typical student: about 4.5 lakh.", fontsize=13.5,
+            color=INK, fontweight="bold")
+    ax.text(80, 500, "Both numbers are true. Only one of them describes the typical student.", fontsize=12.8, color=PURPLE)
+    formula(fig, ax, 590, [("mean = sum / n", ORANGE), ("   (pulled by every value)      ", QUIET),
+                           ("median = the middle value", GREEN), ("   (ignores how far)", QUIET)], size=13.5)
+    scribble(ax, 650, 562, "always ask: mean or median?", size=15, rotation=-2)
+    save(fig, "mean_median_card.png")
+
+
+def anscombe_card():
+    H = 640
+    fig, ax = card(H, "Anscombe's quartet: same numbers, different stories",
+                   "Four datasets with the same mean, variance, correlation and best-fit line (Anscombe, 1973)")
+    x = np.array([10, 8, 13, 9, 11, 14, 6, 4, 12, 7, 5], float)
+    ys = [np.array([8.04, 6.95, 7.58, 8.81, 8.33, 9.96, 7.24, 4.26, 10.84, 4.82, 5.68]),
+          np.array([9.14, 8.14, 8.74, 8.77, 9.26, 8.10, 6.13, 3.10, 9.13, 7.26, 4.74]),
+          np.array([7.46, 6.77, 12.74, 7.11, 7.81, 8.84, 6.08, 5.39, 8.15, 6.42, 5.73])]
+    x4 = np.array([8, 8, 8, 8, 8, 8, 8, 19, 8, 8, 8], float)
+    y4 = np.array([6.58, 5.76, 7.71, 8.84, 8.47, 7.04, 5.25, 12.50, 5.56, 7.91, 6.89])
+    sets = [(x, ys[0], "I: a straight line"), (x, ys[1], "II: a curve"), (x, ys[2], "III: one outlier"),
+            (x4, y4, "IV: one point decides")]
+    xs = np.linspace(2, 20, 10)
+    for i, (xx, yy, t) in enumerate(sets):
+        a = inset(fig, H, 40 + i * 270, 125, 240, 250)
+        a.scatter(xx, yy, s=22, color=BLUE, zorder=3)
+        a.plot(xs, 3 + 0.5 * xs, color=ORANGE, lw=2)
+        a.set_xlim(2, 20)
+        a.set_ylim(2, 14)
+        a.set_title(t, fontsize=11.5, color=INK, fontweight="bold")
+        a.tick_params(labelsize=8)
+        a.grid(alpha=0.3)
+    cell(ax, 60, 410, 1000, 110, "", GREEN, GREEN_F)
+    ax.text(80, 445, "All four: mean x = 9, mean y = 7.50, variance of x = 11, correlation = 0.82, line y = 3 + 0.5x.",
+            fontsize=13, color=INK, fontweight="bold")
+    ax.text(80, 478, "A summary number squeezes a whole dataset into one value. Plot first, summarise second.",
+            fontsize=12.8, color=GREEN)
+    scribble(ax, 330, 590, "never trust a statistic you have not plotted", size=16, rotation=-1)
+    save(fig, "anscombe_card.png")
+
+
+def stats_timeline():
+    H = 720
+    fig, ax = card(H, "From coin tosses to the average man to the wisdom of crowds",
+                   "How the bell curve and the summary statistic were born")
+    events = [
+        (1733, "Abraham\nde Moivre", "mathematician", "Shows coin-toss\ncounts follow a\nbell curve, while\nadvising gamblers", ORANGE, ORANGE_F),
+        (1835, "Adolphe\nQuetelet", "astronomer", "Invents 'the\naverage man' from\nchest sizes and\ncrime records", BLUE, BLUE_F),
+        (1889, "Francis\nGalton", "polymath", "A board of pins\nturns falling beads\ninto a bell curve,\nevery time", GREEN, GREEN_F),
+        (1895, "Karl\nPearson", "statistician", "Puts correlation\ninto one number\nbetween -1 and 1", PEN, "#fde8ec"),
+        (1907, "Galton\nagain", "at a fair", "787 guesses of an\nox's weight: the\nmedian is within\n1% of the truth", PURPLE, PURPLE_F),
+        (1952, "US Air\nForce", "cockpit design", "4,063 pilots, 10\nbody sizes: not\none is average\nin all ten", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 262, who, ha="center", va="center", fontsize=11.5, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 318, field, ha="center", va="center", fontsize=10.8, color=col, fontweight="bold", style="italic")
+        ax.text(cx, 445, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "Statistics began as gamblers' arithmetic and astronomers' error curves, then turned to people, and the",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "same two lessons keep returning: averages are powerful, and no single person is average.", fontsize=12.5,
+            color=INK)
+    scribble(ax, 380, 670, "the middle of 787 guesses: almost exact!", size=16, rotation=-1)
+    save(fig, "stats_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -1964,3 +2058,6 @@ if __name__ == "__main__":
     sigmoid_squash()
     log_loss_card()
     logistic_timeline()
+    mean_median_card()
+    anscombe_card()
+    stats_timeline()

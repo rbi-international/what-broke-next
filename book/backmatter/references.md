@@ -50,3 +50,11 @@ References are listed in the order in which they first appear in this volume.
 48. L. Ouyang et al. Training language models to follow instructions with human feedback. *NeurIPS*, 2022. arXiv:2203.02155
 49. R. Rafailov et al. Direct preference optimization: your language model is secretly a reward model. *NeurIPS*, 2023. arXiv:2305.18290
 50. C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger. On calibration of modern neural networks. *ICML*, 2017. arXiv:1706.04599
+51. A. de Moivre. *Approximatio ad summam terminorum binomii (a + b)^n in seriem expansi*. London, 1733.
+52. F. J. Anscombe. Graphs in statistical analysis. *The American Statistician*, 27(1):17 to 21, 1973.
+53. F. Galton. Vox populi. *Nature*, 75:450 to 451, 1907.
+54. J. Matejka and G. Fitzmaurice. Same stats, different graphs: generating datasets with varied appearance and identical statistics through simulated annealing. *CHI*, 2017.
+55. T. Dettmers, M. Lewis, Y. Belkada and L. Zettlemoyer. LLM.int8(): 8-bit matrix multiplication for transformers at scale. *NeurIPS*, 2022. arXiv:2208.07339
+56. M. Sun, X. Chen, J. Z. Kolter and Z. Liu. Massive activations in large language models. 2024. arXiv:2402.17762
+57. T. Gebru et al. Datasheets for datasets. *Communications of the ACM*, 64(12), 2021. arXiv:1803.09010
+58. G. S. Daniels. *The "Average Man"?* Technical Note WCRD 53-7, Wright Air Development Center, US Air Force, 1952.

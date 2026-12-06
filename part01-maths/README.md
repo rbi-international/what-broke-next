@@ -15,6 +15,8 @@ real numbers, then plain words, a worked example by hand, the formula, and the s
 | I.5 | [Probability and Bayes' theorem](05_probability_bayes.ipynb) | A score between 0 and 1 is not a probability, and confident models can be confidently wrong | Counting rules, conditional probability, Bayes, Naive Bayes, softmax and temperature | Naive Bayes, calibration, LLM sampling |
 | I.6 | [Entropy, cross-entropy and KL divergence](06_entropy_cross_entropy_kl.ipynb) | Squared error is the wrong loss for probabilities and learns slowly when confidently wrong | Surprise, entropy, cross-entropy, KL divergence, perplexity | Every classifier and LLM loss, distillation, RLHF, scaling laws |
 | I.7 | [Optimisation: gradient descent to Adam](07_optimisation_sgd_momentum_adam.ipynb) | Full-batch descent is too slow, zigzags in narrow valleys and uses one step size for every weight | Learning rate, mini-batch SGD, momentum, Adam and AdamW, schedules, clipping | Training every model in the book |
+| I.8 | [Describing data: averages, spread, shape and the bell curve](08_describing_data_statistics.ipynb) | One average hides the crowd: a brochure mean of 13.1 lakh when most students get about 4.5 | Mean versus median (derived), variance, percentiles and outliers, correlation (derived as a cosine), binomial, Poisson and normal (derived), law of large numbers, central limit theorem, standard error | Every metric, error bar and benchmark comparison; I.9; conformal prediction; quantization outliers |
+| I.9 | From a sample to a decision | Is 75.2% really better than 72.6%? | Coming next | Model comparison, A/B tests, BLEU significance, leaderboards |
 
-Requirements: the Part 0 environment (`numpy`, `matplotlib`). Run notebooks from this folder with the
+Requirements: the Part 0 environment (`numpy`, `matplotlib`, and `scipy` from Chapter I.8). Run notebooks from this folder with the
 `what-broke-next` kernel.
