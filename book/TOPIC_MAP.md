@@ -93,7 +93,7 @@ they teach well; its slips are corrected in the book.
 | k-NN: Minkowski, Manhattan, Euclidean, Chebyshev, ties, grid search for k, pipelines | II.1, II.2 | Added |
 | Decision trees: entropy, Gini, information gain (hostel example), pruning | II.7 | Written |
 | Bagging, random forests, boosting (AdaBoost, gradient boosting, XGBoost) | II.8 | Written |
-| SVM: hyperplanes, maximal margin, soft margin with slack and C, kernels as feature maps, dot-product form $f(x) = \beta_0 + \sum_{i \in S}\alpha_i\langle x, x_i\rangle$, Cortes and Vapnik 1995 | II.9 | Planned |
+| SVM: hyperplanes, maximal margin, soft margin with slack and C, kernels as feature maps, dot-product form $f(x) = \beta_0 + \sum_{i \in S}\alpha_i\langle x, x_i\rangle$, Cortes and Vapnik 1995 | II.9 | Written |
 | k-means (inertia, elbow, k-means++ by Arthur and Vassilvitskii 2007, mini-batch by Sculley 2010), hierarchical clustering and dendrograms, DBSCAN (Ester et al. 1996), cluster validation (Rand, Jaccard, purity, entropy, silhouette) | II.10 | Planned |
 | PCA: standardise, covariance, eigenvectors, explained variance ratio from eigenvalues, scree plot | II.10 (seeded by I.3) | Planned |
 | Feature engineering: dates, combining features, integer versus one-hot, dummy trap, outliers by IQR or standard deviation, missing data | II.11 to II.15 | Planned |
@@ -129,7 +129,7 @@ Topics go where they first become necessary.
 | Preprocessing steps, standardisation versus normalisation | II.1, II.13 |
 | Simple, multiple, polynomial regression, OLS assumptions, R squared and adjusted R squared | II.3 (done) |
 | All-in, backward, forward, bidirectional, all-possible-models selection (2^N - 1) | II.15, taught as history with its p-value trap |
-| SVR, epsilon tube, kernel SVM, RBF, sigmoid and polynomial kernels | II.9 |
+| SVR, epsilon tube, kernel SVM, RBF, sigmoid and polynomial kernels | II.9 (done) |
 | Decision tree and random forest regression | II.7 (done), II.8 (done) |
 | Bayes wrench example, Naive Bayes walkers and drivers | I.5 (Bayes), VI (Naive Bayes) |
 | Confusion matrix, accuracy paradox, CAP curve and its grading | II.6 (CAP to add) |

@@ -47,14 +47,19 @@ def main():
                 continue
             cells = json.loads(f.read_text(encoding="utf-8"))["cells"]
             texts = [strip_attachments("".join(c["source"])) for c in cells]
-            uses = [i for i, t in enumerate(texts) if rx.search(t)]
+            uses = [i for i, t in enumerate(texts)
+                    if rx.search(t) and not t.startswith("## Contents")]
             if not uses:
                 continue
             if key(ch) < key(home):
                 for i in uses:
                     # a pointer anywhere earlier in the chapter counts
                     window = " ".join(texts[: i + 1])
-                    if not (home_ref.search(window) or part_ref.search(window)):
+                    # "Part II" counts only as a pointer from another part
+                    other_part = ch.split(".")[0] != home.split(".")[0]
+                    by_part = other_part and part_ref.search(window)
+                    pointed = home_ref.search(window) or by_part
+                    if not pointed:
                         problems.append(
                             f"{ch}: '{name}' in cell {i} before {home}, no pointer"
                         )

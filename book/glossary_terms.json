@@ -516,5 +516,40 @@
   "II.8",
   "replace a category by the share of positive labels among rows with it",
   true
+ ],
+ [
+  "support vector machine",
+  "support vector machine|\\bSVM|\\bSVC\\b",
+  "II.9",
+  "a classifier that chooses the boundary with the widest margin",
+  true
+ ],
+ [
+  "margin",
+  "\\bmargin\\b",
+  "II.9",
+  "the width of the empty street around a boundary",
+  false
+ ],
+ [
+  "hinge loss",
+  "hinge",
+  "II.9",
+  "max(0, 1 - y f): zero beyond the margin, growing with the violation",
+  true
+ ],
+ [
+  "kernel",
+  "\\bkernel\\b",
+  "II.9",
+  "a function equal to a dot product of lifted features",
+  true
+ ],
+ [
+  "Lagrange multiplier",
+  "Lagrang",
+  "II.9",
+  "a price attached to a constraint in an optimisation",
+  true
  ]
 ]

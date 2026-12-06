@@ -122,3 +122,18 @@ References are listed in the order in which they first appear in this volume.
 120. B. Lakshminarayanan, A. Pritzel and C. Blundell. Simple and scalable predictive uncertainty estimation using deep ensembles. *NeurIPS*, 2017. arXiv:1612.01474
 121. M. Wortsman et al. Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time. *ICML*, 2022. arXiv:2203.05482
 122. X. Wang et al. Self-consistency improves chain of thought reasoning in language models. *ICLR*, 2023. arXiv:2203.11171
+123. V. Vapnik and A. Lerner. Pattern recognition using generalized portrait method. *Automation and Remote Control*, 24:774 to 780, 1963.
+124. M. A. Aizerman, E. M. Braverman and L. I. Rozonoer. Theoretical foundations of the potential function method in pattern recognition learning. *Automation and Remote Control*, 25:821 to 837, 1964.
+125. B. E. Boser, I. M. Guyon and V. N. Vapnik. A training algorithm for optimal margin classifiers. *Proceedings of the Fifth Annual Workshop on Computational Learning Theory (COLT)*, 144 to 152, 1992.
+126. C. Cortes and V. Vapnik. Support-vector networks. *Machine Learning*, 20(3):273 to 297, 1995.
+127. J. C. Platt. Sequential minimal optimization: a fast algorithm for training support vector machines. Microsoft Research Technical Report MSR-TR-98-14, 1998.
+128. C.-C. Chang and C.-J. Lin. LIBSVM: a library for support vector machines. *ACM Transactions on Intelligent Systems and Technology*, 2(3):27, 2011.
+129. J. C. Platt. Probabilistic outputs for support vector machines and comparisons to regularized likelihood methods. In *Advances in Large Margin Classifiers*, MIT Press, 1999.
+130. D. DeCoste and B. Schölkopf. Training invariant support vector machines. *Machine Learning*, 46:161 to 190, 2002.
+131. T. Joachims. Text categorization with support vector machines: learning with many relevant features. *ECML*, LNCS 1398, 137 to 142, 1998.
+132. S. Dumais, J. Platt, D. Heckerman and M. Sahami. Inductive learning algorithms and representations for text categorization. *CIKM*, 1998.
+133. A. Rahimi and B. Recht. Random features for large-scale kernel machines. *NeurIPS*, 2007.
+134. A. Jacot, F. Gabriel and C. Hongler. Neural tangent kernel: convergence and generalization in neural networks. *NeurIPS*, 2018. arXiv:1806.07572
+135. K. Choromanski et al. Rethinking attention with Performers. *ICLR*, 2021. arXiv:2009.14794
+136. I. Guyon. Data mining history: the invention of support vector machines. KDnuggets, July 2016.
+

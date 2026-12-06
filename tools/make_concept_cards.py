@@ -2593,6 +2593,103 @@ def xgboost_card():
     save(fig, "xgboost_card.png")
 
 
+def svm_margin_card():
+    H = 660
+    fig, ax = card(H, "Many lines separate them; one leaves the widest street",
+                   "Two groups of students, three perfect lines, and the maximum-margin one")
+    neg = np.array([[1.0, 2.0], [2.0, 1.0], [0.8, 0.6], [1.5, 0.3], [0.3, 1.4], [1.6, 1.0]])
+    pos = np.array([[3.0, 4.0], [4.0, 3.0], [4.4, 4.2], [3.6, 4.8], [4.9, 3.3], [3.6, 3.6]])
+    xs = np.linspace(-0.5, 5.5, 50)
+    for k, (title, lines, street) in enumerate([("any line that separates", [(-0.5, 3.5), (-2.0, 6.5), (-1.0, 4.2)], False),
+                                                ("the widest street", [], True)]):
+        a = inset(fig, H, 60 + k * 520, 110, 440, 380)
+        a.scatter(neg[:, 0], neg[:, 1], s=70, color=ORANGE, label="not placed", zorder=3)
+        a.scatter(pos[:, 0], pos[:, 1], s=70, color=GREEN, marker="s", label="placed", zorder=3)
+        for m, c in lines:
+            a.plot(xs, m * xs + c, "--", color=QUIET, lw=1.6)
+        if street:
+            a.fill_between(xs, 3 - xs, 7 - xs, color=BLUE_F, alpha=0.9, zorder=1)
+            a.plot(xs, 5 - xs, color=BLUE, lw=2.4)
+            a.plot(xs, 3 - xs, ":", color=BLUE, lw=1.6)
+            a.plot(xs, 7 - xs, ":", color=BLUE, lw=1.6)
+            for px, py in [(1, 2), (2, 1), (3, 4), (4, 3)]:
+                a.scatter([px], [py], s=260, facecolors="none", edgecolors=INK, lw=1.8, zorder=4)
+        a.set_xlim(-0.2, 5.4)
+        a.set_ylim(-0.2, 5.4)
+        a.set_title(title, fontsize=13, color=INK)
+        a.legend(fontsize=9.5, loc="upper left")
+        a.grid(alpha=0.25)
+    ax.text(40, 530, "Circled students touch the street: the support vectors. Move any other student and the line does not change.",
+            fontsize=12.5, color=INK)
+    formula(fig, ax, 625, [("margin = ", INK), ("2 / ||w||", GREEN), ("     minimise ", QUIET), ("||w||^2 / 2", ORANGE),
+                           ("  so that every  ", QUIET), ("y (w . x + b) >= 1", BLUE)], size=14)
+    scribble(ax, 640, 575, "the safest line is the farthest from both", size=15, rotation=-2)
+    save(fig, "svm_margin_card.png")
+
+
+def kernel_card():
+    H = 660
+    fig, ax = card(H, "No straight line? Lift the data, then cut",
+                   "A ring of placed students around a core of not placed ones")
+    rng = np.random.default_rng(0)
+    r = np.r_[rng.uniform(0, 1, 40), rng.uniform(1.6, 2.4, 40)]
+    t = rng.uniform(0, 2 * np.pi, 80)
+    P = np.c_[r * np.cos(t), r * np.sin(t)]
+    lab = np.r_[np.zeros(40), np.ones(40)]
+    a = inset(fig, H, 60, 110, 420, 350)
+    a.scatter(P[lab == 0, 0], P[lab == 0, 1], s=40, color=ORANGE, label="inside: not placed")
+    a.scatter(P[lab == 1, 0], P[lab == 1, 1], s=40, color=GREEN, marker="s", label="ring: placed")
+    a.set_title("in (x1, x2): no line works", fontsize=13, color=INK)
+    a.set_aspect("equal")
+    a.legend(fontsize=9, loc="upper right")
+    a.grid(alpha=0.25)
+    b = inset(fig, H, 600, 110, 440, 350)
+    z = (P ** 2).sum(1)
+    b.scatter(P[lab == 0, 0], z[lab == 0], s=40, color=ORANGE)
+    b.scatter(P[lab == 1, 0], z[lab == 1], s=40, color=GREEN, marker="s")
+    b.axhline(1.8, color=BLUE, lw=2.4)
+    b.set_xlabel("x1")
+    b.set_ylabel("new feature x1^2 + x2^2")
+    b.set_title("add x1^2 + x2^2: one flat cut works", fontsize=13, color=INK)
+    b.grid(alpha=0.25)
+    ax.annotate("", xy=(555, 300), xytext=(495, 300), arrowprops=dict(arrowstyle="-|>", color=QUIET, lw=2))
+    ax.text(40, 540, "A kernel does this lift without ever building the new features: it only needs dot products in the lifted space.",
+            fontsize=12.5, color=INK)
+    formula(fig, ax, 625, [("k(x, z) = ", INK), ("(x . z)^2", ORANGE), (" = ", INK), ("phi(x) . phi(z)", GREEN),
+                           ("     RBF: k = exp(-gamma ||x - z||^2)", BLUE)], size=14)
+    scribble(ax, 700, 575, "curved in 2-D, straight when lifted", size=15, rotation=-2)
+    save(fig, "kernel_card.png")
+
+
+def svm_timeline():
+    H = 720
+    fig, ax = card(H, "From a Moscow institute to Bell Labs", "Where support vector machines came from")
+    events = [
+        (1963, "Vapnik and\nLerner", "Moscow", "The generalized\nportrait: the line\nwith the widest gap", ORANGE, ORANGE_F),
+        (1964, "Aizerman,\nBraverman,\nRozonoer", "Moscow", "Potential functions:\nthe first kernel\ntrick", BLUE, BLUE_F),
+        (1992, "Boser, Guyon\nand Vapnik", "Bell Labs", "Widest gap plus\nkernels: the SVM", GREEN, GREEN_F),
+        (1995, "Cortes and\nVapnik", "Bell Labs", "Soft margin: allow\nmistakes, priced\nby C", PEN, "#fde8ec"),
+        (1998, "John\nPlatt", "Microsoft", "SMO: solve the dual\ntwo numbers at\na time", PURPLE, PURPLE_F),
+        (2002, "DeCoste and\nScholkopf", "JPL, MPI", "0.56% error on\nhandwritten digits\n(MNIST)", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 272, who, ha="center", va="center", fontsize=11.5, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 340, field, ha="center", va="center", fontsize=10.5, color=col, fontweight="bold", style="italic")
+        ax.text(cx, 450, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "The widest-gap idea waited almost thirty years for its partner, the kernel, which came from a rival",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "group at the same Moscow institute. Joined at Bell Labs, they led machine learning until deep networks took over.",
+            fontsize=12.5, color=INK)
+    scribble(ax, 640, 670, "two old ideas, one office", size=15, rotation=-2)
+    save(fig, "svm_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -2667,3 +2764,6 @@ if __name__ == "__main__":
     boosting_card()
     ensembles_timeline()
     xgboost_card()
+    svm_margin_card()
+    kernel_card()
+    svm_timeline()
