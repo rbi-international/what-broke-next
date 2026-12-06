@@ -51,6 +51,15 @@ Every chapter answers four questions:
 | Think and interview | Open questions, and the questions interviewers actually ask, with model answers |
 | What broke next | The bridge to the next chapter |
 
+## Read the book
+
+- **Online, one page per chapter:** [rbi-international.github.io/what-broke-next](https://rbi-international.github.io/what-broke-next/)
+- **PDF:** [download the latest draft](https://github.com/rbi-international/what-broke-next/releases/latest/download/what-broke-next-volume-1.pdf), or see all drafts on the [releases page](https://github.com/rbi-international/what-broke-next/releases).
+
+Both are generated from the executed notebooks in this repository, so they always match the code. The website
+rebuilds itself after every push. To build them yourself: `cd tools && python build_site.py` for the website, and
+`python tools/build_book.py` for the PDF (see `book/requirements-book.txt`).
+
 ## Book map
 
 The book has 17 parts in 4 volumes. Notebooks are released part by part; the status column shows what is
