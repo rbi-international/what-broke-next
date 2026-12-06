@@ -2562,6 +2562,37 @@ def ensembles_timeline():
     save(fig, "ensembles_timeline.png")
 
 
+def xgboost_card():
+    H = 660
+    fig, ax = card(H, "XGBoost scores a split with two sums per side",
+                   "Four students, start at p = 0.5, lambda = 1: g = p - y and h = p(1 - p)")
+    cell(ax, 40, 105, 420, 300, "", BLUE, BLUE_F)
+    ax.text(250, 132, "the students", ha="center", fontsize=13, fontweight="bold", color=BLUE)
+    rows = [("CGPA", "placed", "g", "h"), ("6", "0", "+0.5", "0.25"), ("7", "0", "+0.5", "0.25"),
+            ("8", "1", "-0.5", "0.25"), ("9", "1", "-0.5", "0.25")]
+    for i, r in enumerate(rows):
+        for j, t in enumerate(r):
+            ax.text(90 + j * 100, 175 + i * 45, t, ha="center", fontsize=13, family="monospace",
+                    fontweight="bold" if i == 0 else "normal", color=INK)
+    splits = [("CGPA < 6.5", "G 0.5 | H 0.25", "G -0.5 | H 0.75", "gain 0.171", QUIET, "#f3f4f6"),
+              ("CGPA < 7.5", "G 1.0 | H 0.5", "G -1.0 | H 0.5", "gain 0.667", GREEN, GREEN_F),
+              ("CGPA < 8.5", "G 0.5 | H 0.75", "G -0.5 | H 0.25", "gain 0.171", QUIET, "#f3f4f6")]
+    for k, (q, left, right, gain, col, fill) in enumerate(splits):
+        y = 105 + k * 100
+        cell(ax, 500, y, 560, 85, "", col, fill)
+        ax.text(520, y + 30, q, fontsize=13, fontweight="bold", color=INK)
+        ax.text(680, y + 30, "left  " + left, fontsize=11.5, color=INK, family="monospace")
+        ax.text(680, y + 62, "right " + right, fontsize=11.5, color=INK, family="monospace")
+        ax.text(520, y + 62, gain, fontsize=12.5, fontweight="bold", color=col)
+    ax.text(40, 450, "Best split: CGPA < 7.5. Leaf weights -G/(H + lambda) = -1/1.5 = -0.667 and +0.667;", fontsize=12.5, color=INK)
+    ax.text(40, 478, "times the learning rate 0.3: -0.2 and +0.2, so p becomes 0.450 and 0.550.", fontsize=12.5, color=INK)
+    ax.text(40, 506, "Each child has H = 0.5. With the default min_child_weight = 1, XGBoost would refuse this split.", fontsize=12.5, color=PEN)
+    formula(fig, ax, 625, [("gain = 1/2 [ ", INK), ("GL^2/(HL+lambda)", ORANGE), (" + ", INK), ("GR^2/(HR+lambda)", GREEN),
+                           (" - G^2/(H+lambda) ] - gamma", INK)], size=14)
+    scribble(ax, 760, 420, "sums of g and h, nothing more", size=15, rotation=-2)
+    save(fig, "xgboost_card.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -2635,3 +2666,4 @@ if __name__ == "__main__":
     forest_vote_card()
     boosting_card()
     ensembles_timeline()
+    xgboost_card()
