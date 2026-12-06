@@ -154,4 +154,16 @@ References are listed in the order in which they first appear in this volume.
 152. L. McInnes, J. Healy and J. Melville. UMAP: uniform manifold approximation and projection for dimension reduction. 2018. arXiv:1802.03426
 153. M. Caron, P. Bojanowski, A. Joulin and M. Douze. Deep clustering for unsupervised learning of visual features. *ECCV*, 2018. arXiv:1807.05520
 154. A. Abbas, K. Tirumala, D. Simig, S. Ganguli and A. S. Morcos. SemDeDup: data-efficient learning at web-scale through semantic deduplication. 2023. arXiv:2303.09540
+155. D. B. Rubin. Inference and missing data. *Biometrika*, 63(3):581 to 592, 1976.
+156. A. P. Dempster, N. M. Laird and D. B. Rubin. Maximum likelihood from incomplete data via the EM algorithm. *Journal of the Royal Statistical Society, Series B*, 39(1):1 to 38, 1977.
+157. D. B. Rubin. *Multiple Imputation for Nonresponse in Surveys*. New York: Wiley, 1987.
+158. S. van Buuren and C. G. M. Oudshoorn. Flexible multivariate imputation by MICE. TNO report PG/VGZ/99.054, Leiden, 1999.
+159. S. van Buuren and K. Groothuis-Oudshoorn. mice: multivariate imputation by chained equations in R. *Journal of Statistical Software*, 45(3):1 to 67, 2011.
+160. O. Troyanskaya et al. Missing value estimation methods for DNA microarrays. *Bioinformatics*, 17(6):520 to 525, 2001.
+161. D. J. Stekhoven and P. Bühlmann. MissForest: non-parametric missing value imputation for mixed-type data. *Bioinformatics*, 28(1):112 to 118, 2012.
+162. J. Yoon, J. Jordon and M. van der Schaar. GAIN: missing data imputation using generative adversarial nets. *ICML*, 2018. arXiv:1806.02920
+163. Y. Tashiro, J. Song, Y. Song and S. Ermon. CSDI: conditional score-based diffusion models for probabilistic time series imputation. *NeurIPS*, 2021. arXiv:2107.03502
+164. D. Jarrett et al. HyperImpute: generalized iterative imputation with automatic model selection. *ICML*, 2022. arXiv:2206.07769
+165. M. Mangel and F. J. Samaniego. Abraham Wald's work on aircraft survivability. *Journal of the American Statistical Association*, 79(386):259 to 267, 1984.
+166. K. Naik. Feature engineering live sessions (missing values, categorical features, transformations, outliers, feature selection). YouTube and iNeuron course material, 2020.
 

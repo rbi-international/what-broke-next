@@ -96,7 +96,7 @@ they teach well; its slips are corrected in the book.
 | SVM: hyperplanes, maximal margin, soft margin with slack and C, kernels as feature maps, dot-product form $f(x) = \beta_0 + \sum_{i \in S}\alpha_i\langle x, x_i\rangle$, Cortes and Vapnik 1995 | II.9 | Written |
 | k-means (inertia, elbow, k-means++ by Arthur and Vassilvitskii 2007, mini-batch by Sculley 2010), hierarchical clustering and dendrograms, DBSCAN (Ester et al. 1996), cluster validation (Rand, Jaccard, purity, entropy, silhouette) | II.10 | Written |
 | PCA: standardise, covariance, eigenvectors, explained variance ratio from eigenvalues, scree plot | II.10 (seeded by I.3) | Written |
-| Feature engineering: dates, combining features, integer versus one-hot, dummy trap, outliers by IQR or standard deviation, missing data | II.11 to II.15 | Planned |
+| Feature engineering: dates, combining features, integer versus one-hot, dummy trap, outliers by IQR or standard deviation, missing data | II.11 to II.15 | II.11 written |
 | Naive Bayes (golf example with Laplace smoothing for zero counts), Gaussian NB, TF-IDF table | VI (seeded by I.5 Bayes) | Planned |
 | ML project lifecycle: HLD, LLD, dev/UAT/prod, KPIs, data sharing agreement, IoT pipeline (MQTT, Kafka), file validation, cluster-then-model, retraining, hypercare; DVC, Docker, CI/CD | XV | Planned |
 

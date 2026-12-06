@@ -593,5 +593,26 @@
   "II.10",
   "the tree of merges in hierarchical clustering",
   true
+ ],
+ [
+  "imputation",
+  "imput",
+  "II.11",
+  "filling missing values with estimates",
+  true
+ ],
+ [
+  "MCAR, MAR, MNAR",
+  "\\bMCAR\\b|\\bMNAR\\b|missing at random",
+  "II.11",
+  "Rubin's three reasons a value can be missing",
+  true
+ ],
+ [
+  "column transformer",
+  "ColumnTransformer|make_column_transformer",
+  "II.11",
+  "sends different columns through different preprocessing steps",
+  true
  ]
 ]

@@ -2831,6 +2831,97 @@ def unsupervised_timeline():
     save(fig, "unsupervised_timeline.png")
 
 
+def missing_types_card():
+    H = 640
+    fig, ax = card(H, "Why is it missing? Three answers, three different problems",
+                   "The partner college's file: each column lost values for a different reason")
+    panels = [("MCAR", "missing completely at random", "communication", BLUE, BLUE_F,
+               ["absent on test day,", "by pure chance", "", "gaps look like", "everyone else"],
+               "safe to ignore the reason"),
+              ("MAR", "missing at random (given what we see)", "aptitude", ORANGE, ORANGE_F,
+               ["CGPA below 6.8:", "48% missing", "CGPA 6.8 or above:", "5% missing", ""],
+               "use the other columns"),
+              ("MNAR", "missing not at random", "internships", PEN, "#fde8ec",
+               ["0 internships:", "35% left it blank", "1 or more:", "4% left it blank", ""],
+               "the gap itself is a clue")]
+    for i, (short, long, col, c, f, lines, fix) in enumerate(panels):
+        x = 40 + i * 345
+        cell(ax, x, 110, 320, 380, "", c, f)
+        ax.text(x + 160, 145, short, ha="center", fontsize=22, fontweight="bold", color=c)
+        ax.text(x + 160, 180, long, ha="center", fontsize=11, color=INK, style="italic")
+        ax.text(x + 160, 222, "column: " + col, ha="center", fontsize=12.5, color=INK, family="monospace")
+        for j, t in enumerate(lines):
+            ax.text(x + 160, 270 + j * 30, t, ha="center", fontsize=12.5, color=INK)
+        ax.text(x + 160, 460, fix, ha="center", fontsize=12.5, color=c, fontweight="bold")
+    ax.text(40, 530, "Only MCAR is harmless. MAR can be repaired from other columns. MNAR cannot be detected from the data",
+            fontsize=12.3, color=INK)
+    ax.text(40, 556, "alone: it needs knowledge of how the data was collected.", fontsize=12.3, color=INK)
+    formula(fig, ax, 625, [("MCAR: ", BLUE), ("P(miss) constant   ", QUIET), ("MAR: ", ORANGE),
+                           ("P(miss) depends on seen columns   ", QUIET), ("MNAR: ", PEN), ("on the value", QUIET)], size=14)
+    save(fig, "missing_types_card.png")
+
+
+def imputers_card():
+    H = 660
+    fig, ax = card(H, "Seven ways to fill one gap",
+                   "Five students; B and E have no aptitude score. Their true scores were 42 and 50")
+    rows = [("student", "CGPA", "aptitude"), ("A", "8.0", "70"), ("B", "6.0", "?"), ("C", "7.0", "55"),
+            ("D", "9.0", "80"), ("E", "6.5", "?")]
+    cell(ax, 40, 110, 300, 300, "", BLUE, BLUE_F)
+    for i, r in enumerate(rows):
+        for j, t in enumerate(r):
+            ax.text(90 + j * 95, 145 + i * 48, t, ha="center", fontsize=13, family="monospace",
+                    fontweight="bold" if i == 0 else "normal", color=PEN if t == "?" else INK)
+    methods = [("mean", "68.3 and 68.3", "keeps the mean, shrinks the spread"),
+               ("median", "70 and 70", "robust to outliers"),
+               ("random sample", "e.g. 80 and 55", "keeps the spread, adds noise"),
+               ("end of distribution", "mean + 3 sd", "marks gaps as extreme"),
+               ("arbitrary value", "-1 and -1", "a flag trees can split on"),
+               ("k-nearest (k = 2, by CGPA)", "62.5 and 62.5", "borrows from similar students"),
+               ("iterative (regress on CGPA)", "43.3 and 49.6", "closest to the truth here")]
+    for i, (m, v, note) in enumerate(methods):
+        y = 120 + i * 52
+        col = GREEN if i == 6 else INK
+        ax.text(380, y + 14, m, fontsize=12.5, fontweight="bold", color=col)
+        ax.text(680, y + 14, v, fontsize=12.5, color=col, family="monospace")
+        ax.text(380, y + 36, note, fontsize=11, color=QUIET)
+    ax.text(40, 520, "B and E have low CGPA, and low-CGPA students skipped the first test (MAR). Mean and median fill them",
+            fontsize=12.3, color=INK)
+    ax.text(40, 546, "with the typical high-CGPA score; a method that uses CGPA gets much closer.", fontsize=12.3, color=INK)
+    formula(fig, ax, 630, [("add a flag: ", INK), ("aptitude_missing = 1", ORANGE),
+                           ("   so the model can still see where the gaps were", QUIET)], size=14)
+    scribble(ax, 760, 470, "fill, but remember", size=15, rotation=-2)
+    save(fig, "imputers_card.png")
+
+
+def missing_timeline():
+    H = 720
+    fig, ax = card(H, "From survey gaps to learned imputers", "How the treatment of missing data grew up")
+    events = [
+        (1976, "Donald\nRubin", "statistics", "Names MCAR, MAR\nand MNAR", ORANGE, ORANGE_F),
+        (1977, "Dempster, Laird\nand Rubin", "statistics", "The EM algorithm:\nestimate as if\nthe gaps were filled", BLUE, BLUE_F),
+        (1987, "Donald\nRubin", "surveys", "Multiple imputation:\nfill several times,\ncombine", GREEN, GREEN_F),
+        (1999, "van Buuren and\nOudshoorn", "medicine", "MICE: chained\nequations, one\ncolumn at a time", PEN, "#fde8ec"),
+        (2001, "Troyanskaya\net al.", "biology", "KNNimpute for\ngene expression\narrays", PURPLE, PURPLE_F),
+        (2012, "Stekhoven and\nBuhlmann", "statistics", "missForest:\nrandom forests\nfill the gaps", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 272, who, ha="center", va="center", fontsize=11.5, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 340, field, ha="center", va="center", fontsize=10.5, color=col, fontweight="bold", style="italic")
+        ax.text(cx, 450, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "The big shift was from asking \"what number goes in the gap?\" to asking \"why is it a gap?\".",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "The answer to the second question decides which answers to the first are safe.", fontsize=12.5, color=INK)
+    scribble(ax, 640, 670, "a gap is data too", size=15, rotation=-2)
+    save(fig, "missing_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -2913,3 +3004,6 @@ if __name__ == "__main__":
     dbscan_card()
     pca_card()
     unsupervised_timeline()
+    missing_types_card()
+    imputers_card()
+    missing_timeline()
