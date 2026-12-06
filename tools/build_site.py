@@ -29,7 +29,7 @@ def front_slug(title):
     return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-") + ".html"
 
 
-def page(title, body, prev=None, nxt=None, pager=True):
+def page(title, body, prev=None, nxt=None, pager=True, side="", here=""):
     """Wrap one page of the book in the site layout, with navigation at the top and bottom."""
     nav = ['<nav class="pager">']
     nav.append(f'<a class="prev" href="{prev[0]}">&larr; {html.escape(prev[1])}</a>' if prev else "<span></span>")
@@ -48,13 +48,17 @@ def page(title, body, prev=None, nxt=None, pager=True):
 <script defer src="katex/katex.min.js"></script>
 <script defer src="katex/contrib/auto-render.min.js"></script>
 </head><body>
-<header class="topbar"><a href="index.html"><b>What Broke Next</b></a>
+<header class="topbar"><button class="menu" onclick="document.body.classList.toggle('side-open')" aria-label="Chapters">&#9776;</button>
+<a class="brand" href="index.html"><b>What Broke Next</b></a>
 <a class="pdf" href="{PDF_URL}">Download the PDF</a></header>
+{mark_here(side, here)}
 <main>{nav}{body}{nav}</main>
 <footer class="foot">What Broke Next, Volume 1 (draft). Text CC BY-NC-SA 4.0, code MIT.
 Every page is generated from the tested notebooks at <a href="{REPO_URL}">{REPO_URL.removeprefix("https://")}</a>.</footer>
 <script>
 document.addEventListener("DOMContentLoaded", () => {{
+  const here = document.querySelector(".side a.here");
+  if (here) here.scrollIntoView({{block: "center"}});
   renderMathInElement(document.body, {{delimiters: [
     {{left: "\\\\[", right: "\\\\]", display: true}}, {{left: "\\\\(", right: "\\\\)", display: false}},
     {{left: "$$", right: "$$", display: true}}], throwOnError: false}});
@@ -69,7 +73,28 @@ def opening_line(nb_path):
     return m.group(1) if m else ""
 
 
-def index_page(parts, fronts):
+def mark_here(side, here):
+    """Highlight the current page in the left index."""
+    return re.sub(rf'<a (class="([^"]*)" )?href="{re.escape(here)}"',
+                  lambda m: f'<a class="{(m.group(2) or "") + " here"}" href="{here}"', side, count=1) if here else side
+
+
+def sidebar(parts, fronts):
+    """The left index on every page: front matter, then each part with its chapters."""
+    out = ['<aside class="side"><a class="side-home" href="index.html">Contents</a>']
+    out.append('<div class="side-group">Before the chapters</div>')
+    out += [f'<a href="{href}">{html.escape(t)}</a>' for href, t in fronts[:5]]
+    for part, chapters in parts:
+        out.append(f'<div class="side-group part-{part["key"]}">Part {part["key"]} &middot; {html.escape(part["title"])}</div>')
+        out += [f'<a class="ch part-{part["key"]}" href="{href}"><b>{num}</b> {html.escape(title)}</a>'
+                for href, num, title, _ in chapters]
+    out.append('<div class="side-group">At the back</div>')
+    out += [f'<a href="{href}">{html.escape(t)}</a>' for href, t in fronts[5:]]
+    out.append(f'<a class="side-pdf" href="{PDF_URL}">Download the PDF</a></aside>')
+    return "".join(out)
+
+
+def index_page(parts, fronts, side):
     rows = [bb.cover(), '<section class="contents-home">']
     rows.append('<div class="start"><a class="btn" href="' + fronts[0][0] + '">Start reading</a>'
                 f'<a class="btn ghost" href="{PDF_URL}">Download the PDF</a></div>')
@@ -85,7 +110,7 @@ def index_page(parts, fronts):
                         f'<span class="t">{html.escape(title)}</span><span class="o">{html.escape(line)}</span></a>')
         rows.append("</div>")
     rows.append("</section>")
-    return page("Contents", "".join(rows), pager=False)
+    return page("Contents", "".join(rows), pager=False, side=side, here="index.html")
 
 
 def build():
@@ -131,11 +156,12 @@ def build():
     fronts += [("references.html", "References"), ("about-the-author.html", "About the author"),
                ("copyright.html", "Copyright")]
 
+    side = sidebar(parts, fronts)
     for i, (href, title, body) in enumerate(order):
         prev = order[i - 1][:2] if i > 0 else None
         nxt = order[i + 1][:2] if i + 1 < len(order) else None
-        (SITE / href).write_text(page(title, body, prev, nxt), encoding="utf-8")
-    (SITE / "index.html").write_text(index_page(parts, fronts), encoding="utf-8")
+        (SITE / href).write_text(page(title, body, prev, nxt, side=side, here=href), encoding="utf-8")
+    (SITE / "index.html").write_text(index_page(parts, fronts, side), encoding="utf-8")
     print("wrote", SITE.relative_to(bb.ROOT), "with", len(order) + 1, "pages")
 
 

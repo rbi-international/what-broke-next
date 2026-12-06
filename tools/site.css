@@ -2,7 +2,7 @@
 
 html { font-size: 16.5px; background: #f6f7fb; }
 body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Color Emoji", sans-serif; }
-main { max-width: 860px; margin: 0 auto; padding: 18px 20px 40px; background: #ffffff; min-height: 100vh;
+main { max-width: 860px; margin: 0 auto 0 calc(290px + max(0px, (100vw - 290px - 860px) / 2)); padding: 18px 20px 40px; background: #ffffff; min-height: 100vh;
   box-shadow: 0 0 0 1px #e5e7eb; }
 .hid { display: none; }
 .page-break, .chapter { break-before: auto; }
@@ -61,4 +61,29 @@ img { height: auto; }
   .cover h1 { font-size: 2.4rem; }
   .mythfact { grid-template-columns: 1fr; }
   .pager a { max-width: 45%; font-size: 0.8rem; }
+}
+
+/* left index */
+.menu { display: none; background: none; border: 0; color: #ffffff; font-size: 1.4rem; cursor: pointer; margin-right: 8px; }
+.topbar .brand { margin-right: auto; }
+.side { position: fixed; top: 48px; left: 0; bottom: 0; width: 290px; overflow-y: auto; background: #0b1020;
+  padding: 14px 10px 30px; font-size: 0.86rem; z-index: 9; }
+.side a { display: block; color: #cbd5e1; padding: 6px 10px; border-radius: 8px; line-height: 1.35; }
+.side a:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
+.side a.here { background: #facc15; color: #1e1b4b; font-weight: 700; }
+.side a.ch b { color: #93c5fd; margin-right: 4px; }
+.side a.ch.part-0 b { color: #5eead4; }
+.side a.here b { color: #1e1b4b !important; }
+.side-home { font-family: "Poppins", sans-serif; font-weight: 700; color: #ffffff !important; }
+.side-group { margin: 14px 10px 4px; font-family: "Poppins", sans-serif; font-weight: 700; font-size: 0.72rem;
+  letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8; }
+.side-pdf { margin-top: 16px; background: #facc15; color: #1e1b4b !important; font-weight: 700; text-align: center; }
+.foot { margin-left: 290px; }
+
+@media (max-width: 1000px) {
+  .menu { display: inline-block; }
+  main { margin: 0 auto; }
+  .foot { margin-left: 0; }
+  .side { transform: translateX(-100%); transition: transform 0.2s; box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3); }
+  body.side-open .side { transform: none; }
 }
