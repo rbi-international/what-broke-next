@@ -22,3 +22,6 @@ References are listed in the order in which they first appear in this volume.
 20. T. Bayes and R. Price. An essay towards solving a problem in the doctrine of chances. *Philosophical Transactions of the Royal Society of London*, 53:370 to 418, 1763. doi:10.1098/rstl.1763.0053
 21. C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger. On calibration of modern neural networks. *ICML*, 2017. arXiv:1706.04599
 22. A. N. Angelopoulos and S. Bates. A gentle introduction to conformal prediction and distribution-free uncertainty quantification. arXiv:2107.07511, 2021.
+23. C. E. Shannon. A mathematical theory of communication. *Bell System Technical Journal*, 27:379 to 423 and 623 to 656, 1948.
+24. S. Kullback and R. A. Leibler. On information and sufficiency. *Annals of Mathematical Statistics*, 22(1):79 to 86, 1951.
+25. J. Kaplan et al. Scaling laws for neural language models. arXiv:2001.08361, 2020.

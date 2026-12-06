@@ -1188,6 +1188,154 @@ def bayes_timeline():
     save(fig, "bayes_timeline.png")
 
 
+# ------------------------------------------------------------ Chapter I.6 cards
+def surprise_bits():
+    H = 670
+    fig, ax = card(H, "Surprise: rare news carries more information",
+                   "How many yes/no questions would you need to learn the outcome? That count is measured in bits")
+    items = [("fair coin lands heads", 1 / 2, BLUE), ("a die shows six", 1 / 6, GREEN),
+             ("one card from a deck of 8", 1 / 8, PURPLE), ("rain in Jaisalmer today", 1 / 50, ORANGE),
+             ("the sun rises tomorrow", 0.999999, QUIET)]
+    for k, (name, p, col) in enumerate(items):
+        y = 120 + k * 72
+        bits = -np.log2(p)
+        ax.text(40, y + 26, name, fontsize=13, color=INK, va="center")
+        ax.text(340, y + 26, f"p = {p:.6g}" if p < 0.9 else "p = 0.999999", fontsize=12.5, family="monospace",
+                color=QUIET, va="center")
+        width = bits * 72
+        ax.add_patch(FancyBboxPatch((520, y + 8), max(width, 3), 36, boxstyle="round,pad=0,rounding_size=6",
+                                    facecolor=col, edgecolor=col, alpha=0.85))
+        ax.text(530 + max(width, 3), y + 26, f"{bits:.2f} bits", fontsize=13, fontweight="bold", color=col, va="center")
+    cell(ax, 40, 482, 1020, 50, "Three yes/no questions find one card among 8: 'top half?', 'top quarter?', 'left one?'  So 1/8 = 3 bits.",
+         PURPLE, PURPLE_F, size=12.8, bold=False)
+    formula(fig, ax, 640, [("surprise(x) = ", INK), ("-log2", ORANGE), (" p(x)", BLUE),
+                           ("       certain news (p = 1) carries 0 bits", QUIET)], size=14)
+    scribble(ax, 640, 562, "boring news = almost 0 bits!", size=16, rotation=-2)
+    save(fig, "surprise_bits.png")
+
+
+def entropy_bars():
+    H = 660
+    fig, ax = card(H, "Entropy: the average surprise of a whole distribution",
+                   "Three weather forecasts for tomorrow. Which one tells you the least before it happens?")
+    dists = [("Desert town", [0.97, 0.01, 0.01, 0.01], ORANGE), ("Hill town", [0.5, 0.3, 0.1, 0.1], GREEN),
+             ("No idea at all", [0.25, 0.25, 0.25, 0.25], PURPLE)]
+    labels = ["sun", "cloud", "rain", "snow"]
+    for i, (name, p, col) in enumerate(dists):
+        x = 40 + i * 352
+        ia = inset(fig, H, x + 20, 140, 290, 230)
+        ia.bar(labels, p, color=col, alpha=0.85)
+        ia.set_ylim(0, 1)
+        ia.grid(axis="y", alpha=0.3)
+        ia.tick_params(labelsize=10)
+        h = -sum(q * np.log2(q) for q in p)
+        ax.text(x + 165, 118, name, ha="center", fontsize=14, fontweight="bold", color=col)
+        ax.text(x + 165, 432, f"H = {h:.2f} bits", ha="center", fontsize=16, family="monospace", fontweight="bold",
+                color=col)
+    ax.text(40, 488, "Low entropy: you can almost guess tomorrow.  High entropy: every outcome is equally possible.",
+            fontsize=12.8, color=INK)
+    ax.text(40, 514, "For 4 outcomes the maximum is log2(4) = 2 bits, reached only when all four are equally likely.",
+            fontsize=12.8, color=QUIET)
+    formula(fig, ax, 630, [("H(p) = ", INK), ("- sum over x of ", QUIET), ("p(x)", BLUE), (" log2 ", ORANGE), ("p(x)", BLUE),
+                           ("     = the expected surprise", QUIET)], size=14)
+    scribble(ax, 700, 556, "uncertainty, measured!", size=16, rotation=-2)
+    save(fig, "entropy_bars.png")
+
+
+def cross_entropy_curve():
+    H = 620
+    fig, ax = card(H, "Cross-entropy loss: pay -log of the probability you gave the right answer",
+                   "The correct next word is 'tea'. Three models, three different amounts of pain")
+    ia = inset(fig, H, 60, 110, 470, 370)
+    p = np.linspace(0.005, 1, 400)
+    ia.plot(p, -np.log(p), color=INK, lw=2.4)
+    for q, col in [(0.9, GREEN), (0.4, ORANGE), (0.02, PEN)]:
+        ia.scatter([q], [-np.log(q)], s=90, color=col, zorder=3)
+    ia.set_xlabel("probability given to the correct word")
+    ia.set_ylabel("loss = -ln p")
+    ia.set_ylim(0, 5.5)
+    ia.grid(alpha=0.3)
+    rows = [("confident and right", 0.9, GREEN), ("unsure", 0.4, ORANGE), ("confident and WRONG", 0.02, PEN)]
+    for k, (name, q, col) in enumerate(rows):
+        y = 140 + k * 90
+        cell(ax, 580, y, 480, 72, "", col, "white")
+        ax.text(600, y + 26, f"{name}: P(tea) = {q}", fontsize=13.5, fontweight="bold", color=col)
+        ax.text(600, y + 54, f"loss = -ln {q} = {-np.log(q):.2f}", fontsize=13.5, family="monospace", color=INK)
+    ax.text(580, 435, "The loss shoots up as p goes to 0: a confident", fontsize=12.8, color=INK)
+    ax.text(580, 460, "mistake is punished far more than a shy one.", fontsize=12.8, color=INK)
+    formula(fig, ax, 590, [("loss = ", INK), ("- ln ", ORANGE), ("p(correct)", BLUE),
+                           ("      averaged over every token in the training data", QUIET)], size=14)
+    scribble(ax, 620, 520, "this is how every LLM is trained!", size=16, rotation=-2)
+    save(fig, "cross_entropy_curve.png")
+
+
+def kl_two_dists():
+    H = 600
+    fig, ax = card(H, "KL divergence: the extra surprise of using the wrong distribution",
+                   "Real weather p versus a model's forecast q. KL counts the bits wasted by believing q")
+    labels = ["sun", "cloud", "rain", "snow"]
+    p = np.array([0.5, 0.3, 0.1, 0.1])
+    q = np.array([0.25, 0.25, 0.25, 0.25])
+    ia = inset(fig, H, 60, 110, 470, 330)
+    xs = np.arange(4)
+    ia.bar(xs - 0.2, p, width=0.4, color=GREEN, label="p: real")
+    ia.bar(xs + 0.2, q, width=0.4, color=PURPLE, alpha=0.75, label="q: model")
+    ia.set_xticks(xs, labels)
+    ia.set_ylim(0, 0.62)
+    ia.legend()
+    ia.grid(axis="y", alpha=0.3)
+    h = -(p * np.log2(p)).sum()
+    ce = -(p * np.log2(q)).sum()
+    kl_pq = (p * np.log2(p / q)).sum()
+    kl_qp = (q * np.log2(q / p)).sum()
+    ax.text(580, 140, f"entropy H(p)        = {h:.3f} bits", fontsize=13.5, family="monospace", color=GREEN, fontweight="bold")
+    ax.text(580, 176, f"cross-entropy H(p,q) = {ce:.3f} bits", fontsize=13.5, family="monospace", color=PURPLE,
+            fontweight="bold")
+    ax.text(580, 212, f"KL(p || q) = {ce:.3f} - {h:.3f} = {kl_pq:.3f}", fontsize=13.5, family="monospace", color=ORANGE,
+            fontweight="bold")
+    cell(ax, 580, 250, 480, 120, "", ORANGE, ORANGE_F)
+    ax.text(600, 282, "Swap the roles and you get a", fontsize=13, color=INK)
+    ax.text(600, 308, f"different number: KL(q || p) = {kl_qp:.3f}", fontsize=13, family="monospace", color=ORANGE,
+            fontweight="bold")
+    ax.text(600, 344, "So KL is not a distance. Order matters.", fontsize=13, fontweight="bold", color=INK)
+    ax.text(580, 410, "KL = 0 only when the two distributions are equal.", fontsize=12.8, color=QUIET)
+    formula(fig, ax, 570, [("KL(p || q) = ", INK), ("H(p, q)", PURPLE), (" - ", INK), ("H(p)", GREEN),
+                           (" = sum p(x) log (p(x) / q(x))", QUIET)], size=14)
+    scribble(ax, 640, 470, "wasted bits, never negative!", size=16, rotation=-2)
+    save(fig, "kl_two_dists.png")
+
+
+def info_timeline():
+    H = 720
+    fig, ax = card(H, "From steam engines to chatbots: one word, entropy",
+                   "A physicist's measure of disorder became an engineer's measure of information, then every LLM's loss")
+    events = [
+        (1865, "Rudolf\nClausius", "physicist", "Names entropy\nwhile studying\nhow heat engines\nwaste energy", ORANGE, ORANGE_F),
+        (1877, "Ludwig\nBoltzmann", "physicist", "Links entropy\nto counting the\nways a system\ncan be arranged", PEN, "#fde8ec"),
+        (1948, "Claude\nShannon", "engineer,\nBell Labs", "Measures\ninformation in\nbits: entropy of\na message", BLUE, BLUE_F),
+        (1951, "Kullback and\nLeibler", "mathematicians,\ncodebreakers", "Define the\ndivergence\nbetween two\ndistributions", GREEN, GREEN_F),
+        (2015, "Hinton, Vinyals,\nDean", "Google", "Distillation:\na small model\ncopies a big one's\nprobabilities", PURPLE, PURPLE_F),
+        (2022, "InstructGPT", "OpenAI", "RLHF with a\nKL penalty keeps\nthe chatbot near\nits base model", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 262, who, ha="center", va="center", fontsize=11.5, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 322, field, ha="center", va="center", fontsize=10.8, color=col, fontweight="bold", style="italic",
+                linespacing=1.1)
+        ax.text(cx, 445, what, ha="center", va="center", fontsize=10.4, color=INK, linespacing=1.4)
+    ax.text(40, 590, "Boltzmann counted arrangements of molecules; Shannon counted yes/no questions. The formulas match,",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "and the name followed. Today the same quantity is the loss every language model minimises.",
+            fontsize=12.5, color=INK)
+    scribble(ax, 470, 672, "heat, telephones, then words!", size=16, rotation=-1)
+    save(fig, "info_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -1218,3 +1366,8 @@ if __name__ == "__main__":
     conditional_table()
     bayes_tree()
     bayes_timeline()
+    surprise_bits()
+    entropy_bars()
+    cross_entropy_curve()
+    kl_two_dists()
+    info_timeline()
