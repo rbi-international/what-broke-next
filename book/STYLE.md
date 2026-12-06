@@ -14,6 +14,8 @@ to create boxes: start a blockquote with the emoji and the bold label shown.
 | `> ✍️ **Try it:**` | A 1-minute exercise; the answer follows `*Answer:*` | Green panel, answer printed upside-down style at the end |
 | `> ✏️ text` | A teacher's handwritten note | Red handwriting in the margin |
 | `> 🔗 **Connects to:**` | Where this idea returns later in the book | Blue link panel |
+| `> 🕰️ **Why it came:**` | Who built it, what they were stuck on, and the hurdles on the way. Every chapter has one, near "What broke" | Old-paper panel in a serif font |
+| `> 🎉 **Fun fact:**` | A true, checkable surprise about the topic. Every chapter has at least one | Pink confetti panel |
 | `> ❌ **Myth:**` then `> ✅ **Fact:**` | Myth buster | Two-column myth and fact panel |
 | `> 🤔 **Think**` | Open questions with no single answer, as a numbered list | Confused cartoon with a thought cloud |
 | `> 🎤 **Interview**` | List items `**Q:** ...`, `**A:** ...`, `**Find it:** ...` on separate lines | One card per question: confused cartoon asks, lightbulb cartoon answers, a pointer to the section |

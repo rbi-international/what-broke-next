@@ -6,8 +6,6 @@
 from zero to production and interview-ready.**
 
 <a href="https://rbi-international.github.io/what-broke-next/"><img src="https://img.shields.io/badge/📖%20Read%20the%20book%20online-4338ca?style=for-the-badge" alt="Read the book online"></a>
-&nbsp;
-<a href="https://rbi-international.github.io/what-broke-next/what-broke-next-volume-1.pdf"><img src="https://img.shields.io/badge/⬇%20Download%20the%20PDF-facc15?style=for-the-badge&labelColor=facc15&color=facc15" alt="Download the PDF"></a>
 
 [![Check notebooks](https://github.com/rbi-international/what-broke-next/actions/workflows/notebooks.yml/badge.svg)](https://github.com/rbi-international/what-broke-next/actions/workflows/notebooks.yml)
 [![Publish the online book](https://github.com/rbi-international/what-broke-next/actions/workflows/pages.yml/badge.svg)](https://github.com/rbi-international/what-broke-next/actions/workflows/pages.yml)
@@ -30,13 +28,13 @@ from zero to production and interview-ready.**
 </tr>
 </table>
 
-**Or read the designed PDF.** Every chapter opens with a calm story, then a chat between the characters, then the idea
+**Designed like a printed book.** Every chapter opens with a calm story, then a chat between the characters, then the idea
 picture-first. It ends with a revision sheet, a "think about it" box and an interview corner where every answer
 says where in the chapter to find it.
 
-<a href="https://rbi-international.github.io/what-broke-next/what-broke-next-volume-1.pdf"><img src="assets/readme/pdf_front.png" alt="Front pages of the PDF: cover, dedication and contents"></a>
+<a href="https://rbi-international.github.io/what-broke-next/"><img src="assets/readme/pdf_front.png" alt="Front pages: cover, dedication and contents"></a>
 
-<a href="https://rbi-international.github.io/what-broke-next/what-broke-next-volume-1.pdf"><img src="assets/readme/pdf_inside.png" alt="Inside a chapter: opening story, chat, revision sheet and interview corner"></a>
+<a href="https://rbi-international.github.io/what-broke-next/"><img src="assets/readme/pdf_inside.png" alt="Inside a chapter: opening story, chat, revision sheet and interview corner"></a>
 
 **Every idea gets a picture card with real numbers before any symbol**, with a teacher's red-pen notes.
 
@@ -97,12 +95,10 @@ Every chapter answers four questions:
 | | Where | Notes |
 | --- | --- | --- |
 | 🌐 | **[Online, one page per chapter](https://rbi-international.github.io/what-broke-next/)** | Left index, works on phones, rebuilt after every push |
-| 📕 | **[PDF, Volume 1 (draft)](https://rbi-international.github.io/what-broke-next/what-broke-next-volume-1.pdf)** | The designed book, rebuilt with the website |
 | 💻 | **The notebooks in this repository** | Run every example yourself: start with [Part 0](part00-workbench/) |
 
-Both the website and the PDF are generated from the executed notebooks, so they always match the code. To build them
-yourself: `cd tools && python build_site.py` for the website, and `python tools/build_book.py` for the PDF (see
-`book/requirements-book.txt`).
+The website is generated from the executed notebooks, so it always matches the code, and it rebuilds itself after
+every push. The book is free to read online; a downloadable edition will come when Volume 1 is finished.
 
 ## Book map
 

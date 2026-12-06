@@ -15,3 +15,7 @@ References are listed in the order in which they first appear in this volume.
 13. S. Deerwester, S. T. Dumais, G. W. Furnas, T. K. Landauer and R. Harshman. Indexing by latent semantic analysis. *Journal of the American Society for Information Science*, 41(6):391 to 407, 1990.
 14. S. Brin and L. Page. The anatomy of a large-scale hypertextual Web search engine. *Computer Networks and ISDN Systems*, 30(1 to 7):107 to 117, 1998.
 15. D. E. Rumelhart, G. E. Hinton and R. J. Williams. Learning representations by back-propagating errors. *Nature*, 323:533 to 536, 1986. doi:10.1038/323533a0
+16. H. J. Kelley. Gradient theory of optimal flight paths. *ARS Journal*, 30(10), 1960. doi:10.2514/8.5282
+17. M. Minsky and S. Papert. *Perceptrons: An Introduction to Computational Geometry*. MIT Press, 1969.
+18. S. Linnainmaa. The representation of the cumulative rounding error of an algorithm as a Taylor expansion of the local rounding errors. Master's thesis (in Finnish), University of Helsinki, 1970.
+19. P. J. Werbos. *Beyond Regression: New Tools for Prediction and Analysis in the Behavioral Sciences*. PhD thesis, Harvard University, 1974.

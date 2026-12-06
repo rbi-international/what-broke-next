@@ -1038,6 +1038,38 @@ def backprop_graph():
     save(fig, "backprop_graph.png")
 
 
+def backprop_timeline():
+    H = 740
+    fig, ax = card(H, "Who gave us backpropagation? Almost nobody from AI",
+                   "Thirty years, five fields, one idea: send the error backwards with the chain rule")
+    events = [
+        (1960, "Henry Kelley", "aerospace\nengineer", "Best flight paths\nfor rockets:\ngradients sent\nback through time", BLUE, BLUE_F),
+        (1962, "Frank\nRosenblatt", "psychologist", "Names 'back-\npropagating error\ncorrection' but\ncannot make it work", ORANGE, ORANGE_F),
+        (1969, "Minsky and\nPapert", "AI, MIT", "One-layer nets\ncannot learn XOR.\nHidden layers?\nNobody can train", PEN, "#fde8ec"),
+        (1970, "Seppo\nLinnainmaa", "mathematician", "Thesis on rounding\nerrors: reverse\nmode in FORTRAN.\nNo neural nets", GREEN, GREEN_F),
+        (1974, "Paul Werbos", "social\nscientist", "PhD thesis: use it\nto train neural\nnetworks. Almost\nnobody notices", PURPLE, PURPLE_F),
+        (1986, "Rumelhart,\nHinton, Williams", "psychology,\ncognitive science", "Nature paper:\nhidden layers\nlearn features.\nThe field wakes up", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 262, who, ha="center", va="center", fontsize=11.5, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 322, field, ha="center", va="center", fontsize=10.8, color=col, fontweight="bold", style="italic",
+                linespacing=1.1)
+        ax.text(cx, 445, what, ha="center", va="center", fontsize=10.4, color=INK, linespacing=1.4)
+    ax.text(40, 585, "The stuck problem (1969 to 1986): networks with hidden layers could in principle learn XOR and much more,",
+            fontsize=12.5, color=INK)
+    ax.text(40, 611, "but nobody could say how much blame each hidden weight deserved for an error: the credit assignment problem.",
+            fontsize=12.5, color=INK)
+    ax.text(40, 650, "The answer, the chain rule from Section 6, had been known since Leibniz. It was sitting in other departments.",
+            fontsize=12.5, color=QUIET)
+    scribble(ax, 470, 698, "rockets, rounding errors, economics, psychology!", size=16, rotation=-1)
+    save(fig, "backprop_timeline.png")
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -1063,3 +1095,4 @@ if __name__ == "__main__":
     gradient_map()
     chain_gears()
     backprop_graph()
+    backprop_timeline()

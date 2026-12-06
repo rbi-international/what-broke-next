@@ -5,7 +5,8 @@ content and design. Run from the repository root:
 
     python tools/build_site.py
 
-Writes book/site/. Open book/site/index.html in a browser to preview it.
+Writes book/site/. Open book/site/index.html in a browser to preview it. The site is read-only online:
+it offers no PDF download while the book is a draft.
 Needs: markdown, pymdown-extensions, pygments, nbformat, pypdf (no Chrome needed).
 """
 
@@ -18,7 +19,6 @@ import nbformat
 
 SITE = bb.BOOK / "site"
 REPO_URL = "https://github.com/rbi-international/what-broke-next"
-PDF_URL = "what-broke-next-volume-1.pdf"  # copied into the site by the workflow
 
 
 def slug(num):
@@ -49,8 +49,7 @@ def page(title, body, prev=None, nxt=None, pager=True, side="", here=""):
 <script defer src="katex/contrib/auto-render.min.js"></script>
 </head><body>
 <header class="topbar"><button class="menu" onclick="document.body.classList.toggle('side-open')" aria-label="Chapters">&#9776;</button>
-<a class="brand" href="index.html"><b>What Broke Next</b></a>
-<a class="pdf" href="{PDF_URL}">Download the PDF</a></header>
+<a class="brand" href="index.html"><b>What Broke Next</b></a><span class="draft-tag">Free online edition &middot; draft</span></header>
 {mark_here(side, here)}
 <main>{nav}{body}{nav}</main>
 <footer class="foot">What Broke Next, Volume 1 (draft). Text CC BY-NC-SA 4.0, code MIT.
@@ -90,14 +89,13 @@ def sidebar(parts, fronts):
                 for href, num, title, _ in chapters]
     out.append('<div class="side-group">At the back</div>')
     out += [f'<a href="{href}">{html.escape(t)}</a>' for href, t in fronts[5:]]
-    out.append(f'<a class="side-pdf" href="{PDF_URL}">Download the PDF</a></aside>')
+    out.append("</aside>")
     return "".join(out)
 
 
 def index_page(parts, fronts, side):
     rows = [bb.cover(), '<section class="contents-home">']
-    rows.append('<div class="start"><a class="btn" href="' + fronts[0][0] + '">Start reading</a>'
-                f'<a class="btn ghost" href="{PDF_URL}">Download the PDF</a></div>')
+    rows.append('<div class="start"><a class="btn" href="' + fronts[0][0] + '">Start reading</a></div>')
     rows.append('<h2>Before the chapters</h2><div class="front-links">')
     rows += [f'<a href="{href}">{html.escape(t)}</a>' for href, t in fronts]
     rows.append("</div>")
