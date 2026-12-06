@@ -2005,6 +2005,71 @@ def stats_timeline():
     save(fig, "stats_timeline.png")
 
 
+
+def ci_card():
+    H = 640
+    fig, ax = card(H, "A 95% confidence interval: the net, not the fish",
+                   "40 different samples of 30 students each; each gives an interval for the true average package")
+    rng = np.random.default_rng(11)
+    mu, sd, n = 4.8, 1.76, 30
+    a = inset(fig, H, 60, 100, 600, 405)
+    miss = 0
+    for i in range(40):
+        smp = rng.normal(mu, sd, n)
+        m, se = smp.mean(), smp.std(ddof=1) / np.sqrt(n)
+        lo, hi = m - 1.96 * se, m + 1.96 * se
+        ok = lo <= mu <= hi
+        miss += not ok
+        a.plot([lo, hi], [i, i], color=GREEN if ok else PEN, lw=2.4)
+        a.scatter([m], [i], s=14, color=INK, zorder=3)
+    a.axvline(mu, color=BLUE, lw=2, ls="--")
+    a.text(mu + 0.03, 40.5, "true mean (unknown in real life)", color=BLUE, fontsize=11, fontweight="bold")
+    a.set_ylim(-1, 43)
+    a.set_yticks([])
+    a.set_xlabel("average package (lakh)")
+    a.grid(alpha=0.3, axis="x")
+    ax.text(700, 150, f"{40 - miss} of 40 intervals catch the true mean", fontsize=14, fontweight="bold", color=GREEN)
+    ax.text(700, 180, f"{miss} miss it (red)", fontsize=14, fontweight="bold", color=PEN)
+    cell(ax, 690, 220, 400, 160, "", PURPLE, PURPLE_F)
+    ax.text(710, 255, "'95%' describes the method:", fontsize=12.8, color=INK, fontweight="bold")
+    ax.text(710, 283, "about 95 in 100 nets thrown this", fontsize=12.8, color=INK)
+    ax.text(710, 309, "way catch the true value.", fontsize=12.8, color=INK)
+    ax.text(710, 345, "Any one net either caught it or not.", fontsize=12.8, color=PURPLE, fontweight="bold")
+    formula(fig, ax, 600, [("mean ", INK), ("+/- 1.96 x ", ORANGE), ("s / sqrt(n)", GREEN),
+                           ("     standard error from Chapter I.8", QUIET)], size=14)
+    scribble(ax, 720, 460, "throw the net, check the catch", size=15, rotation=-2)
+    save(fig, "ci_card.png")
+
+
+def testing_timeline():
+    H = 720
+    fig, ax = card(H, "A brewer, a tea party and a bootstrap",
+                   "How we learned to tell a real difference from luck")
+    events = [
+        (1908, "W. S. Gosset\n('Student')", "Guinness brewer", "Small samples of\nbarley need a new\ncurve: the t\ndistribution", ORANGE, ORANGE_F),
+        (1925, "Ronald\nFisher", "statistician", "His textbook makes\n'p below 0.05' a\nconvenient rule\nof thumb", BLUE, BLUE_F),
+        (1933, "Neyman and\nPearson", "statisticians", "Tests as decisions:\ntwo kinds of error,\nfalse alarms and\nmisses", GREEN, GREEN_F),
+        (1935, "The lady\ntasting tea", "Fisher's story", "Can she taste\nwhether milk went\nin first? 8 cups\ndecide", PEN, "#fde8ec"),
+        (1979, "Bradley\nEfron", "statistician", "The bootstrap:\nresample your own\ndata to measure\nuncertainty", PURPLE, PURPLE_F),
+        (2024, "Error bars\nfor evals", "LLM evaluation", "Benchmarks for\nlanguage models\nget confidence\nintervals", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 262, who, ha="center", va="center", fontsize=11.5, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 318, field, ha="center", va="center", fontsize=10.8, color=col, fontweight="bold", style="italic")
+        ax.text(cx, 445, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "Every step answered the same question with better tools: is this difference real, or would it",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "disappear if we looked again with a fresh sample?", fontsize=12.5, color=INK)
+    scribble(ax, 420, 670, "the t-test was born in a brewery!", size=16, rotation=-1)
+    save(fig, "testing_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -2061,3 +2126,5 @@ if __name__ == "__main__":
     mean_median_card()
     anscombe_card()
     stats_timeline()
+    ci_card()
+    testing_timeline()

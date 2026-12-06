@@ -58,3 +58,16 @@ References are listed in the order in which they first appear in this volume.
 56. M. Sun, X. Chen, J. Z. Kolter and Z. Liu. Massive activations in large language models. 2024. arXiv:2402.17762
 57. T. Gebru et al. Datasheets for datasets. *Communications of the ACM*, 64(12), 2021. arXiv:1803.09010
 58. G. S. Daniels. *The "Average Man"?* Technical Note WCRD 53-7, Wright Air Development Center, US Air Force, 1952.
+59. Student (W. S. Gosset). The probable error of a mean. *Biometrika*, 6(1):1 to 25, 1908.
+60. R. A. Fisher. *Statistical Methods for Research Workers*. Edinburgh: Oliver and Boyd, 1925.
+61. R. A. Fisher. *The Design of Experiments*. Edinburgh: Oliver and Boyd, 1935.
+62. J. Neyman and E. S. Pearson. On the problem of the most efficient tests of statistical hypotheses. *Philosophical Transactions of the Royal Society A*, 231:289 to 337, 1933.
+63. B. Efron. Bootstrap methods: another look at the jackknife. *The Annals of Statistics*, 7(1):1 to 26, 1979.
+64. Q. McNemar. Note on the sampling error of the difference between correlated proportions or percentages. *Psychometrika*, 12(2):153 to 157, 1947.
+65. R. L. Wasserstein and N. A. Lazar. The ASA statement on p-values: context, process, and purpose. *The American Statistician*, 70(2):129 to 133, 2016.
+66. C. R. Charig, D. R. Webb, S. R. Payne and J. E. Wickham. Comparison of treatment of renal calculi by open surgery, percutaneous nephrolithotomy, and extracorporeal shockwave lithotripsy. *BMJ*, 292:879 to 882, 1986.
+67. R. Kohavi and S. Thomke. The surprising power of online experiments. *Harvard Business Review*, September to October 2017.
+68. E. Miller. Adding error bars to evals: a statistical approach to language model evaluations. 2024. arXiv:2411.00640
+69. P. Koehn. Statistical significance tests for machine translation evaluation. *EMNLP*, 2004.
+70. R. Dror, G. Baumer, S. Shlomov and R. Reichart. The hitchhiker's guide to testing statistical significance in natural language processing. *ACL*, 2018.
+71. A. N. Angelopoulos and S. Bates. A gentle introduction to conformal prediction and distribution-free uncertainty quantification. 2021. arXiv:2107.07511

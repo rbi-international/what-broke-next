@@ -68,6 +68,7 @@ BOXES = [  # (marker at the start of a blockquote, css class, heading shown)
     ("🎉 **Fun fact:**", "fun", "Fun fact"),
     ("🕰️ **Why it came:**", "history", "Why it came"),
     ("🔬 **Research frontier:**", "frontier", "Research frontier"),
+    ("📏 **Statistics check:**", "statcheck", "Statistics check"),
 ]
 STEPS = {"👀": "see", "🗣️": "words", "✍️": "hand", "🧮": "formula", "💻": "code"}
 AVATARS = {"Ananya": "#7c3aed", "Kabir": "#0d9488", "Ravi": "#ea580c", "Asha": "#db2777"}

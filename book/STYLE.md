@@ -48,3 +48,8 @@ frontier box, a Myth buster, a ⚡ Revision sheet, 🤔 Think questions, a 🎤 
 ⏭️ What broke next. When an idea has a dramatic origin (as backpropagation does), give it a full "The story behind"
 section with a timeline card and a small code demo of the problem that was stuck. Every fact must be checked against a
 source before it goes in.
+
+
+## Statistics check box
+
+`> 📏 **Statistics check:**` follows any comparison of models or groups in Part II onward: give the 95% interval, use a paired test when the same examples are scored twice, and point to Chapter I.9.
