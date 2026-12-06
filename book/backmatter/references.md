@@ -107,3 +107,18 @@ References are listed in the order in which they first appear in this volume.
 105. L. Grinsztajn, E. Oyallon and G. Varoquaux. Why do tree-based models still outperform deep learning on typical tabular data? *NeurIPS Datasets and Benchmarks*, 2022. arXiv:2207.08815
 106. N. Hollmann et al. Accurate predictions on small data with a tabular foundation model. *Nature*, 637:319 to 326, 2025.
 107. L. Breiman. Random forests. *Machine Learning*, 45(1):5 to 32, 2001.
+108. L. Breiman. Bagging predictors. *Machine Learning*, 24(2):123 to 140, 1996.
+109. T. K. Ho. Random decision forests. *Proceedings of the 3rd International Conference on Document Analysis and Recognition*, 278 to 282, 1995.
+110. M. Kearns and L. G. Valiant. Cryptographic limitations on learning Boolean formulae and finite automata. *Journal of the ACM*, 41(1):67 to 95, 1994 (first circulated 1988).
+111. R. E. Schapire. The strength of weak learnability. *Machine Learning*, 5(2):197 to 227, 1990.
+112. Y. Freund and R. E. Schapire. A decision-theoretic generalization of on-line learning and an application to boosting. *Journal of Computer and System Sciences*, 55(1):119 to 139, 1997.
+113. J. Friedman, T. Hastie and R. Tibshirani. Additive logistic regression: a statistical view of boosting. *Annals of Statistics*, 28(2):337 to 407, 2000.
+114. J. H. Friedman. Greedy function approximation: a gradient boosting machine. *Annals of Statistics*, 29(5):1189 to 1232, 2001.
+115. T. Chen and C. Guestrin. XGBoost: a scalable tree boosting system. *KDD*, 2016. arXiv:1603.02754
+116. G. Ke et al. LightGBM: a highly efficient gradient boosting decision tree. *NeurIPS*, 2017.
+117. L. Prokhorenkova, G. Gusev, A. Vorobev, A. V. Dorogush and A. Gulin. CatBoost: unbiased boosting with categorical features. *NeurIPS*, 2018. arXiv:1706.09516
+118. J. Zhu, H. Zou, S. Rosset and T. Hastie. Multi-class AdaBoost. *Statistics and Its Interface*, 2(3):349 to 360, 2009.
+119. J. Shotton et al. Real-time human pose recognition in parts from single depth images. *CVPR*, 2011.
+120. B. Lakshminarayanan, A. Pritzel and C. Blundell. Simple and scalable predictive uncertainty estimation using deep ensembles. *NeurIPS*, 2017. arXiv:1612.01474
+121. M. Wortsman et al. Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time. *ICML*, 2022. arXiv:2203.05482
+122. X. Wang et al. Self-consistency improves chain of thought reasoning in language models. *ICLR*, 2023. arXiv:2203.11171

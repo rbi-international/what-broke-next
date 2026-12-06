@@ -467,5 +467,47 @@
   "II.7",
   "How much accuracy drops when one feature's column is shuffled.",
   true
+ ],
+ [
+  "ensemble",
+  "\\bensembles?\\b",
+  "II.8",
+  "a group of models whose answers are combined by a vote or an average",
+  false
+ ],
+ [
+  "bagging",
+  "\\bbagging\\b|\\bBagging",
+  "II.8",
+  "bootstrap aggregating: train each model on a bootstrap sample and average them",
+  true
+ ],
+ [
+  "random forest",
+  "random forest|RandomForest",
+  "II.8",
+  "bagged trees that choose each split among a random subset of features",
+  true
+ ],
+ [
+  "out-of-bag",
+  "out-of-bag|oob_score",
+  "II.8",
+  "the training cases a bootstrap sample left out, used as a free test set",
+  true
+ ],
+ [
+  "AdaBoost",
+  "AdaBoost",
+  "II.8",
+  "boosting by reweighting the cases the previous models got wrong",
+  true
+ ],
+ [
+  "gradient boosting",
+  "gradient boosting|GradientBoosting|XGBoost|LightGBM|CatBoost",
+  "II.8",
+  "adding small trees one at a time, each fitted to the negative gradient of the loss",
+  true
  ]
 ]

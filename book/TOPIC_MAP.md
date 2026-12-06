@@ -92,7 +92,7 @@ they teach well; its slips are corrected in the book.
 | Confusion matrix, the 100-person virus example, accuracy paradox, precision, recall, F1, ROC from WW2 radar, AUC | II.6 | Added |
 | k-NN: Minkowski, Manhattan, Euclidean, Chebyshev, ties, grid search for k, pipelines | II.1, II.2 | Added |
 | Decision trees: entropy, Gini, information gain (hostel example), pruning | II.7 | Written |
-| Bagging, random forests, boosting (AdaBoost, gradient boosting, XGBoost) | II.8 | Planned |
+| Bagging, random forests, boosting (AdaBoost, gradient boosting, XGBoost) | II.8 | Written |
 | SVM: hyperplanes, maximal margin, soft margin with slack and C, kernels as feature maps, dot-product form $f(x) = \beta_0 + \sum_{i \in S}\alpha_i\langle x, x_i\rangle$, Cortes and Vapnik 1995 | II.9 | Planned |
 | k-means (inertia, elbow, k-means++ by Arthur and Vassilvitskii 2007, mini-batch by Sculley 2010), hierarchical clustering and dendrograms, DBSCAN (Ester et al. 1996), cluster validation (Rand, Jaccard, purity, entropy, silhouette) | II.10 | Planned |
 | PCA: standardise, covariance, eigenvectors, explained variance ratio from eigenvalues, scree plot | II.10 (seeded by I.3) | Planned |
@@ -130,7 +130,7 @@ Topics go where they first become necessary.
 | Simple, multiple, polynomial regression, OLS assumptions, R squared and adjusted R squared | II.3 (done) |
 | All-in, backward, forward, bidirectional, all-possible-models selection (2^N - 1) | II.15, taught as history with its p-value trap |
 | SVR, epsilon tube, kernel SVM, RBF, sigmoid and polynomial kernels | II.9 |
-| Decision tree and random forest regression | II.7 (done), II.8 |
+| Decision tree and random forest regression | II.7 (done), II.8 (done) |
 | Bayes wrench example, Naive Bayes walkers and drivers | I.5 (Bayes), VI (Naive Bayes) |
 | Confusion matrix, accuracy paradox, CAP curve and its grading | II.6 (CAP to add) |
 | k-means, random initialisation trap, k-means++, WCSS and elbow, hierarchical clustering, linkages, dendrograms | II.10 |
@@ -138,7 +138,7 @@ Topics go where they first become necessary.
 | Multi-armed bandit, regret, UCB, Thompson sampling | I.10 (Thompson, done), V (UCB) |
 | Bag of words, classical versus deep NLP | VI |
 | PCA, LDA, kernel PCA (QDA moves to classifiers) | II.10 |
-| k-fold, grid search, XGBoost, CatBoost | II.2 (done), II.8 |
+| k-fold, grid search, XGBoost, CatBoost | II.2 (done), II.8 (done) |
 | CNN: convolution by hand, ReLU, max pooling, flattening, full connection, softmax and cross-entropy table | IV |
 | VGG, transfer learning ("chop off the head"), fine-tuning, feature-extraction pipeline, greedy layer-wise pre-training | IV |
 | ResNet identity and conv blocks, Inception, 1x1 convolution cost (315M to 88M multiplies), global pooling, numerically stable softmax | IV |
