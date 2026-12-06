@@ -58,7 +58,7 @@ available now.
 
 | Volume | Part | Title | Status |
 | --- | --- | --- | --- |
-| 1. Foundations | 0 | [Before We Begin: Python, environments, Git and GitHub](part00-workbench/) | **Available** |
+| 1. Foundations | 0 | [Before We Begin: Python, environments, Git, GitHub and VS Code](part00-workbench/) | **Available** |
 | 1. Foundations | I | The Language of Learning: maths for AI | Planned |
 | 1. Foundations | II | Pattern Classification and Classical Machine Learning | Planned |
 | 2. Neurons | III | The Artificial Neuron and Neural Networks | Planned |
@@ -88,7 +88,7 @@ Before any AI, every student needs a working setup and the habits that every tea
 | 0.4 | [Git basics](part00-workbench/04_git_basics.ipynb) | init, add, commit, log, diff, undo safely, `.gitignore`, keeping secrets out |
 | 0.5 | [Branches, merge and rebase](part00-workbench/05_git_branches_merge_rebase.ipynb) | Branches, fast-forward and three-way merges, resolving conflicts, rebase and when not to |
 | 0.6 | [GitHub teamwork](part00-workbench/06_github_teamwork_push_pull_pr.ipynb) | clone, push, pull, fetch, rejected pushes, pull requests, reviews, forks, SSH keys |
-| 0.7 | VS Code setup | Coming next: Python and Jupyter extensions, kernels, Git panel, Ruff format on save |
+| 0.7 | [VS Code setup](part00-workbench/07_vscode_setup.ipynb) | Extensions, matching interpreter, kernel and terminal, Ruff format on save, Git panel, debugging |
 
 Every Git command in notebooks 0.4 to 0.6 runs for real, inside temporary practice folders, so you can experiment
 without touching your own projects. The team notebook simulates GitHub with a local repository, so it works offline.
@@ -131,8 +131,10 @@ you are using and whether every package for Part 0 is installed.
 
 ### Using VS Code
 
-Open the `what-broke-next` folder in VS Code, install the **Python** and **Jupyter** extensions, open any notebook
-and pick the `what-broke-next` kernel from the top right. A full VS Code chapter (0.7) is the next release.
+Open the `what-broke-next` folder in VS Code (`code .`) and click **Install** when it offers the recommended
+extensions. The repository's `.vscode/settings.json` turns on Ruff formatting on save. Then open any notebook and
+pick the `what-broke-next` kernel at the top right. Chapter
+[0.7](part00-workbench/07_vscode_setup.ipynb) covers the full setup, Git in VS Code and debugging.
 
 ## Repository structure
 
@@ -145,7 +147,8 @@ what-broke-next/
 ├── assets/                   diagrams used in the README and notebooks
 ├── tools/
 │   └── make_diagrams.py      regenerates every diagram in assets/
-├── part00-workbench/         Part 0 notebooks (0.1 to 0.6)
+├── part00-workbench/         Part 0 notebooks (0.1 to 0.7)
+├── .vscode/                  shared VS Code settings and recommended extensions
 ├── .github/workflows/        CI: lint with Ruff, then run every notebook on Ubuntu and Windows
 ├── CONTRIBUTING.md           branch, commit and pull request rules for contributors
 ├── LICENSE                   MIT, for all code

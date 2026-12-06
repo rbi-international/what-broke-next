@@ -476,7 +476,74 @@ def journey():
     save(fig, "journey.png")
 
 
+def vscode_layout():
+    fig, ax = canvas(1100, 560)
+    title(
+        ax,
+        "The five areas of the VS Code window",
+        "A schematic map (not a screenshot): learn the names, because every guide uses them",
+    )
+    x0, y0, w, h = 30, 85, 1040, 440
+    ax.add_patch(
+        FancyBboxPatch((x0, y0), w, h, boxstyle="round,pad=0,rounding_size=10",
+                       linewidth=1.6, edgecolor=EDGE, facecolor="#f8fafc")
+    )
+    # 1 activity bar
+    ax.add_patch(FancyBboxPatch((x0 + 10, y0 + 10), 60, h - 60,
+                                boxstyle="round,pad=0,rounding_size=8", linewidth=1.6,
+                                edgecolor=PURPLE, facecolor=PURPLE_FILL))
+    ax.text(x0 + 40, y0 + 40, "1", ha="center", fontsize=16, fontweight="bold", color=PURPLE)
+    ax.text(x0 + 40, y0 + 62, "Activity", ha="center", fontsize=9, color=PURPLE)
+    ax.text(x0 + 40, y0 + 76, "bar", ha="center", fontsize=9, color=PURPLE)
+    for i, label in enumerate(["Files", "Search", "Git", "Run", "Ext."]):
+        ax.text(x0 + 40, y0 + 120 + i * 50, label, ha="center", fontsize=9.5, color=QUIET)
+    # 2 side bar
+    box(ax, x0 + 80, y0 + 10, 230, h - 60, "2. Side bar",
+        ("Explorer: your files", "Source Control: Git", "Extensions"), edge=GREEN, fill=GREEN_FILL)
+    # 3 editor
+    box(ax, x0 + 320, y0 + 10, 710, 240, "3. Editor",
+        ("notebooks and .py files, in tabs", "kernel picker at the top right"),
+        edge=ACCENT, fill=ACCENT_FILL)
+    # 4 panel
+    box(ax, x0 + 320, y0 + 260, 710, 120, "4. Panel",
+        ("Terminal | Problems | Output | Debug Console",), edge=ORANGE, fill=ORANGE_FILL)
+    # 5 status bar
+    ax.add_patch(FancyBboxPatch((x0 + 10, y0 + h - 40), w - 20, 30,
+                                boxstyle="round,pad=0,rounding_size=6", linewidth=1.6,
+                                edgecolor=INK, facecolor="#e4e7eb"))
+    ax.text(x0 + 30, y0 + h - 20, "5. Status bar:  branch name   |   errors and warnings   |   "
+            "Python interpreter   |   line, column",
+            fontsize=10.5, color=INK, va="center", family="monospace")
+    save(fig, "vscode_layout.png")
+
+
+def three_pythons():
+    fig, ax = canvas(1100, 450)
+    title(
+        ax,
+        "Three places choose a Python in VS Code, and all three must match",
+        "Most \"it is installed but not found\" errors come from one of them pointing elsewhere",
+    )
+    items = [
+        ("Interpreter", "Ctrl+Shift+P > Python: Select Interpreter", "used by .py files, linting, debugging"),
+        ("Notebook kernel", "Select Kernel, top right of the notebook", "used by every .ipynb cell"),
+        ("Terminal", "conda activate what-broke-next", "used by pip, git and python commands"),
+    ]
+    for i, (name, how, use) in enumerate(items):
+        y = 95 + i * 100
+        box(ax, 40, y, 420, 84, name, (how, use))
+        arrow(ax, 460, y + 42, 720, 235, color=ACCENT)
+    box(ax, 720, 180, 340, 110, "what-broke-next",
+        ("envs/what-broke-next/", "python 3.12"), edge=ACCENT, fill=ACCENT_FILL)
+    ax.text(550, 420, "Check: run  import sys; print(sys.executable)  in each one. "
+            "All three paths should end in envs/what-broke-next.",
+            ha="center", fontsize=11, color=INK)
+    save(fig, "vscode_three_pythons.png")
+
+
 if __name__ == "__main__":
+    vscode_layout()
+    three_pythons()
     git_three_areas()
     git_branching()
     merge_vs_rebase()

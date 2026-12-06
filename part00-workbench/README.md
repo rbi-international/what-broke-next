@@ -1,4 +1,4 @@
-# Part 0. Before We Begin: Python, environments, Git and GitHub
+# Part 0. Before We Begin: Python, environments, Git, GitHub and VS Code
 
 **Driving problem:** code that runs on one laptop and breaks on every other, and project folders full of
 `final_v2_really_final.py`.
@@ -13,7 +13,7 @@ Work through the notebooks in order. Each one ends with the problem that the nex
 | 0.4 | [Git basics](04_git_basics.ipynb) | Copies of files instead of history | Commits in a Git repository |
 | 0.5 | [Branches, merge and rebase](05_git_branches_merge_rebase.ipynb) | Experiments on the working version | Branches, merges and conflict resolution |
 | 0.6 | [GitHub teamwork](06_github_teamwork_push_pull_pr.ipynb) | Emailing zip files, lost work | Remotes, pull requests and reviews |
-| 0.7 | VS Code setup | Coming next | |
+| 0.7 | [VS Code setup](07_vscode_setup.ipynb) | Five windows, none talking to each other | One editor with matching environments, Ruff and Git built in |
 
 ## Before you run them
 
