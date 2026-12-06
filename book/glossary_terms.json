@@ -509,5 +509,12 @@
   "II.8",
   "adding small trees one at a time, each fitted to the negative gradient of the loss",
   true
+ ],
+ [
+  "target encoding",
+  "target encoding|target statistic",
+  "II.8",
+  "replace a category by the share of positive labels among rows with it",
+  true
  ]
 ]
