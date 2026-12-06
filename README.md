@@ -59,7 +59,7 @@ available now.
 | Volume | Part | Title | Status |
 | --- | --- | --- | --- |
 | 1. Foundations | 0 | [Before We Begin: Python, environments, Git, GitHub and VS Code](part00-workbench/) | **Available** |
-| 1. Foundations | I | The Language of Learning: maths for AI | Planned |
+| 1. Foundations | I | [The Language of Learning: maths for AI](part01-maths/) | **In progress**: I.1 available |
 | 1. Foundations | II | Pattern Classification and Classical Machine Learning | Planned |
 | 2. Neurons | III | The Artificial Neuron and Neural Networks | Planned |
 | 2. Neurons | IV | Deep Learning: vision, depth and representation | Planned |
@@ -148,6 +148,7 @@ what-broke-next/
 ├── tools/
 │   └── make_diagrams.py      regenerates every diagram in assets/
 ├── part00-workbench/         Part 0 notebooks (0.1 to 0.7)
+├── part01-maths/             Part I notebooks (maths for AI)
 ├── .vscode/                  shared VS Code settings and recommended extensions
 ├── .github/workflows/        CI: lint with Ruff, then run every notebook on Ubuntu and Windows
 ├── CONTRIBUTING.md           branch, commit and pull request rules for contributors

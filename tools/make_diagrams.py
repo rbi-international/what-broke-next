@@ -541,7 +541,60 @@ def three_pythons():
     save(fig, "vscode_three_pythons.png")
 
 
+def grid(ax, x, y, rows, cols, cell, edge, fill, label_rows=None, label_cols=None):
+    for r in range(rows):
+        for c in range(cols):
+            ax.add_patch(plt.Rectangle((x + c * cell, y + r * cell), cell, cell,
+                                       facecolor=fill, edgecolor=edge, linewidth=1.2))
+    if label_rows:
+        ax.text(x - 12, y + rows * cell / 2, label_rows, ha="right", va="center",
+                fontsize=11, color=INK, fontweight="bold")
+    if label_cols:
+        ax.text(x + cols * cell / 2, y + rows * cell + 22, label_cols, ha="center",
+                fontsize=11, color=INK, fontweight="bold")
+
+
+def matmul_shapes():
+    fig, ax = canvas(1100, 430)
+    title(ax, "Matrix multiplication: the inner sizes must match, the outer sizes survive",
+          "(n x d) @ (d x k) = (n x k).  Each output cell is one dot product of a row and a column.")
+    cell = 34
+    # X: 5 x 3
+    grid(ax, 90, 120, 5, 3, cell, ACCENT, ACCENT_FILL, "n = 5\nstudents", "d = 3 features")
+    for c in range(3):
+        ax.add_patch(plt.Rectangle((90 + c * cell, 120 + 1 * cell), cell, cell,
+                                   facecolor="#bcd0fb", edgecolor=ACCENT, linewidth=2))
+    ax.text(245, 205, "@", fontsize=26, ha="center", va="center", color=INK)
+    # W: 3 x 2
+    grid(ax, 350, 154, 3, 2, cell, GREEN, GREEN_FILL, "d = 3", "k = 2 scores")
+    for r in range(3):
+        ax.add_patch(plt.Rectangle((350 + 1 * cell, 154 + r * cell), cell, cell,
+                                   facecolor="#b9e4c6", edgecolor=GREEN, linewidth=2))
+    ax.text(475, 205, "=", fontsize=26, ha="center", va="center", color=INK)
+    # Y: 5 x 2
+    grid(ax, 560, 120, 5, 2, cell, PURPLE, PURPLE_FILL, "n = 5", "k = 2")
+    ax.add_patch(plt.Rectangle((560 + 1 * cell, 120 + 1 * cell), cell, cell,
+                               facecolor="#d6c5fb", edgecolor=PURPLE, linewidth=2.4))
+    for gx, name in [(141, "X"), (384, "W"), (594, "Y")]:
+        ax.text(gx, 104, name, ha="center", fontsize=14, fontweight="bold", color=INK)
+    ax.text(700, 150, "highlighted cell =", fontsize=11, color=INK)
+    ax.text(700, 172, "row 2 of X  .  column 2 of W", fontsize=11, color=PURPLE,
+            family="monospace", fontweight="bold")
+    ax.text(700, 206, "= x21*w12 + x22*w22 + x23*w32", fontsize=11, color=QUIET,
+            family="monospace")
+    ax.text(700, 250, "shape check:", fontsize=11, color=INK)
+    ax.text(700, 272, "(5 x 3) @ (3 x 2)", fontsize=12, color=INK, family="monospace")
+    ax.text(700, 296, "inner sizes 3 and 3 match", fontsize=11, color=ORANGE)
+    ax.text(700, 320, "result: (5 x 2)", fontsize=12, color=PURPLE, family="monospace",
+            fontweight="bold")
+    ax.text(550, 400, "In a neural network, X is a batch of inputs, W is a layer's weights, "
+            "and X @ W scores every input in one step.",
+            ha="center", fontsize=11, color=QUIET)
+    save(fig, "matmul_shapes.png")
+
+
 if __name__ == "__main__":
+    matmul_shapes()
     vscode_layout()
     three_pythons()
     git_three_areas()
