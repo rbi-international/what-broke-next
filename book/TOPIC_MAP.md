@@ -116,6 +116,29 @@ fresh for the book; Krish Naik and Sudhanshu Kumar are to be thanked in the ackn
 | II.15 Selection and tuning | Univariate filters (chi-square, mutual information), correlation pruning, tree and permutation importance, grid versus randomised search, Bayesian optimisation (hyperopt), Optuna, genetic search (TPOT, brief), one leak-free pipeline end to end |
 | Time series (home to be fixed) | Forecasting with Prophet (now the `prophet` package), time-series cross-validation |
 
+## Learning sources, credits and data
+
+The author learned from these courses, and the book thanks them in the acknowledgements. Nothing is copied: every
+notebook in the book is written fresh, on the book's own stories and data, and kept **simple** (short cells, one idea
+per cell, plain variable names), in the spirit these teachers taught.
+
+| Source | What it shaped |
+| --- | --- |
+| Krish Naik and Sudhanshu Kumar (YouTube, iNeuron) | Feature engineering block II.11 to II.15, outliers, hyperparameter search |
+| Jose Portilla, Pierian Data: *2021 Python for Machine Learning and Data Science Masterclass* | Part II order and the author's handwritten notes (regression to k-means) |
+| Jose Portilla, Pierian Data: *TensorFlow 2 with Keras* | Parts III and IV (ANNs, CNNs, RNNs), autoencoders, GANs, deployment |
+| Lazy Programmer: TensorFlow 2 notebooks | Part III and IV first networks (Fashion-MNIST, CIFAR-10), text CNN for spam |
+| *Modern Natural Language Processing* (Udemy) | Part VI, a CNN for sentiment on Sentiment140 |
+| CampusX (Nitish Singh) | Throughout (already credited) |
+
+**Data policy.** Each part keeps a `data/` folder with a README naming every file's origin and licence. Small open
+datasets are shipped in the repo: UCI datasets under CC BY 4.0 (wine quality, banknote authentication, sonar,
+mushrooms, bank marketing, adult census income), Palmer penguins (CC0), Iris, and the Ames housing data (Dean De Cock,
+released for teaching). Large or restricted ones are downloaded by a small script instead of being copied:
+Sentiment140 (1.6 million tweets, 228 MB), CIFAR-10, Fashion-MNIST and MNIST (through `keras.datasets`), and Kaggle
+datasets whose terms forbid redistribution (for example Telco churn and FIFA players). The placement data stays the
+book's own, invented, and freely licensed.
+
 ## Industry checklist (AI engineer, 2026)
 
 Every item below must appear in the book. Most are already placed above; new ones are given a home here.
