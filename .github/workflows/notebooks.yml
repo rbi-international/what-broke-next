@@ -29,6 +29,9 @@ jobs:
       - name: Lint with Ruff
         run: python -m ruff check .
 
+      - name: Every term explained before use, or pointed to
+        run: python tools/check_first_use.py
+
       - name: Execute every notebook
         shell: bash
         run: |

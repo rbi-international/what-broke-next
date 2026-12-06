@@ -69,6 +69,8 @@ BOXES = [  # (marker at the start of a blockquote, css class, heading shown)
     ("🕰️ **Why it came:**", "history", "Why it came"),
     ("🔬 **Research frontier:**", "frontier", "Research frontier"),
     ("📏 **Statistics check:**", "statcheck", "Statistics check"),
+    ("🧰 **Tools from earlier chapters:**", "toolsback", "Tools from earlier chapters"),
+    ("🔖 **Looking ahead:**", "ahead", "Looking ahead"),
 ]
 STEPS = {"👀": "see", "🗣️": "words", "✍️": "hand", "🧮": "formula", "💻": "code"}
 AVATARS = {"Ananya": "#7c3aed", "Kabir": "#0d9488", "Ravi": "#ea580c", "Asha": "#db2777"}
@@ -340,6 +342,8 @@ def legend():
         ("watch", "Watch out", "A common mistake or trap."),
         ("try", "Try it", "A one-minute exercise, with its answer."),
         ("connect", "Connects to", "Where this idea returns later in the book."),
+        ("toolsback", "Tools from earlier chapters", "Code tools reused here, with the chapter that teaches each."),
+        ("ahead", "Looking ahead", "A tool used before its chapter; treat it as a black box for now."),
         ("goals", "You will learn", "The goals of the chapter."),
         ("opening", "Opening", "A calm story that starts every chapter. Each sentence teaches one thing."),
         ("history", "Why it came", "The real people, the problem they were stuck on, and the hurdles."),

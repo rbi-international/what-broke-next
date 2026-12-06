@@ -147,6 +147,22 @@ Topics go where they first become necessary.
 | Class activation maps | IV, and XV explainability |
 | Boltzmann machines (pages still to come) | III history box, X generative models |
 
+## Large language models: exhaustive, with architecture choice
+
+Part IX must be exhaustive, in the spirit of the author's CSE476 Agentic AI slides and the AI Engineer Launchpad
+course. Beyond training and inference, one chapter section answers **which architecture for which job**, with a
+decision table and a small demo of each:
+
+| Family | How it reads text | Use it for | Examples |
+| --- | --- | --- | --- |
+| Encoder-only | Every token sees every other (bidirectional) | Understanding: classification, tagging, embeddings for search and RAG, re-ranking | BERT, RoBERTa, DeBERTa, sentence-transformers, cross-encoders |
+| Decoder-only | Each token sees only the past (causal mask) | Generation: chat, code, agents, tool calling, and most tasks by prompting | GPT family, Llama, Mistral, Qwen, Claude |
+| Encoder-decoder | Read all of the input, then write | Input-to-output transformation where input and output differ: translation, summarisation, speech to text | T5, BART, Whisper |
+
+Seeds: masking and attention in VIII; homes: IX (choice and why decoder-only won at scale), XI (encoders for
+embeddings and cross-encoder re-ranking), XII and XIII (decoders as agents). If the slides are shared, their exact
+framing is followed.
+
 ## Learning sources, credits and data
 
 The author learned from these courses, and the book thanks them in the acknowledgements. Nothing is copied: every

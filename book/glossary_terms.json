@@ -1,0 +1,471 @@
+[
+ [
+  "vector",
+  "\\bvectors?\\b",
+  "I.1",
+  "An ordered list of numbers, such as one student's marks; also an arrow in space.",
+  false
+ ],
+ [
+  "dot product",
+  "dot product|np\\.dot",
+  "I.1",
+  "Multiply matching entries of two vectors and add: a single number that grows when they point the same way.",
+  false
+ ],
+ [
+  "cosine similarity",
+  "cosine similarity",
+  "I.1",
+  "The dot product of two vectors divided by their lengths: 1 for the same direction, 0 for unrelated.",
+  true
+ ],
+ [
+  "matrix",
+  "\\bmatri(x|ces)\\b",
+  "I.1",
+  "A table of numbers; multiplying by it transforms vectors.",
+  false
+ ],
+ [
+  "inverse",
+  "\\binverse\\b|np\\.linalg\\.inv",
+  "I.2",
+  "The matrix that undoes another; exists only when no information is lost (determinant not zero).",
+  false
+ ],
+ [
+  "rank",
+  "matrix_rank|rank of (a|the) matrix|full rank|\\(rank\\)",
+  "I.2",
+  "The number of truly independent rows or columns of a matrix.",
+  false
+ ],
+ [
+  "eigenvector",
+  "eigenvector|eigenvalue|np\\.linalg\\.eig",
+  "I.3",
+  "A direction a matrix only stretches, never turns; the stretch is its eigenvalue.",
+  false
+ ],
+ [
+  "SVD",
+  "\\bSVD\\b|singular value",
+  "I.3",
+  "Writing any matrix as rotate, stretch, rotate; the basis of compression and PCA.",
+  false
+ ],
+ [
+  "derivative",
+  "\\bderivatives?\\b",
+  "I.4",
+  "The slope of a function: how fast the output changes when the input changes a little.",
+  false
+ ],
+ [
+  "gradient",
+  "\\bgradients?\\b",
+  "I.4",
+  "The vector of slopes in every direction; it points uphill.",
+  false
+ ],
+ [
+  "chain rule",
+  "chain rule",
+  "I.4",
+  "The slope of a function of a function is the product of the slopes.",
+  false
+ ],
+ [
+  "sigmoid",
+  "sigmoid",
+  "I.4",
+  "The S-shaped curve 1 / (1 + e^(-z)) that squashes any number into 0 to 1.",
+  false
+ ],
+ [
+  "probability",
+  "\\bprobabilit(y|ies)\\b",
+  "I.5",
+  "A number from 0 to 1 for how likely something is.",
+  false
+ ],
+ [
+  "Bayes' rule",
+  "Bayes'? (rule|theorem)",
+  "I.5",
+  "Turning P(evidence | cause) into P(cause | evidence) using the prior.",
+  true
+ ],
+ [
+  "softmax",
+  "softmax",
+  "I.5",
+  "Turns any list of scores into probabilities that add up to 1.",
+  true
+ ],
+ [
+  "calibration",
+  "calibrat",
+  "I.5",
+  "A model is calibrated when its 0.7s come true 70% of the time.",
+  true
+ ],
+ [
+  "entropy",
+  "\\bentropy\\b",
+  "I.6",
+  "Average surprise of a distribution, in bits: how many yes-or-no questions to learn the outcome.",
+  false
+ ],
+ [
+  "cross-entropy",
+  "cross-entropy|cross entropy",
+  "I.6",
+  "Average surprise when reality follows p but you predicted q; the standard classification loss.",
+  false
+ ],
+ [
+  "KL divergence",
+  "KL divergence|Kullback",
+  "I.6",
+  "The extra surprise from using q instead of the true p; zero only when they match.",
+  true
+ ],
+ [
+  "one-hot",
+  "one-hot",
+  "I.6",
+  "A vector of 0s with a single 1 marking the category.",
+  false
+ ],
+ [
+  "gradient descent",
+  "gradient descent",
+  "I.4",
+  "Repeatedly step a little downhill along the negative gradient.",
+  true
+ ],
+ [
+  "learning rate",
+  "learning rate",
+  "I.4",
+  "The size of each gradient descent step.",
+  true
+ ],
+ [
+  "Adam",
+  "\\bAdamW?\\b",
+  "I.7",
+  "Gradient descent with momentum and a per-weight step size; the default optimiser for deep networks.",
+  true
+ ],
+ [
+  "mean and median",
+  "\\bmedian\\b",
+  "I.8",
+  "The average, and the middle value when sorted; the median ignores extremes.",
+  false
+ ],
+ [
+  "standard deviation",
+  "standard deviation",
+  "I.8",
+  "The typical distance of values from their mean.",
+  false
+ ],
+ [
+  "correlation",
+  "Pearson|correlation",
+  "I.8",
+  "Pearson's r: how strongly two quantities move together along a straight line, from -1 to 1.",
+  false
+ ],
+ [
+  "standard error",
+  "standard error",
+  "I.8",
+  "How much an average would wobble from sample to sample: sigma / sqrt(n).",
+  false
+ ],
+ [
+  "confidence interval",
+  "confidence interval",
+  "I.9",
+  "A range built so that, over many samples, 95% of such ranges contain the true value.",
+  true
+ ],
+ [
+  "bootstrap",
+  "bootstrap",
+  "I.9",
+  "Resample your data with replacement many times to see how much a result wobbles.",
+  true
+ ],
+ [
+  "p-value",
+  "p-value|p = 0\\.|binomtest",
+  "I.9",
+  "If nothing were going on, the chance of a result at least this extreme.",
+  true
+ ],
+ [
+  "McNemar's test",
+  "McNemar",
+  "I.9",
+  "A paired test of two models on the same cases, using only the cases where they disagree.",
+  true
+ ],
+ [
+  "A/B test",
+  "A/B test",
+  "I.9",
+  "A randomised experiment comparing two versions on live users.",
+  true
+ ],
+ [
+  "maximum likelihood",
+  "maximum likelihood",
+  "I.9",
+  "Choose the parameters that make the observed data most probable.",
+  true
+ ],
+ [
+  "prior and posterior",
+  "\\bposterior\\b",
+  "I.5",
+  "Belief before the data, and belief after updating on the data with Bayes' rule.",
+  false
+ ],
+ [
+  "DataFrame",
+  "DataFrame|pd\\.read_csv",
+  "II.0",
+  "pandas' table: named columns, one row per record.",
+  false
+ ],
+ [
+  "baseline",
+  "DummyClassifier|DummyRegressor|baseline model",
+  "II.0",
+  "The score of a trivial model, such as always predicting the majority; every real model must beat it.",
+  false
+ ],
+ [
+  "fit and predict",
+  "\\.fit\\(",
+  "II.0",
+  "scikit-learn's pattern: fit learns from training data, predict applies what was learned.",
+  false
+ ],
+ [
+  "k-nearest neighbours",
+  "k-NN|KNeighbors|k-nearest",
+  "II.1",
+  "Predict by a vote of the k most similar training examples.",
+  false
+ ],
+ [
+  "standardisation",
+  "StandardScaler|standardi[sz](e|ing|ed) (the |every |each )?(features?|columns?)",
+  "II.1",
+  "Rescale each feature to mean 0 and standard deviation 1, using training data only.",
+  true
+ ],
+ [
+  "pipeline",
+  "pipeline",
+  "II.1",
+  "Chains preprocessing and a model so each fit sees only its own training data.",
+  true
+ ],
+ [
+  "train/test split",
+  "train_test_split",
+  "II.1",
+  "Hide some data from training to measure performance on unseen cases.",
+  false
+ ],
+ [
+  "random seed",
+  "random_state|\\bseed\\b",
+  "I.1",
+  "A fixed starting number for the random generator, so results repeat exactly on every run.",
+  false
+ ],
+ [
+  "overfitting",
+  "overfit|underfit",
+  "II.2",
+  "Learning the noise of the training data: excellent on it, poor on new data.",
+  false
+ ],
+ [
+  "validation set",
+  "validation set",
+  "II.2",
+  "Data held out for choosing settings, separate from the final test set.",
+  false
+ ],
+ [
+  "cross-validation",
+  "cross-validat|cross_val_score|cross_val_predict|KFold",
+  "II.2",
+  "Rotate which part of the data is held out, and average the scores.",
+  true
+ ],
+ [
+  "stratified split",
+  "stratif",
+  "II.2",
+  "A split that keeps each class's share the same in every part.",
+  true
+ ],
+ [
+  "hyperparameter",
+  "hyperparameter",
+  "II.2",
+  "A setting chosen by you, not learned from data, such as k in k-NN or the depth of a tree.",
+  true
+ ],
+ [
+  "grid search",
+  "GridSearchCV|grid search",
+  "II.2",
+  "Try every combination of hyperparameter values with cross-validation and keep the best.",
+  true
+ ],
+ [
+  "data leakage",
+  "leakage|leaks?\\b",
+  "II.2",
+  "Information about the test data sneaking into training, inflating scores.",
+  true
+ ],
+ [
+  "linear regression",
+  "linear regression|LinearRegression",
+  "II.3",
+  "Predict a number as a weighted sum of features, fitted by least squares.",
+  false
+ ],
+ [
+  "residual",
+  "\\bresiduals?\\b(?! connection)",
+  "II.3",
+  "Actual value minus predicted value.",
+  false
+ ],
+ [
+  "R squared",
+  "(?-i:R\\^2|R²)|r2_score|R-squared",
+  "II.3",
+  "The share of the target's spread that a model explains.",
+  true
+ ],
+ [
+  "logistic regression",
+  "logistic regression|LogisticRegression",
+  "II.4",
+  "A linear score squashed by the sigmoid into a probability, fitted by log loss.",
+  false
+ ],
+ [
+  "log loss",
+  "log loss|log_loss",
+  "II.4",
+  "The cross-entropy for yes-or-no predictions; punishes confident mistakes hardest.",
+  true
+ ],
+ [
+  "odds",
+  "log-odds|odds ratio",
+  "II.4",
+  "p / (1 - p): how many times more likely yes is than no.",
+  false
+ ],
+ [
+  "regularisation",
+  "regulari[sz]",
+  "II.5",
+  "Adding a penalty on weight size so the model stays simple.",
+  true
+ ],
+ [
+  "ridge and lasso",
+  "ridge regression|\\blasso\\b|\\bRidge\\(|\\bLasso\\(",
+  "II.5",
+  "L2 and L1 penalties: ridge shrinks all weights, lasso can set some exactly to zero.",
+  true
+ ],
+ [
+  "bias-variance",
+  "bias-variance|bias and variance",
+  "II.5",
+  "Error from a model too simple to fit (bias) versus too sensitive to the sample (variance).",
+  true
+ ],
+ [
+  "confusion matrix",
+  "confusion matrix|confusion_matrix",
+  "II.6",
+  "Counts of true positives, false positives, false negatives and true negatives.",
+  false
+ ],
+ [
+  "precision and recall",
+  "\\brecall\\b|precision_score|precision and recall|precision, recall",
+  "II.6",
+  "Of the flagged, how many are real; of the real, how many are flagged.",
+  false
+ ],
+ [
+  "F1",
+  "\\bF1\\b",
+  "II.6",
+  "The harmonic mean of precision and recall.",
+  false
+ ],
+ [
+  "ROC and AUC",
+  "\\bROC\\b|\\bAUC\\b",
+  "II.6",
+  "Recall against false-positive rate across thresholds; AUC is the chance a positive outranks a negative.",
+  false
+ ],
+ [
+  "decision tree",
+  "decision tree|DecisionTree",
+  "II.7",
+  "A flowchart of yes-or-no questions on single features, learned from data.",
+  false
+ ],
+ [
+  "Gini impurity",
+  "Gini",
+  "II.7",
+  "The chance that two random members of a group have different labels.",
+  true
+ ],
+ [
+  "information gain",
+  "information gain",
+  "II.7",
+  "The drop in entropy that a question achieves.",
+  true
+ ],
+ [
+  "pruning",
+  "pruning|ccp_alpha",
+  "II.7",
+  "Cutting back a tree's weakest branches to stop it memorising.",
+  true
+ ],
+ [
+  "permutation importance",
+  "permutation importance|permutation_importance",
+  "II.7",
+  "How much accuracy drops when one feature's column is shuffled.",
+  true
+ ]
+]

@@ -2468,6 +2468,99 @@ def trees_timeline():
     scribble(ax, 640, 670, "sixty years old, still winning on tables", size=15, rotation=-2)
     save(fig, "trees_timeline.png")
 
+def forest_vote_card():
+    H = 640
+    fig, ax = card(H, "Many shaky trees, one steady vote",
+                   "Each tree sees a different bootstrap sample of students; together they vote")
+    cell(ax, 40, 110, 200, 300, "", BLUE, BLUE_F)
+    ax.text(140, 135, "training students", ha="center", fontsize=12.5, fontweight="bold", color=BLUE)
+    names = ["A", "B", "C", "D", "E", "F"]
+    for i, n in enumerate(names):
+        ax.text(70 + (i % 3) * 55, 190 + (i // 3) * 70, n, fontsize=20, fontweight="bold", color=INK)
+    bags = [("A A C D F F", "tree 1", "placed", GREEN, GREEN_F),
+            ("B C C D E E", "tree 2", "not placed", PEN, "#fde8ec"),
+            ("A B D D E F", "tree 3", "placed", GREEN, GREEN_F)]
+    for k, (bag, t, vote, col, fill) in enumerate(bags):
+        y = 110 + k * 105
+        ax.annotate("", xy=(330, y + 40), xytext=(245, 260), arrowprops=dict(arrowstyle="-|>", color=QUIET, lw=1.4))
+        cell(ax, 330, y, 230, 80, "", PURPLE, PURPLE_F)
+        ax.text(445, y + 25, "bootstrap: " + bag, ha="center", fontsize=11.5, color=INK, family="monospace")
+        ax.text(445, y + 55, t, ha="center", fontsize=13, fontweight="bold", color=PURPLE)
+        ax.annotate("", xy=(640, y + 40), xytext=(565, y + 40), arrowprops=dict(arrowstyle="-|>", color=QUIET, lw=1.4))
+        cell(ax, 640, y + 10, 150, 60, vote, col, fill, size=13)
+        ax.annotate("", xy=(880, 260), xytext=(795, y + 40), arrowprops=dict(arrowstyle="-|>", color=QUIET, lw=1.4))
+    cell(ax, 880, 215, 180, 90, "vote 2 : 1\nplaced", GREEN, GREEN_F, size=15)
+    ax.text(40, 460, "Bootstrap: draw n students with replacement, so some repeat and about 37% are left out.", fontsize=12.5, color=INK)
+    ax.text(40, 488, "Random forest adds one more twist: each split may look at only a random few features.", fontsize=12.5, color=INK)
+    formula(fig, ax, 610, [("Var(average) = ", INK), ("rho sigma^2", ORANGE), (" + ", INK),
+                           ("(1 - rho) sigma^2 / B", GREEN), ("     less alike trees, smaller rho", QUIET)], size=14)
+    scribble(ax, 700, 410, "wisdom of a crowd of trees", size=15, rotation=-3)
+    save(fig, "forest_vote_card.png")
+
+
+def boosting_card():
+    H = 640
+    fig, ax = card(H, "Boosting: each new tree fixes what is still wrong",
+                   "Three students' packages, a flat start, and small steps towards the residuals")
+    a = inset(fig, H, 60, 100, 600, 400)
+    yv = np.array([4.0, 5.0, 9.0])
+    xs = np.array([1, 2, 3])
+    preds = [np.full(3, 6.0)]
+    F = preds[0].copy()
+    for _ in range(3):
+        r = yv - F
+        step = np.where(xs < 3, r[:2].mean(), r[2])
+        F = F + 0.5 * step
+        preds.append(F.copy())
+    a.scatter(xs, yv, s=120, color=INK, zorder=4, label="actual package")
+    for k, (pr, col) in enumerate(zip(preds, [QUIET, ORANGE, PURPLE, GREEN])):
+        a.plot(xs, pr, "o--", color=col, lw=2, ms=7, label=f"after {k} tree{'s' if k != 1 else ''}")
+    a.set_xticks(xs)
+    a.set_xticklabels(["student 1", "student 2", "student 3"])
+    a.set_ylabel("package (lakh)")
+    a.set_ylim(3, 10)
+    a.legend(fontsize=10, loc="upper left")
+    a.grid(alpha=0.3)
+    cell(ax, 700, 130, 360, 330, "", BLUE, BLUE_F)
+    lines = ["1. start with the average: 6", "2. residuals: -2, -1, +3", "3. fit a small tree to the",
+             "    residuals: -1.5, -1.5, +3", "4. take half a step:", "    5.25, 5.25, 7.5",
+             "5. repeat on the new residuals"]
+    for i, t in enumerate(lines):
+        ax.text(720, 170 + i * 40, t, fontsize=12.5, color=INK, family="monospace")
+    formula(fig, ax, 610, [("F_m(x) = F_(m-1)(x) + ", INK), ("eta", ORANGE), (" * ", INK),
+                           ("tree_m(x)", GREEN), ("    tree_m fits the residuals", QUIET)], size=14)
+    scribble(ax, 720, 520, "small steps, never one big leap", size=15, rotation=-2)
+    save(fig, "boosting_card.png")
+
+
+def ensembles_timeline():
+    H = 720
+    fig, ax = card(H, "From a county fair to every leaderboard of tables", "Where ensembles came from")
+    events = [
+        (1907, "Francis\nGalton", "statistics", "787 guesses of an\nox's weight; the\nmiddle one is off\nby under 1%", ORANGE, ORANGE_F),
+        (1990, "Robert\nSchapire", "learning theory", "Weak learners can\nbe combined into\na strong one", BLUE, BLUE_F),
+        (1996, "Leo\nBreiman", "statistics", "Bagging: train on\nbootstrap samples,\nthen average", GREEN, GREEN_F),
+        (1997, "Freund and\nSchapire", "learning theory", "AdaBoost: reweight\nthe mistakes;\nGodel Prize 2003", PEN, "#fde8ec"),
+        (2001, "Breiman;\nFriedman", "statistics", "Random forests;\ngradient boosting\nmachines", PURPLE, PURPLE_F),
+        (2016, "Chen and\nGuestrin", "systems", "XGBoost: fast,\nregularised\nboosting at scale", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 262, who, ha="center", va="center", fontsize=11.5, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 322, field, ha="center", va="center", fontsize=10.5, color=col, fontweight="bold", style="italic")
+        ax.text(cx, 445, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "Two families grew from one idea: average many independent models to cancel their noise (bagging),",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "or add many small models one after another, each fixing the last one's errors (boosting).",
+            fontsize=12.5, color=INK)
+    scribble(ax, 640, 670, "a crowd beats an expert, if it disagrees", size=15, rotation=-2)
+    save(fig, "ensembles_timeline.png")
+
 
 if __name__ == "__main__":
     vector_two_views()
@@ -2539,3 +2632,6 @@ if __name__ == "__main__":
     tree_rule_card()
     impurity_card()
     trees_timeline()
+    forest_vote_card()
+    boosting_card()
+    ensembles_timeline()

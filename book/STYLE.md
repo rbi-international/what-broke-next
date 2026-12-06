@@ -53,3 +53,19 @@ source before it goes in.
 ## Statistics check box
 
 `> 📏 **Statistics check:**` follows any comparison of models or groups in Part II onward: give the 95% interval, use a paired test when the same examples are scored twice, and point to Chapter I.9.
+
+## First use of a term or tool
+
+No student should meet a word or a function that the book has not explained. `book/glossary_terms.json` lists every
+technical term and tool with its home chapter, and `tools/check_first_use.py` (run in CI) enforces three rules:
+
+1. **Used before its home:** give a forward pointer in the same chapter, for example "stratified splitting (Chapter
+   II.2 explains it)". The notebook builder also adds a `> 🔖 **Looking ahead:**` box above the first code cell that
+   borrows a later tool.
+2. **Used after its home:** a technique or tool reused in code is named with its chapter, and the builder adds a
+   `> 🧰 **Tools from earlier chapters:**` box above the first code cell.
+3. **At its home:** intuition in plain words first, then a small example worked by hand, then the code. A term is never
+   only named.
+
+Add a new term to the glossary in the chapter that teaches it.
+
