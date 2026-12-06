@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TERMS = json.loads((ROOT / "book" / "glossary_terms.json").read_text())
+TERMS = json.loads((ROOT / "book" / "glossary_terms.json").read_text(encoding="utf-8"))
 
 
 def chapters():
@@ -45,7 +45,7 @@ def main():
         for ch, f in chs:
             if ch == home:
                 continue
-            cells = json.load(open(f))["cells"]
+            cells = json.loads(f.read_text(encoding="utf-8"))["cells"]
             texts = [strip_attachments("".join(c["source"])) for c in cells]
             uses = [i for i, t in enumerate(texts) if rx.search(t)]
             if not uses:
