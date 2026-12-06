@@ -282,3 +282,25 @@ mark { background: #facc15; color: #1e1b4b; padding: 0 0.28em; border-radius: 4p
 .frontier { background: linear-gradient(135deg, #0b1020 0%, #1e1b4b 100%); border-color: #4338ca; color: #e2e8f0; }
 .frontier::before { content: "🔬"; } .frontier .head { color: #67e8f9; }
 .frontier a { color: #7dd3fc; } .frontier strong { color: #ffffff; } .frontier code { background: #1e293b; color: #e2e8f0; }
+
+/* ---------- handwritten derivations on lined notebook paper ---------- */
+.derive { margin: 0.9em 0; border: 1.5px solid #c7d2fe; border-radius: 12px; overflow: hidden; break-inside: auto;
+  box-shadow: 0 2px 0 #e0e7ff; }
+.derive .head { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 10pt; letter-spacing: 0.5pt;
+  color: #1e3a8a; background: #e0e7ff; padding: 0.45em 1em; }
+.derive .paper { font-family: "Kalam", cursive; font-size: 12.6pt; line-height: 1.9; color: #1e3a8a;
+  padding: 0.5em 1.2em 0.6em 3.2em; position: relative;
+  background: repeating-linear-gradient(#fffef6 0, #fffef6 calc(1.9em - 1px), #dbe4f3 calc(1.9em - 1px), #dbe4f3 1.9em);
+  border-left: 0 solid transparent; }
+.derive .paper::before { content: ""; position: absolute; left: 2.2em; top: 0; bottom: 0; width: 2px; background: #f9a8b4; }
+.derive .paper p, .derive .paper li { margin: 0.1em 0; }
+.derive .paper ol { padding-left: 1.1em; }
+.derive .paper strong { color: #be123c; font-weight: 700; }
+.derive .paper em { color: #be123c; font-style: normal; }
+.derive .paper code { font-family: "Kalam", cursive; background: none; color: #1e3a8a; font-size: 1em; }
+.derive .katex { font-size: 1.12em; color: #1e3a8a; }
+.derive .katex .mathnormal, .derive .katex .mathit, .derive .katex .mord.mathrm, .derive .katex .mord,
+.derive .katex .mbin, .derive .katex .mrel, .derive .katex .mopen, .derive .katex .mclose, .derive .katex .mpunct {
+  font-family: "Kalam", "KaTeX_Main", cursive; font-style: normal; }
+.derive .katex-display { margin: 0.35em 0; text-align: left; background: transparent; border: none; padding: 0.15em 0; }
+.derive .katex-display > .katex { text-align: left; padding-left: 0.6em; }

@@ -148,6 +148,11 @@ def render_think(lines):
 def render_box(lines):
     first = lines[0].strip()
     text = "\n".join(lines)
+    if first.startswith("✍️ **Derivation"):
+        title = re.sub(r"^✍️ \*\*Derivation:?\s*", "", first).rstrip("*").strip()
+        body = "\n".join(x.lstrip() if x.lstrip().startswith("$$") else x for x in lines[1:]).strip()
+        return (f'<div class="derive"><div class="head">✍️ Derivation{": " + inline(title) if title else ""}</div>'
+                f'<div class="paper">{md(body)}</div></div>')
     if first.startswith("🌅 **Opening**"):
         prose = " ".join(x.strip() for x in lines[1:] if x.strip())
         return f'<div class="opening">{md(prose)}</div>'

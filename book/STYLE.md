@@ -15,6 +15,7 @@ to create boxes: start a blockquote with the emoji and the bold label shown.
 | `> ✏️ text` | A teacher's handwritten note | Red handwriting in the margin |
 | `> 🔗 **Connects to:**` | Where this idea returns later in the book | Blue link panel |
 | `> 🕰️ **Why it came:**` | Who built it, what they were stuck on, and the hurdles on the way. Every chapter has one, near "What broke" | Old-paper panel in a serif font |
+| `> ✍️ **Derivation: title**` | Every formula is derived, step by step, before it is used. Numbered steps, each with one line of maths and a short reason in *italics* (shown as red pen) | Lined notebook paper in handwriting |
 | `> 🎉 **Fun fact:**` | A true, checkable surprise about the topic. Every chapter has at least one | Pink confetti panel |
 | `> 🔬 **Research frontier:**` | Where the idea is still moving: recent papers with links, open problems, how large companies do it at scale. Every chapter has one, before the Myth buster | Dark navy panel |
 | `> ❌ **Myth:**` then `> ✅ **Fact:**` | Myth buster | Two-column myth and fact panel |
@@ -42,7 +43,7 @@ naming the section, card or Going deeper part that teaches it.
 ## Every chapter must have
 
 A calm 🌅 Opening, a 📖 Story with a real problem and an emotional turn, 🎯 goals, 💥 What broke, a 🕰️ Why it came box
-(who, what they were stuck on, the hurdles), at least one 🎉 Fun fact, picture cards before formulas, a 🔬 Research
+(who, what they were stuck on, the hurdles), at least one 🎉 Fun fact, picture cards before formulas, a ✍️ Derivation for every formula (derived, never just stated), a 🔬 Research
 frontier box, a Myth buster, a ⚡ Revision sheet, 🤔 Think questions, a 🎤 Interview corner with Find it pointers, and
 ⏭️ What broke next. When an idea has a dramatic origin (as backpropagation does), give it a full "The story behind"
 section with a timeline card and a small code demo of the problem that was stuck. Every fact must be checked against a
