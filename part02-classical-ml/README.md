@@ -12,8 +12,8 @@ SciPy and scikit-learn.
 | --- | --- | --- | --- | --- |
 | II.0 | [The data toolkit](00_data_toolkit_pandas_sklearn.ipynb) | Spreadsheets break when sorted and cannot be re-run | pandas, cleaning in code, plots, the scikit-learn pattern, a baseline | pandas, Matplotlib, scikit-learn |
 | II.1 | [The pattern problem and k-NN](01_pattern_problem_knn.ipynb) | Hand-written rules fail on students nobody imagined | Learning from examples: k-nearest neighbours, feature scaling, pipelines | `KNeighborsClassifier`, `StandardScaler`, `Pipeline` |
-| II.2 | Training, testing and overfitting | k = 1 scores 100% on seen data and fails on new students | Coming next | `cross_val_score`, `GridSearchCV` |
-| II.3 | Linear regression | k-NN is slow and gives no formula | Planned | SciPy, `LinearRegression` |
+| II.2 | [Training, testing and overfitting](02_training_testing_overfitting.ipynb) | k = 1 scores 100% on seen data and fails on new students; choosing on the test set inflates it | Three-way splits, cross-validation, grid search, learning curves, leakage | `cross_val_score`, `GridSearchCV`, `learning_curve` |
+| II.3 | Linear regression | k-NN is slow and gives no formula | Coming next | SciPy, `LinearRegression` |
 | II.4 | Logistic regression | Regression outputs 1.3 for "placed" | Planned | `LogisticRegression` |
 | II.5 | Regularisation and cross-validation | Fifty features make the model memorise | Planned | `Ridge`, `Lasso` |
 | II.6 | Metrics beyond accuracy | "Always no" scores 95% on a rare class | Planned | `sklearn.metrics` |

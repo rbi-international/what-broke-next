@@ -1663,6 +1663,91 @@ def feature_scaling():
     save(fig, "feature_scaling.png")
 
 
+
+def split_three():
+    H = 600
+    fig, ax = card(H, "Three piles of data, like studying for an exam",
+                   "The model may learn from one pile, choose its settings on another, and is judged once on the last")
+    piles = [("Training set", "60%", "the textbook", "the model learns from these\nexamples, as many times as it likes", BLUE, BLUE_F, 600),
+             ("Validation set", "20%", "the practice papers", "used to choose settings (like k)\nand compare models", ORANGE, ORANGE_F, 200),
+             ("Test set", "20%", "the final exam", "opened ONCE, at the very end,\nto report the result honestly", PEN, "#fde8ec", 200)]
+    x = 40
+    for name, share, analogy, what, col, fill, w in piles:
+        ww = w * 1020 / 1000
+        ax.add_patch(FancyBboxPatch((x, 110), ww - 8, 64, boxstyle="round,pad=0,rounding_size=8", facecolor=fill,
+                                    edgecolor=col, lw=2))
+        ax.text(x + (ww - 8) / 2, 142, f"{name} ({share})", ha="center", va="center", fontsize=13.5, fontweight="bold", color=col)
+        x += ww
+    for k, (name, share, analogy, what, col, fill, w) in enumerate(piles):
+        y = 210 + k * 80
+        ax.text(40, y + 14, name, fontsize=14, fontweight="bold", color=col)
+        ax.text(240, y + 14, analogy, fontsize=13.5, color=INK, style="italic")
+        ax.text(500, y + 4, what, fontsize=12.3, color=INK, va="center", linespacing=1.35)
+    cell(ax, 40, 450, 1020, 50, "If you peek at the final exam while studying, your exam score stops meaning anything.",
+         PURPLE, PURPLE_F, size=13)
+    scribble(ax, 620, 560, "never study from the final exam!", size=16, rotation=-2)
+    save(fig, "split_three.png")
+
+
+def overfit_poly():
+    H = 600
+    fig, ax = card(H, "Underfit, good fit, overfit",
+                   "Twelve noisy points from a smooth curve. Three models of growing flexibility")
+    rng = np.random.default_rng(4)
+    x = np.sort(rng.uniform(0, 1, 12))
+    y = np.sin(2 * np.pi * x) + rng.normal(0, 0.25, 12)
+    xs = np.linspace(0, 1, 300)
+    xt = np.sort(rng.uniform(0, 1, 200))
+    yt = np.sin(2 * np.pi * xt) + rng.normal(0, 0.25, 200)
+    for i, (deg, name, col) in enumerate([(1, "Underfit: a straight line", BLUE), (3, "Good fit: a cubic", GREEN),
+                                          (11, "Overfit: degree 11", PEN)]):
+        coef = np.polyfit(x, y, deg)
+        tr = np.mean((np.polyval(coef, x) - y) ** 2)
+        te = np.mean((np.polyval(coef, xt) - yt) ** 2)
+        xx = 40 + i * 352
+        ia = inset(fig, H, xx + 15, 135, 310, 250)
+        ia.scatter(x, y, color=INK, s=22, zorder=3)
+        ia.plot(xs, np.sin(2 * np.pi * xs), color=QUIET, ls="--", lw=1)
+        ia.plot(xs, np.clip(np.polyval(coef, xs), -2.5, 2.5), color=col, lw=2.4)
+        ia.set_ylim(-2.2, 2.2)
+        ia.set_xticks([])
+        ia.set_yticks([])
+        ax.text(xx + 170, 118, name, ha="center", fontsize=13, fontweight="bold", color=col)
+        ax.text(xx + 170, 415, f"error on these 12 points: {tr:.3f}", ha="center", fontsize=12, family="monospace", color=INK)
+        te_txt = f"{te:.2f}" if te < 100 else f"{te / 1e6:.1f} million!"
+        ax.text(xx + 170, 440, f"error on 200 new points:  {te_txt}", ha="center", fontsize=12, family="monospace",
+                color=col, fontweight="bold")
+    ax.text(40, 492, "Grey dashes: the true curve. The overfit model passes through every training point, noise included,",
+            fontsize=12.5, color=INK)
+    ax.text(40, 516, "and swings wildly between them. Low training error is not the goal; low error on NEW data is.",
+            fontsize=12.5, color=INK)
+    scribble(ax, 690, 570, "perfect on old data, useless on new!", size=15, rotation=-2)
+    save(fig, "overfit_poly.png")
+
+
+def kfold_card():
+    H = 610
+    fig, ax = card(H, "5-fold cross-validation: every student gets a turn in the exam hall",
+                   "Split the training data into 5 folds. Train on 4, validate on the 5th. Repeat 5 times and average")
+    accs = [0.74, 0.77, 0.72, 0.76, 0.75]
+    for r in range(5):
+        y = 110 + r * 62
+        ax.text(40, y + 26, f"round {r + 1}", fontsize=13, fontweight="bold", color=INK, va="center")
+        for f in range(5):
+            val = f == r
+            cell(ax, 160 + f * 132, y, 124, 50, "validate" if val else "train", ORANGE if val else BLUE,
+                 ORANGE_F if val else BLUE_F, size=12.5, bold=val)
+        ax.text(840, y + 26, f"accuracy {accs[r]:.2f}", fontsize=13.5, family="monospace", color=ORANGE, va="center",
+                fontweight="bold")
+    m = np.mean(accs)
+    cell(ax, 40, 430, 1020, 54, f"Cross-validated accuracy = mean of 5 = {m:.3f}  (spread {np.std(accs):.3f})",
+         PURPLE, PURPLE_F, size=14)
+    formula(fig, ax, 585, [("CV score = ", INK), ("(1/K)", PURPLE), (" x sum of ", INK), ("score on fold k", ORANGE),
+                           ("    every example validates exactly once", QUIET)], size=14)
+    scribble(ax, 850, 82, "no lucky split!", size=16, rotation=-3)
+    save(fig, "kfold_card.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -1708,3 +1793,6 @@ if __name__ == "__main__":
     pydata_timeline()
     knn_vote()
     feature_scaling()
+    split_three()
+    overfit_poly()
+    kfold_card()

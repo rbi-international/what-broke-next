@@ -34,3 +34,5 @@ References are listed in the order in which they first appear in this volume.
 32. C. R. Harris et al. Array programming with NumPy. *Nature*, 585:357 to 362, 2020.
 33. T. Cover and P. Hart. Nearest neighbor pattern classification. *IEEE Transactions on Information Theory*, 13(1):21 to 27, 1967.
 34. E. Fix and J. L. Hodges. Discriminatory analysis, nonparametric discrimination: consistency properties. USAF School of Aviation Medicine, 1951; reprinted in *International Statistical Review*, 57(3):238 to 247, 1989.
+35. M. Stone. Cross-validatory choice and assessment of statistical predictions. *Journal of the Royal Statistical Society, Series B*, 36(2):111 to 147, 1974.
+36. B. Recht, R. Roelofs, L. Schmidt and V. Shankar. Do ImageNet classifiers generalize to ImageNet? *ICML*, 2019. arXiv:1902.10811
