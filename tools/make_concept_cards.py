@@ -1070,6 +1070,124 @@ def backprop_timeline():
     scribble(ax, 470, 698, "rockets, rounding errors, economics, psychology!", size=16, rotation=-1)
     save(fig, "backprop_timeline.png")
 
+# ------------------------------------------------------------ Chapter I.5 cards
+def prob_counting():
+    H = 600
+    fig, ax = card(H, "Probability starts as counting",
+                   "100 students in a class. 30 of them write Python every day. Pick one student at random")
+    for i in range(100):
+        r, c = divmod(i, 10)
+        hl = i < 30
+        ax.add_patch(plt.Circle((80 + c * 42, 130 + r * 42), 15, facecolor=BLUE if hl else "#e5e7eb",
+                                edgecolor=BLUE if hl else "#9aa5b1", lw=1.5))
+    ax.text(270, 560, "blue = writes Python daily", ha="center", fontsize=12.5, color=BLUE, fontweight="bold")
+    ax.text(560, 140, "P(Python) = 30 / 100 = 0.30", fontsize=16, family="monospace", color=BLUE, fontweight="bold")
+    ax.text(560, 168, "favourable cases / all equally likely cases", fontsize=12.5, color=QUIET)
+    rules = [("Always between 0 and 1", "0 <= P(A) <= 1", INK),
+             ("Something must happen", "P(all outcomes) = 1", GREEN),
+             ("The rest is the complement", "P(not Python) = 1 - 0.30 = 0.70", ORANGE),
+             ("No overlap? Just add", "P(A or B) = P(A) + P(B)", PURPLE)]
+    for k, (title, f, col) in enumerate(rules):
+        y = 215 + k * 72
+        cell(ax, 560, y, 500, 60, "", col, "white")
+        ax.text(580, y + 22, title, fontsize=12.5, fontweight="bold", color=col)
+        ax.text(580, y + 45, f, fontsize=13, family="monospace", color=INK)
+    scribble(ax, 600, 535, "every probability rule is a counting rule!", size=15, rotation=-2)
+    save(fig, "prob_counting.png")
+
+
+def conditional_table():
+    H = 610
+    fig, ax = card(H, "Conditional probability: change the room you count in",
+                   "1,000 emails. How many are spam? How many contain the word 'free'?")
+    xs, ys = [190, 380, 570], [140, 210, 280, 350]
+    heads = ["contains 'free'", "no 'free'", "total"]
+    rows = [("spam", [120, 80, 200]), ("not spam", [40, 760, 800]), ("total", [160, 840, 1000])]
+    for j, h in enumerate(heads):
+        cell(ax, xs[j], ys[0], 170, 56, h, QUIET, GREY_F, size=12.5)
+    for i, (name, vals) in enumerate(rows):
+        cell(ax, 40, ys[i + 1], 140, 56, name, QUIET, GREY_F, size=13)
+        for j, v in enumerate(vals):
+            col_hl = j == 0
+            row_hl = i == 0
+            edge = PURPLE if (col_hl and i < 2) else (GREEN if (row_hl and j < 2) else RULE)
+            fill = PURPLE_F if (col_hl and i < 2) else (GREEN_F if (row_hl and j < 2) else "white")
+            if i == 0 and j == 0:
+                edge, fill = ORANGE, ORANGE_F
+            cell(ax, xs[j], ys[i + 1], 170, 56, f"{v:,}", edge, fill, size=15)
+    ax.text(780, 150, "Only look at the 'free' column:", fontsize=12.5, color=PURPLE, fontweight="bold")
+    ax.text(780, 180, "P(spam | free) = 120 / 160", fontsize=14, family="monospace", color=PURPLE, fontweight="bold")
+    ax.text(780, 206, "               = 0.75", fontsize=14, family="monospace", color=PURPLE, fontweight="bold")
+    ax.text(780, 260, "Only look at the spam row:", fontsize=12.5, color=GREEN, fontweight="bold")
+    ax.text(780, 290, "P(free | spam) = 120 / 200", fontsize=14, family="monospace", color=GREEN, fontweight="bold")
+    ax.text(780, 316, "               = 0.60", fontsize=14, family="monospace", color=GREEN, fontweight="bold")
+    cell(ax, 40, 440, 1020, 62, "Same 120 emails on top, different numbers below. 'Given' means: shrink the world to that row or column.",
+         ORANGE, ORANGE_F, size=12.8, bold=False)
+    formula(fig, ax, 575, [("P(A | B)", PURPLE), (" = ", INK), ("P(A and B)", ORANGE), (" / ", INK), ("P(B)", PURPLE),
+                           ("      | is read 'given'", QUIET)], size=14)
+    scribble(ax, 780, 380, "0.75 is not 0.60!", size=17, rotation=-3)
+    save(fig, "conditional_table.png")
+
+
+def bayes_tree():
+    H = 640
+    fig, ax = card(H, "Bayes with real people: a 99% accurate cheating detector",
+                   "100,000 students. 1 in 1,000 really cheats. The detector catches 99% of cheaters and wrongly flags 1% of honest students")
+
+    def node(x, y, w, text, sub, col, fill):
+        cell(ax, x, y, w, 70, "", col, fill)
+        ax.text(x + w / 2, y + 26, text, ha="center", fontsize=14, fontweight="bold", color=col)
+        ax.text(x + w / 2, y + 52, sub, ha="center", fontsize=11.5, color=INK)
+
+    node(420, 110, 260, "100,000 students", "everyone who sits the exam", INK, GREY_F)
+    node(150, 250, 250, "100 cheat", "1 in 1,000", PEN, "#fde8ec")
+    node(700, 250, 250, "99,900 honest", "the other 999 in 1,000", GREEN, GREEN_F)
+    node(40, 400, 230, "99 flagged", "99% caught", PEN, "#fde8ec")
+    node(290, 400, 200, "1 missed", "", QUIET, "white")
+    node(600, 400, 230, "999 flagged", "1% false alarms", ORANGE, ORANGE_F)
+    node(850, 400, 210, "98,901 cleared", "", QUIET, "white")
+    for (x0, y0), (x1, y1) in [((520, 180), (290, 248)), ((580, 180), (810, 248)), ((240, 320), (160, 398)),
+                               ((300, 320), (380, 398)), ((790, 320), (720, 398)), ((860, 320), (950, 398))]:
+        ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle="-|>", color=QUIET, lw=1.5))
+    cell(ax, 40, 495, 1020, 62, "", PURPLE, PURPLE_F)
+    ax.text(60, 532, "Flagged students: 99 + 999 = 1,098.  Real cheaters among them: 99.  99 / 1,098 = 9%.",
+            fontsize=14, fontweight="bold", color=PURPLE)
+    formula(fig, ax, 612, [("P(cheat | flag) = ", INK), ("P(flag | cheat) P(cheat)", PEN), (" / ", INK),
+                           ("P(flag)", ORANGE), ("  = 0.99 x 0.001 / 0.01098", QUIET)], size=13.5)
+    scribble(ax, 720, 190, "91% of flagged students are innocent!", size=15, rotation=-3)
+    save(fig, "bayes_tree.png")
+
+
+def bayes_timeline():
+    H = 720
+    fig, ax = card(H, "A theorem nobody wanted, then everybody used",
+                   "From a gambler's question to the next-word probabilities of a language model")
+    events = [
+        (1654, "Pascal and\nFermat", "mathematicians", "Letters on how to\nsplit the stakes of\nan unfinished game", BLUE, BLUE_F),
+        (1763, "Thomas Bayes\n(and Richard Price)", "minister", "Bayes dies with it\nunpublished. Price\nfinds the essay and\npublishes it", PURPLE, PURPLE_F),
+        (1812, "Pierre-Simon\nLaplace", "mathematician", "Rebuilds the idea\nand uses it on\nbirths, planets\nand courts", GREEN, GREEN_F),
+        (1925, "Ronald\nFisher", "statistician", "Leads statistics\naway from prior\nbeliefs. Bayes falls\nout of favour", PEN, "#fde8ec"),
+        (1941, "Alan Turing", "codebreaker", "At Bletchley Park,\nweighs Enigma\nguesses with\nBayesian scores", ORANGE, ORANGE_F),
+        (2002, "Spam filters", "the web", "Bayesian filters\nlearn which words\nmean spam, email\nby email", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 310, "", col, fill)
+        ax.text(cx, 262, who, ha="center", va="center", fontsize=11.5, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 318, field, ha="center", va="center", fontsize=10.8, color=col, fontweight="bold", style="italic")
+        ax.text(cx, 430, what, ha="center", va="center", fontsize=10.4, color=INK, linespacing=1.4)
+    ax.text(40, 580, "For much of the 20th century many statisticians distrusted Bayes, because it needs a prior belief.",
+            fontsize=12.5, color=INK)
+    ax.text(40, 606, "Codebreakers, spam filters and machine learning used it anyway, because it worked.", fontsize=12.5,
+            color=INK)
+    scribble(ax, 400, 670, "a gambler's question, a minister, a codebreaker!", size=16, rotation=-1)
+    save(fig, "bayes_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -1096,3 +1214,7 @@ if __name__ == "__main__":
     chain_gears()
     backprop_graph()
     backprop_timeline()
+    prob_counting()
+    conditional_table()
+    bayes_tree()
+    bayes_timeline()
