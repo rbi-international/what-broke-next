@@ -42,3 +42,11 @@ References are listed in the order in which they first appear in this volume.
 40. G. Alain and Y. Bengio. Understanding intermediate layers using linear classifier probes. 2016. arXiv:1610.01644
 41. K. Park, Y. J. Choe and V. Veitch. The linear representation hypothesis and the geometry of large language models. 2023. arXiv:2311.03658
 42. D. Kahneman. *Thinking, Fast and Slow*. New York: Farrar, Straus and Giroux, 2011.
+43. P.-F. Verhulst. Notice sur la loi que la population suit dans son accroissement. *Correspondance mathématique et physique*, 10:113 to 121, 1838.
+44. J. Berkson. Application of the logistic function to bio-assay. *Journal of the American Statistical Association*, 39(227):357 to 365, 1944.
+45. D. R. Cox. The regression analysis of binary sequences. *Journal of the Royal Statistical Society, Series B*, 20(2):215 to 242, 1958.
+46. R. A. Bradley and M. E. Terry. Rank analysis of incomplete block designs: I. The method of paired comparisons. *Biometrika*, 39(3/4):324 to 345, 1952.
+47. W.-L. Chiang et al. Chatbot Arena: an open platform for evaluating LLMs by human preference. *ICML*, 2024. arXiv:2403.04132
+48. L. Ouyang et al. Training language models to follow instructions with human feedback. *NeurIPS*, 2022. arXiv:2203.02155
+49. R. Rafailov et al. Direct preference optimization: your language model is secretly a reward model. *NeurIPS*, 2023. arXiv:2305.18290
+50. C. Guo, G. Pleiss, Y. Sun and K. Q. Weinberger. On calibration of modern neural networks. *ICML*, 2017. arXiv:1706.04599

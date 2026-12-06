@@ -1815,6 +1815,102 @@ def regression_timeline():
     save(fig, "regression_timeline.png")
 
 
+
+def sigmoid_squash():
+    H = 620
+    fig, ax = card(H, "Bend the line: from any number to a probability",
+                   "40 students, placed (1) or not (0), against one score. A straight line escapes; the S-curve cannot")
+    rng = np.random.default_rng(3)
+    z = np.sort(rng.uniform(-6, 6, 40))
+    yv = (rng.random(40) < 1 / (1 + np.exp(-1.1 * z))).astype(int)
+    b1, b0 = np.polyfit(z, yv, 1)
+    zs = np.linspace(-7, 7, 200)
+    for k, (title, col) in enumerate([("A straight line", ORANGE), ("The sigmoid", GREEN)]):
+        a = inset(fig, H, 50 + k * 540, 110, 490, 330)
+        a.scatter(z, yv + rng.uniform(-0.03, 0.03, 40), s=22, color=INK, zorder=3)
+        if k == 0:
+            a.plot(zs, b0 + b1 * zs, color=col, lw=2.6)
+            a.axhspan(1, 1.6, color=ORANGE, alpha=0.12)
+            a.axhspan(-0.6, 0, color=ORANGE, alpha=0.12)
+            a.text(-6.8, 1.35, "'probability' above 1 ?", color=ORANGE, fontsize=11, fontweight="bold")
+            a.text(1.2, -0.4, "below 0 ?", color=ORANGE, fontsize=11, fontweight="bold")
+        else:
+            a.plot(zs, 1 / (1 + np.exp(-1.1 * zs)), color=col, lw=2.6)
+            a.axhline(0.5, color=PURPLE, ls="--", lw=1.4)
+            a.text(-6.8, 0.56, "0.5: the decision line", color=PURPLE, fontsize=11, fontweight="bold")
+        a.set_ylim(-0.6, 1.6)
+        a.set_title(title, fontsize=13, color=col, fontweight="bold")
+        a.set_xlabel("score z = w . x + b")
+        a.grid(alpha=0.3)
+    formula(fig, ax, 590, [("p = ", INK), ("sigma(z)", GREEN), (" = 1 / (1 + e^(-z))", INK),
+                           ("     always between 0 and 1", QUIET)], size=14.5)
+    scribble(ax, 640, 500, "squash, don't stretch!", size=16, rotation=-2)
+    save(fig, "sigmoid_squash.png")
+
+
+def log_loss_card():
+    H = 620
+    fig, ax = card(H, "Log loss: a confident mistake is expensive",
+                   "The penalty for one student, depending on the probability the model gave to 'placed'")
+    a = inset(fig, H, 60, 100, 560, 380)
+    pp = np.linspace(0.01, 0.99, 200)
+    a.plot(pp, -np.log(pp), color=GREEN, lw=2.8, label="student was placed (y = 1): -log p")
+    a.plot(pp, -np.log(1 - pp), color=PEN, lw=2.8, label="student was not placed (y = 0): -log(1 - p)")
+    for x0, c in [(0.9, GREEN), (0.1, GREEN)]:
+        a.scatter([x0], [-np.log(x0)], s=60, color=c, zorder=3)
+    a.annotate("said 0.9, right:\ncost 0.11", (0.9, 0.105), (0.36, 0.12), fontsize=11, color=GREEN,
+               arrowprops=dict(arrowstyle="->", color=GREEN))
+    a.annotate("said 0.1, wrong:\ncost 2.30", (0.1, 2.30), (0.2, 3.6), fontsize=11, color=GREEN,
+               arrowprops=dict(arrowstyle="->", color=GREEN))
+    a.set_xlabel("probability the model gave to 'placed'")
+    a.set_ylabel("penalty")
+    a.set_ylim(0, 4.7)
+    a.legend(fontsize=10, loc="upper center")
+    a.grid(alpha=0.3)
+    cell(ax, 660, 130, 420, 150, "", BLUE, BLUE_F)
+    ax.text(680, 165, "This is cross-entropy from Chapter I.6,", fontsize=12.8, color=INK)
+    ax.text(680, 191, "with only two classes.", fontsize=12.8, color=INK)
+    ax.text(680, 230, "Squared error on a sigmoid gives a bumpy", fontsize=12.8, color=INK)
+    ax.text(680, 256, "loss; log loss gives one smooth bowl.", fontsize=12.8, color=BLUE, fontweight="bold")
+    cell(ax, 660, 310, 420, 110, "", PURPLE, PURPLE_F)
+    ax.text(680, 346, "Its gradient is beautifully simple:", fontsize=12.8, color=INK)
+    ax.text(680, 384, "(p - y) x", fontsize=17, family="monospace", color=PURPLE, fontweight="bold")
+    formula(fig, ax, 590, [("L = ", INK), ("-[ y log p", GREEN), ("  +  ", INK), ("(1 - y) log(1 - p) ]", PEN),
+                           ("   averaged over students", QUIET)], size=14.5)
+    scribble(ax, 700, 480, "being sure and wrong hurts most", size=15, rotation=-2)
+    save(fig, "log_loss_card.png")
+
+
+def logistic_timeline():
+    H = 720
+    fig, ax = card(H, "One S-shaped curve, from population growth to chatbot leaderboards",
+                   "The logistic curve was found again and again, long before machine learning picked it up")
+    events = [
+        (1838, "Pierre-François\nVerhulst", "mathematician", "Population cannot\ngrow forever: it\nfollows an S-curve\nand levels off", ORANGE, ORANGE_F),
+        (1920, "Raymond Pearl &\nLowell Reed", "biologists", "Rediscover the\ncurve to forecast\nthe US population", BLUE, BLUE_F),
+        (1929, "Ernst\nZermelo", "set theorist", "Ranks chess players\nfrom who beat whom:\nthe same curve,\nin disguise", GREEN, GREEN_F),
+        (1944, "Joseph\nBerkson", "medical\nstatistician", "Coins 'logit' and\nuses it for drug\ndoses, against the\nprobit fans", PEN, "#fde8ec"),
+        (1958, "David\nCox", "statistician", "Logistic regression\nfor 0/1 outcomes\nwith many features,\nas we use it today", PURPLE, PURPLE_F),
+        (2024, "Chatbot\nArena", "LLM leaderboard", "Ranks chatbots from\nmillions of human\nvotes with a\nlogistic model", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 262, who, ha="center", va="center", fontsize=11.5, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 322, field, ha="center", va="center", fontsize=10.8, color=col, fontweight="bold", style="italic",
+                linespacing=1.1)
+        ax.text(cx, 445, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "Each time, someone needed a quantity that grows, but cannot go past a ceiling. A probability is exactly",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "such a quantity: it can rise with evidence, but never above 1.", fontsize=12.5, color=INK)
+    scribble(ax, 400, 670, "same curve, five different jobs!", size=16, rotation=-1)
+    save(fig, "logistic_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -1865,3 +1961,6 @@ if __name__ == "__main__":
     kfold_card()
     least_squares_card()
     regression_timeline()
+    sigmoid_squash()
+    log_loss_card()
+    logistic_timeline()
