@@ -14,3 +14,4 @@ References are listed in the order in which they first appear in this volume.
 12. C. Eckart and G. Young. The approximation of one matrix by another of lower rank. *Psychometrika*, 1(3):211 to 218, 1936. doi:10.1007/BF02288367
 13. S. Deerwester, S. T. Dumais, G. W. Furnas, T. K. Landauer and R. Harshman. Indexing by latent semantic analysis. *Journal of the American Society for Information Science*, 41(6):391 to 407, 1990.
 14. S. Brin and L. Page. The anatomy of a large-scale hypertextual Web search engine. *Computer Networks and ISDN Systems*, 30(1 to 7):107 to 117, 1998.
+15. D. E. Rumelhart, G. E. Hinton and R. J. Williams. Learning representations by back-propagating errors. *Nature*, 323:533 to 536, 1986. doi:10.1038/323533a0

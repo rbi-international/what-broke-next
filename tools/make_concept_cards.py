@@ -889,6 +889,155 @@ def rank1_layers():
     save(fig, "rank1_layers.png")
 
 
+# ------------------------------------------------------------ Chapter I.4 cards
+def slope_tangent():
+    H = 600
+    fig, ax = card(H, "A derivative is the slope: which way is downhill, and how steep?",
+                   "The model's error for every value of its one knob w:  error(w) = (w - 3)^2 + 1")
+    ia = inset(fig, H, 70, 100, 510, 365)
+    w = np.linspace(-0.5, 6.5, 300)
+    f = (w - 3) ** 2 + 1
+    ia.plot(w, f, color=INK, lw=2.4)
+    for w0, col in [(5, ORANGE), (1.5, BLUE), (3, GREEN)]:
+        f0, s0 = (w0 - 3) ** 2 + 1, 2 * (w0 - 3)
+        xs = np.array([w0 - 1.2, w0 + 1.2])
+        ia.plot(xs, f0 + s0 * (xs - w0), color=col, lw=2.6)
+        ia.scatter([w0], [f0], color=col, s=60, zorder=3)
+    ia.set_xlim(-0.5, 6.5)
+    ia.set_ylim(-1, 14)
+    ia.set_xlabel("w (the knob)")
+    ia.set_ylabel("error")
+    ia.grid(alpha=0.3)
+    ax.text(620, 140, "At w = 5:  slope = 2 x (5 - 3) = +4", fontsize=14, family="monospace", color=ORANGE,
+            fontweight="bold")
+    ax.text(620, 166, "uphill to the right: turn w DOWN", fontsize=12.5, color=INK)
+    ax.text(620, 216, "At w = 1.5: slope = 2 x (1.5 - 3) = -3", fontsize=14, family="monospace", color=BLUE,
+            fontweight="bold")
+    ax.text(620, 242, "downhill to the right: turn w UP", fontsize=12.5, color=INK)
+    ax.text(620, 292, "At w = 3:  slope = 0", fontsize=14, family="monospace", color=GREEN, fontweight="bold")
+    ax.text(620, 318, "flat: the bottom, the best w", fontsize=12.5, color=INK)
+    cell(ax, 620, 350, 440, 110, "", PURPLE, PURPLE_F)
+    ax.text(640, 382, "The sign says which way.", fontsize=13.5, fontweight="bold", color=PURPLE)
+    ax.text(640, 410, "The size says how steep. Nudge w by 0.01", fontsize=12.5, color=INK)
+    ax.text(640, 434, "at w = 5 and the error grows by about 0.04.", fontsize=12.5, color=INK)
+    formula(fig, ax, 570, [("f'(w) = ", INK), ("limit as h -> 0 of", QUIET), ("  (f(w + h) - f(w)) / h", ORANGE),
+                           ("     here f'(w) = 2(w - 3)", BLUE)], size=13.5)
+    scribble(ax, 640, 505, "always walk against the slope!", size=16, rotation=-2)
+    save(fig, "slope_tangent.png")
+
+
+def gradient_map():
+    H = 620
+    fig, ax = card(H, "Two knobs: the gradient points uphill, so we step the other way",
+                   "Error(w, b) = w^2 + 3b^2 seen from above, like a map of a valley with contour lines")
+    ia = inset(fig, H, 70, 100, 420, 400)
+    g = np.linspace(-2.2, 2.2, 200)
+    W, B = np.meshgrid(g, g)
+    Z = W ** 2 + 3 * B ** 2
+    ia.contourf(W, B, Z, levels=14, cmap="Blues", alpha=0.55)
+    ia.contour(W, B, Z, levels=14, colors="#64748b", linewidths=0.6)
+    for p in [(1.0, 1.0), (-1.5, 0.5), (1.6, -0.9)]:
+        gw, gb = 2 * p[0], 6 * p[1]
+        ia.annotate("", xy=(p[0] + 0.12 * gw, p[1] + 0.12 * gb), xytext=p,
+                    arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=2.4))
+        ia.annotate("", xy=(p[0] - 0.12 * gw, p[1] - 0.12 * gb), xytext=p,
+                    arrowprops=dict(arrowstyle="-|>", color=GREEN, lw=2.4))
+        ia.scatter(*p, color=INK, s=30, zorder=3)
+    ia.scatter([0], [0], marker="*", s=260, color=PURPLE, zorder=4)
+    ia.set_xlabel("w")
+    ia.set_ylabel("b")
+    ia.set_aspect("equal")
+    ia.set_xlim(-2.2, 2.2)
+    ia.set_ylim(-2.2, 2.2)
+    ax.text(560, 140, "At the point (w, b) = (1, 1):", fontsize=13.5, fontweight="bold", color=INK)
+    ax.text(560, 176, "d error / dw = 2w = 2", fontsize=14, family="monospace", color=BLUE, fontweight="bold")
+    ax.text(560, 204, "d error / db = 6b = 6", fontsize=14, family="monospace", color=BLUE, fontweight="bold")
+    ax.text(560, 246, "gradient = [2, 6]", fontsize=15, family="monospace", color=ORANGE, fontweight="bold")
+    ax.text(560, 272, "orange arrows: steepest way UP", fontsize=12.5, color=INK)
+    ax.text(560, 312, "step = -0.1 x [2, 6] = [-0.2, -0.6]", fontsize=14, family="monospace", color=GREEN,
+            fontweight="bold")
+    ax.text(560, 338, "green arrows: steepest way DOWN", fontsize=12.5, color=INK)
+    cell(ax, 560, 372, 500, 90, "", PURPLE, PURPLE_F)
+    ax.text(580, 402, "A model with 7 billion weights has a gradient", fontsize=12.8, color=INK)
+    ax.text(580, 428, "with 7 billion numbers. Same idea, more knobs.", fontsize=12.8, color=INK)
+    formula(fig, ax, 590, [("gradient = ", INK), ("[d error/dw, d error/db]", ORANGE),
+                           ("     new knobs = knobs - ", INK), ("lr", PURPLE), (" x gradient", ORANGE)], size=13.5)
+    scribble(ax, 600, 510, "the star is the valley floor!", size=16, rotation=-2)
+    save(fig, "gradient_map.png")
+
+
+def chain_gears():
+    H = 560
+    fig, ax = card(H, "The chain rule: rates multiply along a chain",
+                   "Turn x a little. y moves 3 times as much. z moves 2y times as much as y. So z moves 3 x 2y times x")
+    from matplotlib.patches import Circle
+    gears = [(170, 250, 70, BLUE, BLUE_F, "x"), (420, 250, 70, GREEN, GREEN_F, "y = 3x + 1"),
+             (700, 250, 70, ORANGE, ORANGE_F, "z = y^2")]
+    for cx, cy, r, col, fill, name in gears:
+        ax.add_patch(Circle((cx, cy), r, facecolor=fill, edgecolor=col, lw=3))
+        for k in range(10):
+            a = 2 * np.pi * k / 10
+            ax.add_patch(plt.Rectangle((cx + (r + 4) * np.cos(a) - 8, cy + (r + 4) * np.sin(a) - 8), 16, 16,
+                                       facecolor=col, edgecolor=col))
+        ax.text(cx, cy, name, ha="center", va="center", fontsize=14, fontweight="bold", color=col)
+    ax.text(295, 160, "x 3", ha="center", fontsize=20, fontweight="bold", color=GREEN)
+    ax.text(295, 186, "dy/dx = 3", ha="center", fontsize=12.5, family="monospace", color=GREEN)
+    ax.text(560, 160, "x 2y", ha="center", fontsize=20, fontweight="bold", color=ORANGE)
+    ax.text(560, 186, "dz/dy = 2y", ha="center", fontsize=12.5, family="monospace", color=ORANGE)
+    ax.text(860, 200, "At x = 1:", fontsize=13.5, fontweight="bold", color=INK)
+    ax.text(860, 228, "y = 4", fontsize=14, family="monospace", color=GREEN, fontweight="bold")
+    ax.text(860, 254, "z = 16", fontsize=14, family="monospace", color=ORANGE, fontweight="bold")
+    ax.text(860, 290, "dz/dx = 2y x 3", fontsize=14, family="monospace", color=PURPLE, fontweight="bold")
+    ax.text(860, 316, "      = 8 x 3 = 24", fontsize=14, family="monospace", color=PURPLE, fontweight="bold")
+    cell(ax, 40, 380, 1020, 76, "", PURPLE, PURPLE_F)
+    ax.text(60, 408, "A neural network is a long chain of such gears.", fontsize=13, fontweight="bold", color=PURPLE)
+    ax.text(60, 436, "Backpropagation is the chain rule, applied from the last gear back to the first.", fontsize=12.8,
+            color=INK)
+    formula(fig, ax, 528, [("dz/dx", PURPLE), (" = ", INK), ("dz/dy", ORANGE), (" x ", INK), ("dy/dx", GREEN),
+                           ("      check: nudge x by 0.001, z grows by about 0.024", QUIET)], size=14)
+    scribble(ax, 720, 345, "just multiply the gear ratios!", size=16, rotation=-2)
+    save(fig, "chain_gears.png")
+
+
+def backprop_graph():
+    H = 640
+    fig, ax = card(H, "Backpropagation on one neuron: forward for values, backward for blame",
+                   "x = 2, w = 0.5, b = -0.5, target y = 1.  Black: forward values.  Red: gradients flowing back")
+    x, w, b, y = 2.0, 0.5, -0.5, 1.0
+    z = w * x + b
+    a = 1 / (1 + np.exp(-z))
+    loss = (a - y) ** 2
+    dl_da = 2 * (a - y)
+    da_dz = a * (1 - a)
+    dl_dz = dl_da * da_dz
+    nodes = [(130, 170, "x", f"{x:g}", BLUE), (130, 330, "w", f"{w:g}", BLUE), (390, 250, "z = w x + b", f"{z:.2f}", GREEN),
+             (390, 430, "b", f"{b:g}", BLUE), (650, 250, "a = sigmoid(z)", f"{a:.4f}", ORANGE),
+             (930, 250, "loss = (a - y)^2", f"{loss:.4f}", PURPLE)]
+    for cx, cy, name, val, col in nodes:
+        cell(ax, cx - 85, cy - 38, 170, 76, "", col, "white")
+        ax.text(cx, cy - 12, name, ha="center", fontsize=12.5, fontweight="bold", color=col)
+        ax.text(cx, cy + 16, val, ha="center", fontsize=14, family="monospace", color=INK, fontweight="bold")
+    for (x0, y0), (x1, y1) in [((215, 175), (305, 235)), ((215, 325), (305, 265)), ((390, 392), (390, 288)),
+                               ((475, 250), (565, 250)), ((735, 250), (845, 250))]:
+        ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.6))
+    red = PEN
+    ax.text(790, 205, f"dL/da = {dl_da:.4f}", ha="center", fontsize=12.5, family="monospace", color=red, fontweight="bold")
+    ax.text(520, 182, f"dL/dz = {dl_dz:.4f}", ha="center", fontsize=12.5, family="monospace", color=red, fontweight="bold")
+    ax.text(520, 206, f"(= dL/da x {da_dz:.4f})", ha="center", fontsize=11.5, family="monospace", color=red)
+    ax.text(130, 395, f"dL/dw = {dl_dz * x:.4f}", ha="center", fontsize=12.5, family="monospace", color=red,
+            fontweight="bold")
+    ax.text(390, 492, f"dL/db = {dl_dz:.4f}", ha="center", fontsize=12.5, family="monospace", color=red,
+            fontweight="bold")
+    ax.text(560, 360, "Both gradients are negative: raising w and b", fontsize=12.8, color=INK)
+    ax.text(560, 386, "lowers the loss. Gradient descent does exactly that:", fontsize=12.8, color=INK)
+    ax.text(560, 420, f"w <- 0.5 - 0.1 x ({dl_dz * x:.4f}) = {w - 0.1 * dl_dz * x:.4f}", fontsize=13.5,
+            family="monospace", color=GREEN, fontweight="bold")
+    formula(fig, ax, 608, [("dL/dw", red), (" = ", INK), ("dL/da", red), (" x ", INK), ("da/dz", ORANGE), (" x ", INK),
+                           ("dz/dw", GREEN), ("    = 2(a - y) x a(1 - a) x x", QUIET)], size=14)
+    scribble(ax, 640, 320, "blame flows backwards!", size=16, rotation=-3)
+    save(fig, "backprop_graph.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -910,3 +1059,7 @@ if __name__ == "__main__":
     data_spread()
     svd_steps()
     rank1_layers()
+    slope_tangent()
+    gradient_map()
+    chain_gears()
+    backprop_graph()
