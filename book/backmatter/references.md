@@ -71,3 +71,12 @@ References are listed in the order in which they first appear in this volume.
 69. P. Koehn. Statistical significance tests for machine translation evaluation. *EMNLP*, 2004.
 70. R. Dror, G. Baumer, S. Shlomov and R. Reichart. The hitchhiker's guide to testing statistical significance in natural language processing. *ACL*, 2018.
 71. A. N. Angelopoulos and S. Bates. A gentle introduction to conformal prediction and distribution-free uncertainty quantification. 2021. arXiv:2107.07511
+72. T. Bayes and R. Price. An essay towards solving a problem in the doctrine of chances. *Philosophical Transactions of the Royal Society of London*, 53:370 to 418, 1763.
+73. P.-S. Laplace. *Essai philosophique sur les probabilités*. Paris: Courcier, 1814.
+74. W. R. Thompson. On the likelihood that one unknown probability exceeds another in view of the evidence of two samples. *Biometrika*, 25(3/4):285 to 294, 1933.
+75. N. Metropolis and S. Ulam. The Monte Carlo method. *Journal of the American Statistical Association*, 44(247):335 to 341, 1949.
+76. L. D. Stone, C. M. Keller, T. M. Kratzke and J. P. Strumpfer. Search for the wreckage of Air France flight AF 447. *Statistical Science*, 29(1):69 to 80, 2014. arXiv:1405.4720
+77. Y. Gal and Z. Ghahramani. Dropout as a Bayesian approximation: representing model uncertainty in deep learning. *ICML*, 2016. arXiv:1506.02142
+78. S. M. Xie, A. Raghunathan, P. Liang and T. Ma. An explanation of in-context learning as implicit Bayesian inference. *ICLR*, 2022. arXiv:2111.02080
+79. J. Ho, A. Jain and P. Abbeel. Denoising diffusion probabilistic models. *NeurIPS*, 2020. arXiv:2006.11239
+80. J. Cohen. *Statistical Power Analysis for the Behavioral Sciences*. 2nd edition. Hillsdale, NJ: Lawrence Erlbaum, 1988.

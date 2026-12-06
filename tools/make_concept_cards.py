@@ -2070,6 +2070,100 @@ def testing_timeline():
     save(fig, "testing_timeline.png")
 
 
+
+def bayes_update_card():
+    from scipy import stats as st
+    H = 640
+    fig, ax = card(H, "Bayesian updating: belief before data, plus data, gives belief after",
+                   "A new company's placement rate. Prior: 'usually around 50%'. Data: 7 of 10 students placed")
+    a = inset(fig, H, 60, 100, 620, 400)
+    pp = np.linspace(0, 1, 400)
+    a.plot(pp, st.beta.pdf(pp, 5, 5), color=QUIET, lw=2.4, ls="--", label="before: Beta(5, 5)")
+    a.plot(pp, st.beta.pdf(pp, 8, 4), color=BLUE, lw=1.6, alpha=0.7, label="data alone: 7 of 10")
+    post = st.beta(12, 8)
+    a.plot(pp, post.pdf(pp), color=GREEN, lw=3, label="after: Beta(12, 8)")
+    lo, hi = post.ppf([0.025, 0.975])
+    sel = (pp >= lo) & (pp <= hi)
+    a.fill_between(pp[sel], post.pdf(pp[sel]), color=GREEN, alpha=0.18)
+    a.set_xlabel("placement rate p")
+    a.set_ylabel("belief (density)")
+    a.legend(fontsize=10.5, loc="upper left")
+    a.grid(alpha=0.3)
+    ax.text(720, 150, "Posterior mean", fontsize=13, color=INK, fontweight="bold")
+    ax.text(720, 180, "(5 + 7) / (10 + 10) = 0.60", fontsize=14, family="monospace", color=GREEN, fontweight="bold")
+    ax.text(720, 225, "95% credible interval", fontsize=13, color=INK, fontweight="bold")
+    ax.text(720, 255, f"{lo:.2f} to {hi:.2f}", fontsize=14, family="monospace", color=GREEN, fontweight="bold")
+    cell(ax, 710, 290, 380, 160, "", PURPLE, PURPLE_F)
+    ax.text(730, 325, "The prior acts like 10 imaginary", fontsize=12.8, color=INK)
+    ax.text(730, 351, "students (5 placed, 5 not). With", fontsize=12.8, color=INK)
+    ax.text(730, 377, "1,000 real students, it hardly", fontsize=12.8, color=INK)
+    ax.text(730, 403, "matters any more.", fontsize=12.8, color=PURPLE, fontweight="bold")
+    formula(fig, ax, 600, [("posterior ", GREEN), ("is proportional to ", INK), ("likelihood ", BLUE), ("x ", INK),
+                           ("prior", QUIET), ("     Bayes, Chapter I.5", QUIET)], size=14)
+    scribble(ax, 740, 500, "this time we can say 'probably'!", size=14, rotation=-2)
+    save(fig, "bayes_update_card.png")
+
+
+def distribution_zoo():
+    from scipy import stats as st
+    H = 700
+    fig, ax = card(H, "The distributions machine learning actually uses",
+                   "Each one is a shape of randomness, and each has a job somewhere in this book")
+    items = [
+        ("Uniform", "weight initialisation,\nrandom search", lambda a: a.bar([0, 1, 2, 3], [0.25] * 4, color=BLUE)),
+        ("Bernoulli / Binomial", "dropout, accuracy,\nplaced or not", lambda a: a.bar(range(11), st.binom.pmf(range(11), 10, 0.3), color=ORANGE)),
+        ("Categorical", "softmax over the\nnext token", lambda a: a.bar(range(5), [0.45, 0.25, 0.15, 0.1, 0.05], color=PURPLE)),
+        ("Poisson", "counts: requests,\nbacklogs", lambda a: a.bar(range(9), st.poisson.pmf(range(9), 1.5), color=PEN)),
+        ("Exponential", "waiting time,\nlatency", lambda a: a.plot(np.linspace(0, 4, 100), st.expon.pdf(np.linspace(0, 4, 100)), color=GREEN, lw=2.5)),
+        ("Normal", "noise, init, diffusion\nmodels, averages", lambda a: a.plot(np.linspace(-3, 3, 100), st.norm.pdf(np.linspace(-3, 3, 100)), color=BLUE, lw=2.5)),
+        ("Log-normal", "packages, incomes,\nfile sizes", lambda a: a.plot(np.linspace(0.01, 4, 100), st.lognorm.pdf(np.linspace(0.01, 4, 100), 0.5), color=ORANGE, lw=2.5)),
+        ("Beta", "belief about a\nrate (Bayes)", lambda a: a.plot(np.linspace(0, 1, 100), st.beta.pdf(np.linspace(0, 1, 100), 12, 8), color=GREEN, lw=2.5)),
+    ]
+    for i, (name, job, draw) in enumerate(items):
+        r, c = divmod(i, 4)
+        x0, y0 = 40 + c * 268, 105 + r * 270
+        cell(ax, x0, y0, 250, 250, "", RULE, "#ffffff")
+        a = inset(fig, H, x0 + 25, y0 + 45, 200, 110)
+        draw(a)
+        a.set_xticks([])
+        a.set_yticks([])
+        for sp in a.spines.values():
+            sp.set_visible(False)
+        ax.text(x0 + 125, y0 + 28, name, ha="center", fontsize=13, fontweight="bold", color=INK)
+        ax.text(x0 + 125, y0 + 205, job, ha="center", va="center", fontsize=11, color=QUIET, linespacing=1.3)
+    scribble(ax, 420, 670, "know the shape, know the job", size=16, rotation=-1)
+    save(fig, "distribution_zoo.png")
+
+
+def bayes_history_timeline():
+    H = 720
+    fig, ax = card(H, "A minister, a sunrise, a codebreaker and a casino",
+                   "How Bayesian thinking and random sampling grew up")
+    events = [
+        (1763, "Thomas\nBayes", "minister", "His friend Richard\nPrice publishes his\nrule after Bayes\ndies", ORANGE, ORANGE_F),
+        (1814, "Pierre-Simon\nLaplace", "mathematician", "Asks: what is the\nchance the Sun\nrises tomorrow?", BLUE, BLUE_F),
+        (1933, "William R.\nThompson", "pathologist", "Proposes testing\ntreatments by\nsampling from your\nbeliefs", GREEN, GREEN_F),
+        (1941, "Alan\nTuring", "codebreaker", "Weighs evidence\nwith Bayes to break\nNaval Enigma at\nBletchley Park", PEN, "#fde8ec"),
+        (1946, "Stanislaw\nUlam", "mathematician", "Playing solitaire,\ninvents Monte Carlo\nsimulation", PURPLE, PURPLE_F),
+        (2011, "Air France\n447", "search team", "A Bayesian map\nfinds the wreck\nafter two years\nof searching", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 262, who, ha="center", va="center", fontsize=11.5, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 318, field, ha="center", va="center", fontsize=10.8, color=col, fontweight="bold", style="italic")
+        ax.text(cx, 445, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "Bayes' rule waited almost two centuries for its moment: it needed hard problems with little data,",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "and computers to do the sums.", fontsize=12.5, color=INK)
+    scribble(ax, 420, 670, "a rule published by a friend!", size=16, rotation=-1)
+    save(fig, "bayes_history_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -2128,3 +2222,6 @@ if __name__ == "__main__":
     stats_timeline()
     ci_card()
     testing_timeline()
+    bayes_update_card()
+    distribution_zoo()
+    bayes_history_timeline()
