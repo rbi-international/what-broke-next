@@ -1336,6 +1336,140 @@ def info_timeline():
     save(fig, "info_timeline.png")
 
 
+# ------------------------------------------------------------ Chapter I.7 cards
+def lr_three():
+    H = 600
+    fig, ax = card(H, "The learning rate: too small, just right, too large",
+                   "Ten steps of gradient descent on error(w) = w^2, all starting at w = 4")
+    cases = [("Too small: lr = 0.02", 0.02, BLUE, "crawls: still far after 10 steps"),
+             ("Just right: lr = 0.3", 0.3, GREEN, "reaches the bottom quickly"),
+             ("Too large: lr = 1.05", 1.05, PEN, "overshoots more each step")]
+    w = np.linspace(-6.5, 6.5, 300)
+    for i, (name, lr, col, note) in enumerate(cases):
+        x = 40 + i * 352
+        ia = inset(fig, H, x + 15, 135, 300, 280)
+        ia.plot(w, w ** 2, color=INK, lw=2)
+        pts = [4.0]
+        for _ in range(10):
+            pts.append(pts[-1] - lr * 2 * pts[-1])
+        pts = np.array(pts)
+        ia.plot(pts, pts ** 2, "-o", color=col, ms=4.5, lw=1.4)
+        ia.set_xlim(-6.5, 6.5)
+        ia.set_ylim(-2, 42)
+        ia.set_xticks([])
+        ia.set_yticks([])
+        ax.text(x + 165, 118, name, ha="center", fontsize=13.5, fontweight="bold", color=col)
+        ax.text(x + 165, 445, note, ha="center", fontsize=12, color=INK)
+        ax.text(x + 165, 470, f"after 10 steps: w = {pts[-1]:.3g}", ha="center", fontsize=12, family="monospace", color=col)
+    formula(fig, ax, 572, [("w <- w - ", INK), ("lr", PURPLE), (" x gradient", ORANGE),
+                           ("      the single most important number you will tune", QUIET)], size=14)
+    scribble(ax, 640, 510, "first thing to check when training fails!", size=15, rotation=-2)
+    save(fig, "lr_three.png")
+
+
+def _valley_paths(steps=60):
+    A = np.array([1.0, 25.0])  # error = 0.5 * (x^2 + 25 y^2): a long narrow valley
+
+    def grad(p):
+        return A * p
+    start = np.array([-9.0, 1.5])
+    gd, p = [start], start.copy()
+    for _ in range(steps):
+        p = p - 0.075 * grad(p)
+        gd.append(p)
+    mom, p, v = [start], start.copy(), np.zeros(2)
+    for _ in range(steps):
+        v = 0.6 * v + grad(p)
+        p = p - 0.06 * v
+        mom.append(p)
+    return np.array(gd), np.array(mom)
+
+
+def momentum_valley():
+    H = 620
+    fig, ax = card(H, "Momentum: a heavy ball rolls through a narrow valley",
+                   "Contours of a long, narrow error valley. The minimum is at the star. 60 steps each")
+    gd, mom = _valley_paths()
+    g = np.linspace(-10, 3, 300)
+    X, Y = np.meshgrid(g, np.linspace(-2.2, 2.2, 200))
+    Z = 0.5 * (X ** 2 + 25 * Y ** 2)
+    for i, (path, col, name) in enumerate([(gd, PEN, "plain gradient descent"), (mom, GREEN, "with momentum")]):
+        ia = inset(fig, H, 40 + i * 525, 130, 500, 300)
+        ia.contour(X, Y, Z, levels=18, colors="#94a3b8", linewidths=0.7)
+        ia.plot(path[:, 0], path[:, 1], "-o", color=col, ms=3, lw=1.3)
+        ia.scatter([0], [0], marker="*", s=240, color=PURPLE, zorder=4)
+        ia.set_xticks([])
+        ia.set_yticks([])
+        dist = np.linalg.norm(path[-1])
+        ax.text(290 + i * 525, 118, name, ha="center", fontsize=14, fontweight="bold", color=col)
+        ax.text(290 + i * 525, 458, f"distance from the star after 60 steps: {dist:.2g}", ha="center", fontsize=12.5,
+                family="monospace", color=col)
+    ax.text(40, 500, "Plain descent zigzags across the steep walls and crawls along the flat floor. Momentum adds up past",
+            fontsize=12.5, color=INK)
+    ax.text(40, 524, "steps: the zigzags cancel out, the steady downhill direction builds up speed.", fontsize=12.5, color=INK)
+    formula(fig, ax, 592, [("v <- ", INK), ("beta", PURPLE), (" x v + gradient", ORANGE), ("     w <- w - lr x v", INK),
+                           ("     here lr = 0.06, beta = 0.6", QUIET)], size=14)
+    scribble(ax, 760, 70, "zigzags cancel, speed builds!", size=15, rotation=-2)
+    save(fig, "momentum_valley.png")
+
+
+def adam_recipe():
+    H = 620
+    fig, ax = card(H, "Adam = momentum + a personal learning rate for every weight",
+                   "Three ingredients, one update. The default optimiser for training transformers")
+    parts = [("1. Momentum (m)", "A running average of\nrecent gradients: which\nway has this weight been\npushed lately?",
+              "m <- 0.9 m + 0.1 g", BLUE, BLUE_F),
+             ("2. Scale (v)", "A running average of\nsquared gradients: how\nbig and noisy are this\nweight's gradients?",
+              "v <- 0.999 v + 0.001 g^2", ORANGE, ORANGE_F),
+             ("3. Bias correction", "m and v start at 0, so\nearly averages are too\nsmall. Divide by\n(1 - beta^t) to fix them.",
+              "m_hat = m / (1 - 0.9^t)", GREEN, GREEN_F)]
+    for i, (title, text, f, col, fill) in enumerate(parts):
+        x = 40 + i * 345
+        cell(ax, x, 110, 325, 250, "", col, fill)
+        ax.text(x + 20, 145, title, fontsize=14.5, fontweight="bold", color=col)
+        ax.text(x + 20, 225, text, fontsize=12, color=INK, va="center", linespacing=1.5)
+        ax.text(x + 20, 320, f, fontsize=12.5, family="monospace", color=col, fontweight="bold")
+    cell(ax, 40, 385, 1020, 115, "", PURPLE, PURPLE_F)
+    ax.text(60, 418, "Step for each weight:  w <- w - lr x m_hat / (sqrt(v_hat) + eps)", fontsize=15, family="monospace",
+            color=PURPLE, fontweight="bold")
+    ax.text(60, 455, "A weight with huge, noisy gradients takes small careful steps; a weight that rarely gets a gradient",
+            fontsize=12.3, color=INK)
+    ax.text(60, 480, "takes relatively bigger ones. Each weight gets its own effective learning rate.", fontsize=12.3, color=INK)
+    formula(fig, ax, 592, [("defaults: ", INK), ("lr = 0.001", PURPLE), (", beta1 = 0.9", BLUE), (", beta2 = 0.999", ORANGE),
+                           (", eps = 1e-8", QUIET), ("   (Kingma and Ba, 2014)", QUIET)], size=13.5)
+    scribble(ax, 690, 540, "two extra numbers stored per weight!", size=15, rotation=-2)
+    save(fig, "adam_recipe.png")
+
+
+def optim_timeline():
+    H = 720
+    fig, ax = card(H, "170 years of walking downhill",
+                   "From planetary orbits to large language models: each step fixed what the previous one did badly")
+    events = [
+        (1847, "Augustin-Louis\nCauchy", "mathematician", "Gradient descent,\nto solve the\nequations of\nplanetary orbits", BLUE, BLUE_F),
+        (1951, "Robbins and\nMonro", "statisticians", "Noisy steps still\nconverge: the root\nof stochastic\ngradient descent", ORANGE, ORANGE_F),
+        (1964, "Boris\nPolyak", "mathematician", "The heavy ball:\nmomentum carries\nthe search through\nnarrow valleys", GREEN, GREEN_F),
+        (2012, "Geoffrey\nHinton", "Coursera lecture", "RMSProp: scale\neach step by recent\ngradient size.\nOnly on a slide!", PEN, "#fde8ec"),
+        (2014, "Kingma\nand Ba", "researchers", "Adam: momentum\nplus RMSProp plus\nbias correction", PURPLE, PURPLE_F),
+        (2017, "Loshchilov\nand Hutter", "researchers", "AdamW: fix weight\ndecay. Now used to\ntrain most large\nlanguage models", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 262, who, ha="center", va="center", fontsize=11.5, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 318, field, ha="center", va="center", fontsize=10.8, color=col, fontweight="bold", style="italic")
+        ax.text(cx, 440, what, ha="center", va="center", fontsize=10.4, color=INK, linespacing=1.4)
+    ax.text(40, 590, "The first idea, 'walk against the slope', has never been replaced. Every later method changes only",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "how big each step is and how much it remembers about the steps before.", fontsize=12.5, color=INK)
+    scribble(ax, 430, 672, "Cauchy wanted planets, we got chatbots!", size=16, rotation=-1)
+    save(fig, "optim_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -1371,3 +1505,7 @@ if __name__ == "__main__":
     cross_entropy_curve()
     kl_two_dists()
     info_timeline()
+    lr_three()
+    momentum_valley()
+    adam_recipe()
+    optim_timeline()

@@ -25,3 +25,7 @@ References are listed in the order in which they first appear in this volume.
 23. C. E. Shannon. A mathematical theory of communication. *Bell System Technical Journal*, 27:379 to 423 and 623 to 656, 1948.
 24. S. Kullback and R. A. Leibler. On information and sufficiency. *Annals of Mathematical Statistics*, 22(1):79 to 86, 1951.
 25. J. Kaplan et al. Scaling laws for neural language models. arXiv:2001.08361, 2020.
+26. D. P. Kingma and J. Ba. Adam: A method for stochastic optimization. *ICLR*, 2015. arXiv:1412.6980
+27. I. Loshchilov and F. Hutter. Decoupled weight decay regularization. *ICLR*, 2019. arXiv:1711.05101
+28. H. Robbins and S. Monro. A stochastic approximation method. *Annals of Mathematical Statistics*, 22(3):400 to 407, 1951.
+29. T. B. Brown et al. Language models are few-shot learners. *NeurIPS*, 2020. arXiv:2005.14165

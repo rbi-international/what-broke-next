@@ -39,7 +39,7 @@ PARTS = [
         "dir": ROOT / "part00-workbench",
     },
     {
-        "key": "I", "title": "The Language of Learning", "sub": "Maths for AI (chapters released so far)",
+        "key": "I", "title": "The Language of Learning", "sub": "Maths for AI: seven chapters, from vectors to Adam",
         "problem": "Every model in this book, from a perceptron to a transformer, is written in vectors, "
                    "matrices, derivatives and probabilities. Without them, every later formula is unreadable.",
         "dir": ROOT / "part01-maths",
