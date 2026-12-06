@@ -96,9 +96,25 @@ they teach well; its slips are corrected in the book.
 | SVM: hyperplanes, maximal margin, soft margin with slack and C, kernels as feature maps, dot-product form $f(x) = \beta_0 + \sum_{i \in S}\alpha_i\langle x, x_i\rangle$, Cortes and Vapnik 1995 | II.9 | Planned |
 | k-means (inertia, elbow, k-means++ by Arthur and Vassilvitskii 2007, mini-batch by Sculley 2010), hierarchical clustering and dendrograms, DBSCAN (Ester et al. 1996), cluster validation (Rand, Jaccard, purity, entropy, silhouette) | II.10 | Planned |
 | PCA: standardise, covariance, eigenvectors, explained variance ratio from eigenvalues, scree plot | II.10 (seeded by I.3) | Planned |
-| Feature engineering: dates, combining features, integer versus one-hot, dummy trap, outliers by IQR or standard deviation, missing data | II.11 | Planned |
+| Feature engineering: dates, combining features, integer versus one-hot, dummy trap, outliers by IQR or standard deviation, missing data | II.11 to II.15 | Planned |
 | Naive Bayes (golf example with Laplace smoothing for zero counts), Gaussian NB, TF-IDF table | VI (seeded by I.5 Bayes) | Planned |
 | ML project lifecycle: HLD, LLD, dev/UAT/prod, KPIs, data sharing agreement, IoT pipeline (MQTT, Kafka), file validation, cluster-then-model, retraining, hypercare; DVC, Docker, CI/CD | XV | Planned |
+
+## Feature engineering block (II.11 to II.15)
+
+Style model: Krish Naik's feature engineering live sessions, as Rohit learned them. Every technique gets its own short
+section: what it does, NumPy or pandas code from scratch, the scikit-learn version, and a plain list of advantages and
+disadvantages, all on the placement data (with deliberately injected gaps, categories, skew and outliers). Written
+fresh for the book; Krish Naik and Sudhanshu Kumar are to be thanked in the acknowledgements.
+
+| Chapter | Techniques |
+| --- | --- |
+| II.11 Missing values | Why data goes missing (MCAR, MAR, MNAR), mean, median and mode, random sample imputation, end-of-distribution, arbitrary value, missing indicator, frequent category and "Missing" category, KNN imputer, iterative imputer (MICE), stochastic regression and hot-deck (brief) |
+| II.12 Categories | One-hot, one-hot of the top-k categories, ordinal, count or frequency, target-guided ordinal, mean (target) encoding with cross-fitting, probability-ratio encoding, dummy trap, leakage |
+| II.13 Scaling and transforms | Standardisation, min-max, robust scaler, log, reciprocal, square root, exponential, Box-Cox and Yeo-Johnson, Q-Q plots, why distance and gradient methods need them, dates and cyclic features |
+| II.14 Outliers and imbalance | Causes and types, z-score, IQR (Tukey fences), MAD, DBSCAN, isolation forest, LOF, elliptic envelope, one-class SVM, ECOD, which models are sensitive; imbalance, class weights, SMOTE; deep feature synthesis (brief) |
+| II.15 Selection and tuning | Univariate filters (chi-square, mutual information), correlation pruning, tree and permutation importance, grid versus randomised search, Bayesian optimisation (hyperopt), Optuna, genetic search (TPOT, brief), one leak-free pipeline end to end |
+| Time series (home to be fixed) | Forecasting with Prophet (now the `prophet` package), time-series cross-validation |
 
 ## Industry checklist (AI engineer, 2026)
 
