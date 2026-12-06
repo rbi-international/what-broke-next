@@ -64,3 +64,7 @@ value behind every gap, which real data never offers: Chapter II.11 uses it to s
 
 Almost half the students (48%) have at least one gap.
 
+Two more columns, added for Chapter II.12 and drawn from a separate random generator so the columns above are unchanged:
+`home_district` (60 invented districts, a few large and many with two or three students, some sending more placed students
+than others) and `grade_12` (the Class XII grade, A to D, which follows CGPA). Neither has gaps.
+

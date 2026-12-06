@@ -55,6 +55,24 @@ def make(n=1200, seed=2027):
     gaps.loc[rng.random(n) < 0.10, "hometown_tier"] = np.nan
     # 5. A few CGPA values lost in transcription.
     gaps.loc[rng.random(n) < 0.03, "cgpa"] = np.nan
+
+    # Two categorical columns for Chapter II.12, drawn from a separate generator so that every column above stays
+    # exactly as it was. home_district has many labels, a few common and many rare, and some districts send more
+    # placed students than others; grade_12 is an ordered grade that follows CGPA.
+    extra = np.random.default_rng(seed + 1)
+    n_districts = 60
+    popularity = 1 / np.arange(1, n_districts + 1) ** 1.1
+    opportunity = extra.normal(0, 0.8, n_districts)
+    district = np.empty(n, dtype=object)
+    for outcome in (0, 1):
+        w = popularity * np.exp(opportunity * (0.6 if outcome else -0.6))
+        rows = np.flatnonzero(placed == outcome)
+        district[rows] = [f"District {d + 1:02d}" for d in extra.choice(n_districts, size=len(rows), p=w / w.sum())]
+    grade_score = cgpa + extra.normal(0, 0.6, n)
+    grade_12 = np.select([grade_score >= 8.2, grade_score >= 7.2, grade_score >= 6.3], ["A", "B", "C"], "D")
+    for frame in (gaps, complete):
+        frame["home_district"] = district
+        frame["grade_12"] = grade_12
     return gaps, complete
 
 

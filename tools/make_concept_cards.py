@@ -2922,6 +2922,87 @@ def missing_timeline():
     save(fig, "missing_timeline.png")
 
 
+def encodings_card():
+    H = 700
+    fig, ax = card(H, "One column of words, seven columns of numbers",
+                   "Eight students, branch and placed; every common encoding of branch, worked out")
+    head = ["branch", "placed", "one-hot (C E M CE)", "count", "freq", "target rank", "mean", "smoothed", "ratio"]
+    rows = [["CSE", "1", "1 0 0 0", "3", ".375", "3", ".667", ".60", "1.50"],
+            ["CSE", "1", "1 0 0 0", "3", ".375", "3", ".667", ".60", "1.50"],
+            ["ECE", "1", "0 1 0 0", "2", ".25", "2", ".50", ".50", "1.00"],
+            ["ME", "0", "0 0 1 0", "2", ".25", "1", ".00", ".25", "0.33"],
+            ["CSE", "0", "1 0 0 0", "3", ".375", "3", ".667", ".60", "1.50"],
+            ["ECE", "0", "0 1 0 0", "2", ".25", "2", ".50", ".50", "1.00"],
+            ["ME", "0", "0 0 1 0", "2", ".25", "1", ".00", ".25", "0.33"],
+            ["CE", "1", "0 0 0 1", "1", ".125", "4", "1.00", ".67", "2.00"]]
+    xs = [70, 150, 280, 420, 500, 590, 690, 790, 900]
+    cols = [INK, INK, BLUE, ORANGE, ORANGE, GREEN, PEN, PURPLE, PURPLE]
+    cell(ax, 30, 100, 1000, 450, "", QUIET, "#fafafa")
+    for x, h, c in zip(xs, head, cols):
+        ax.text(x, 130, h, ha="center", fontsize=11, fontweight="bold", color=c)
+    for i, r in enumerate(rows):
+        for x, v, c in zip(xs, r, cols):
+            ax.text(x, 175 + i * 44, v, ha="center", fontsize=12.5, color=c, family="monospace")
+    ax.text(40, 590, "The lone CE student gets a mean of 1.00 from their own label: smoothing towards the overall 0.5",
+            fontsize=12.3, color=INK)
+    ax.text(40, 616, "with a = 2 imaginary students pulls it to 0.67. The ratio column is P(placed) / P(not placed), from the smoothed share.",
+            fontsize=12.3, color=INK)
+    formula(fig, ax, 680, [("smoothed = ", INK), ("(k + a p)", PURPLE), (" / ", INK), ("(n + a)", PURPLE),
+                           ("    k placed of n in the category, overall share p", QUIET)], size=14)
+    save(fig, "encodings_card.png")
+
+
+def dummy_trap_card():
+    H = 600
+    fig, ax = card(H, "The dummy variable trap", "Keep all four branch columns and an intercept, and one column is a copy of the others")
+    head = ["intercept", "CSE", "ECE", "ME", "CE", "CSE+ECE+ME+CE"]
+    rows = [["1", "1", "0", "0", "0", "1"], ["1", "0", "1", "0", "0", "1"], ["1", "0", "0", "1", "0", "1"],
+            ["1", "0", "0", "0", "1", "1"], ["1", "1", "0", "0", "0", "1"]]
+    xs = [110, 230, 330, 430, 530, 720]
+    for x, h in zip(xs, head):
+        ax.text(x, 130, h, ha="center", fontsize=12.5, fontweight="bold", color=PEN if "+" in h or h == "intercept" else BLUE)
+    for i, r in enumerate(rows):
+        for x, v in zip(xs, r):
+            ax.text(x, 175 + i * 42, v, ha="center", fontsize=13.5, family="monospace", color=PEN if x in (110, 720) else INK)
+    ax.annotate("", xy=(140, 395), xytext=(690, 395), arrowprops=dict(arrowstyle="<->", color=PEN, lw=2))
+    ax.text(415, 425, "identical columns", ha="center", fontsize=12.5, color=PEN, fontweight="bold")
+    ax.text(40, 480, "Weights (b, w1, w2, w3, w4) and (b - c, w1 + c, w2 + c, w3 + c, w4 + c) give the same predictions for every c:",
+            fontsize=12.3, color=INK)
+    ax.text(40, 506, "infinitely many best fits, and X^T X cannot be inverted. Drop one column (drop=\"first\"): it becomes the baseline.",
+            fontsize=12.3, color=INK)
+    formula(fig, ax, 580, [("k categories ", INK), ("+ intercept", PEN), (" -> keep ", INK), ("k - 1", GREEN), (" columns", INK)], size=15)
+    scribble(ax, 800, 330, "perfect multicollinearity", size=15, rotation=-3)
+    save(fig, "dummy_trap_card.png")
+
+
+def encoding_timeline():
+    H = 720
+    fig, ax = card(H, "From dummy variables to embeddings", "How categories became numbers")
+    events = [
+        (1957, "Daniel\nSuits", "econometrics", "Dummy variables\nin regression", ORANGE, ORANGE_F),
+        (2001, "Daniele\nMicci-Barreca", "fraud detection", "Target encoding\nwith shrinkage for\nmany categories", BLUE, BLUE_F),
+        (2009, "Weinberger\net al.", "Yahoo!", "The hashing trick:\nhash labels into\na fixed size", GREEN, GREEN_F),
+        (2013, "Mikolov\net al.", "Google", "word2vec: every\nword a learned\nvector", PEN, "#fde8ec"),
+        (2016, "Guo and\nBerkhahn", "Kaggle", "Entity embeddings\nfor categories\nin tables", PURPLE, PURPLE_F),
+        (2018, "Prokhorenkova\net al.", "Yandex", "CatBoost: ordered\ntarget statistics\n(Chapter II.8)", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 272, who, ha="center", va="center", fontsize=11.5, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 340, field, ha="center", va="center", fontsize=10.5, color=col, fontweight="bold", style="italic")
+        ax.text(cx, 450, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "A word in a language model is a category with 50,000 labels. The road from one-hot columns to learned",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "embeddings is the road from this chapter to Part IV.", fontsize=12.5, color=INK)
+    scribble(ax, 640, 670, "every token is a category", size=15, rotation=-2)
+    save(fig, "encoding_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -3007,3 +3088,6 @@ if __name__ == "__main__":
     missing_types_card()
     imputers_card()
     missing_timeline()
+    encodings_card()
+    dummy_trap_card()
+    encoding_timeline()

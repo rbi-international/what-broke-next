@@ -166,4 +166,12 @@ References are listed in the order in which they first appear in this volume.
 164. D. Jarrett et al. HyperImpute: generalized iterative imputation with automatic model selection. *ICML*, 2022. arXiv:2206.07769
 165. M. Mangel and F. J. Samaniego. Abraham Wald's work on aircraft survivability. *Journal of the American Statistical Association*, 79(386):259 to 267, 1984.
 166. K. Naik. Feature engineering live sessions (missing values, categorical features, transformations, outliers, feature selection). YouTube and iNeuron course material, 2020.
+167. D. B. Suits. Use of dummy variables in regression equations. *Journal of the American Statistical Association*, 52(280):548 to 551, 1957.
+168. D. Micci-Barreca. A preprocessing scheme for high-cardinality categorical attributes in classification and prediction problems. *ACM SIGKDD Explorations*, 3(1):27 to 32, 2001.
+169. K. Weinberger, A. Dasgupta, J. Langford, A. Smola and J. Attenberg. Feature hashing for large scale multitask learning. *ICML*, 2009. arXiv:0902.2206
+170. T. Mikolov, K. Chen, G. Corrado and J. Dean. Efficient estimation of word representations in vector space. 2013. arXiv:1301.3781
+171. C. Guo and F. Berkhahn. Entity embeddings of categorical variables. 2016. arXiv:1604.06737
+172. X. Huang, A. Khetan, M. Cvitkovic and Z. Karnin. TabTransformer: tabular data modeling using contextual embeddings. 2020. arXiv:2012.06678
+173. R. Sennrich, B. Haddow and A. Birch. Neural machine translation of rare words with subword units. *ACL*, 2016. arXiv:1508.07909
+174. A. Niculescu-Mizil et al. Winning the KDD Cup Orange challenge with ensemble selection. *JMLR Workshop and Conference Proceedings*, 7:23 to 34, 2009.
 

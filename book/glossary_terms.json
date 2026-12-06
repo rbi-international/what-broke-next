@@ -614,5 +614,26 @@
   "II.11",
   "sends different columns through different preprocessing steps",
   true
+ ],
+ [
+  "one-hot encoding",
+  "one-hot|OneHotEncoder|get_dummies",
+  "II.12",
+  "one 0/1 column per label of a category",
+  true
+ ],
+ [
+  "dummy variable trap",
+  "dummy (variable )?trap",
+  "II.12",
+  "k one-hot columns plus an intercept are linearly dependent",
+  true
+ ],
+ [
+  "target encoding (mean encoding)",
+  "TargetEncoder|mean encod",
+  "II.12",
+  "each label replaced by the smoothed average target of its rows",
+  true
  ]
 ]
