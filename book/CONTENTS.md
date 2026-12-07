@@ -2,7 +2,8 @@
 
 The whole book, chapter by chapter, in reading order. **Available** chapters link to their notebooks; every other row
 is planned and may be renamed or split while it is written. Each chapter opens with what broke and ends with what
-broke next, so the order matters: a topic never appears before the ideas it needs.
+broke next, so the order matters: every Part goes from the basics to the advanced, one step at a time, and a topic
+never appears before the ideas it needs.
 
 Status: ✅ available, ✍️ being written, ⬜ planned.
 
@@ -57,19 +58,25 @@ Status: ✅ available, ✍️ being written, ⬜ planned.
 | III.5 | TensorFlow and Keras, and JAX | the same network in each framework, when teams pick which | ⬜ |
 | III.6 | Energy-based networks | Hopfield networks, Boltzmann and restricted Boltzmann machines, deep belief nets (history) | ⬜ |
 
-### Part IV. Deep Learning: vision, depth and representation
+### Part IV. Deep Learning for Vision: from pixels to the CNN family
+
+Step by step: what an image is, then filters, then convolution, then each generation of networks. Vision
+transformers come only after the transformer itself (Chapter VIII.6).
 
 | # | Chapter | Covers | Status |
 | --- | --- | --- | --- |
-| IV.1 | [Images and convolution](../part04-deep-vision/01_images_and_convolution.ipynb) | convolution, padding and stride, equivariance, pooling, augmentation | ✅ |
-| IV.2 | The convolutional network: LeNet to AlexNet | learned filters, stacking, training a CNN, Fashion-MNIST and CIFAR-10 | ⬜ |
-| IV.3 | Going deeper: VGG, Inception, ResNet | depth, 1x1 convolutions, residual connections, EfficientNet | ⬜ |
-| IV.4 | Transfer learning | pretrained backbones, fine-tuning, feature extraction, torchvision and timm | ⬜ |
-| IV.5 | Detection and segmentation | IoU, anchors, YOLO, Faster R-CNN, U-Net, SAM | ⬜ |
-| IV.6 | Autoencoders and representation learning | autoencoders (undercomplete, denoising, sparse), latent spaces, anomaly detection, contrastive self-supervision (SimCLR, DINO) | ⬜ |
-| IV.7 | [Vision transformers](../part04-deep-vision/07_vision_transformers.ipynb) | patches as tokens, attention for images, ViT from scratch, DeiT, Swin, CLIP preview | ✅ |
-| IV.8 | Graph neural networks | graphs as data, message passing, GCN, GraphSAGE, GAT, node and graph classification, PyTorch Geometric | ⬜ |
-| IV.9 | Seeing inside the network | saliency, CAM and Grad-CAM, feature visualisation, style transfer, adversarial examples | ⬜ |
+| IV.1 | How a computer sees an image | pixels, greyscale and colour (RGB, HSV), resolution, bit depth, brightness, contrast, histograms, thresholding, OpenCV and Pillow | ✍️ |
+| IV.2 | Edges and filters | image gradients, kernels by hand (blur, sharpen, Sobel, Prewitt, Laplacian), filtering as convolution, Canny edges | ✍️ |
+| IV.3 | [Convolution and pooling](../part04-deep-vision/03_convolution_and_pooling.ipynb) | why sliding one filter everywhere helps, equivariance, padding and stride, weight sharing, max pooling, augmentation | ✅ |
+| IV.4 | The convolutional network: LeNet to AlexNet | learned filters, stacking, training a CNN in PyTorch, Fashion-MNIST and CIFAR-10 | ⬜ |
+| IV.5 | Going deeper: VGG16 and Inception | depth with 3x3 filters, VGG16 and VGG19, 1x1 convolutions, GoogLeNet | ⬜ |
+| IV.6 | Residual networks and efficient CNNs | ResNet, DenseNet, MobileNet, EfficientNet, ConvNeXt | ⬜ |
+| IV.7 | Transfer learning | pretrained backbones, fine-tuning, feature extraction, torchvision and timm | ⬜ |
+| IV.8 | Object detection I | localisation, IoU, non-maximum suppression, R-CNN, Fast and Faster R-CNN | ⬜ |
+| IV.9 | Object detection II: YOLO and SSD | one-stage detectors, anchors, YOLO versions, SSD, RetinaNet, mAP | ⬜ |
+| IV.10 | Segmentation | FCN, U-Net, Mask R-CNN, SAM preview | ⬜ |
+| IV.11 | Seeing inside the network | saliency, CAM and Grad-CAM, feature visualisation, style transfer, adversarial examples | ⬜ |
+| IV.12 | Autoencoders and self-supervised learning | autoencoders (undercomplete, denoising, sparse), latent spaces, anomaly detection, SimCLR, DINO | ⬜ |
 
 ### Part V. Reinforcement Learning
 
@@ -90,12 +97,13 @@ Status: ✅ available, ✍️ being written, ⬜ planned.
 
 | # | Chapter | Covers | Status |
 | --- | --- | --- | --- |
-| VI.1 | [Text to numbers](../part06-classic-nlp/01_text_to_numbers.ipynb) | tokens, bag of words, TF-IDF, naive Bayes, spam filtering | ✅ |
-| VI.2 | Word embeddings | distributional meaning, word2vec, GloVe, fastText, analogies, bias in embeddings | ⬜ |
-| VI.3 | Neural text classification | embeddings plus pooling, CNNs for text, sentiment on Sentiment140 | ⬜ |
-| VI.4 | Sequence labelling | part-of-speech tagging, named entities, HMMs and CRFs, spaCy and NLTK | ⬜ |
-| VI.5 | Subword tokenisation | BPE, WordPiece, unigram, tokenizer bias across languages (seed for IX.5) | ⬜ |
-| VI.6 | Evaluating text | BLEU, ROUGE, METEOR, BERTScore, significance tests | ⬜ |
+| VI.1 | Text as data | characters, ASCII and Unicode, encodings, cleaning, regular expressions, tokenising, lowercasing, stop words, stemming and lemmatisation, NLTK and spaCy | ✍️ |
+| VI.2 | [Bags of words and TF-IDF](../part06-classic-nlp/02_bag_of_words_tfidf.ipynb) | bag of words, TF-IDF, naive Bayes, spam filtering | ✅ |
+| VI.3 | Word embeddings | distributional meaning, word2vec, GloVe, fastText, analogies, bias in embeddings | ⬜ |
+| VI.4 | Neural text classification | embeddings plus pooling, CNNs for text, sentiment on Sentiment140 | ⬜ |
+| VI.5 | Sequence labelling | part-of-speech tagging, named entities, HMMs and CRFs | ⬜ |
+| VI.6 | Subword tokenisation | BPE, WordPiece, unigram, tokenizer bias across languages (seed for IX.5) | ⬜ |
+| VI.7 | Evaluating text | BLEU, ROUGE, METEOR, BERTScore, significance tests | ⬜ |
 
 ### Part VII. Sequences, Bottlenecks and Attention
 
@@ -106,7 +114,7 @@ Status: ✅ available, ✍️ being written, ⬜ planned.
 | VII.3 | Sequence to sequence | encoder-decoder, teacher forcing, beam search, the bottleneck | ⬜ |
 | VII.4 | Attention | Bahdanau and Luong attention, alignment, the step to transformers | ⬜ |
 
-### Part VIII. Transformers
+### Part VIII. Transformers: text, images and graphs
 
 | # | Chapter | Covers | Status |
 | --- | --- | --- | --- |
@@ -115,6 +123,8 @@ Status: ✅ available, ✍️ being written, ⬜ planned.
 | VIII.3 | Encoder, decoder, both | BERT-style, GPT-style, T5-style, which for which job | ⬜ |
 | VIII.4 | A GPT from scratch | a small decoder trained on Tiny Shakespeare in PyTorch | ⬜ |
 | VIII.5 | Making attention fast | O(n²) cost, FlashAttention, sparse and linear attention, state-space models (Mamba) | ⬜ |
+| VIII.6 | [Vision transformers](../part08-transformers/06_vision_transformers.ipynb) | patches as tokens, attention for images, a tiny ViT against a CNN, DeiT, CLIP preview | ✅ |
+| VIII.7 | Graph neural networks | graphs as data, message passing, GCN, GraphSAGE, GAT, transformers as graph networks, PyTorch Geometric | ⬜ |
 
 ### Part IX. Large Language Models
 

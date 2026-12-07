@@ -61,8 +61,8 @@ PARTS = [
         "dir": ROOT / "part03-neural-networks",
     },
     {
-        "key": "IV", "title": "Deep Learning: Vision, Depth and Representation", "volume": 2,
-        "sub": "Teaching machines to see, from filters to vision transformers (chapters released so far)",
+        "key": "IV", "title": "Deep Learning for Vision", "volume": 2,
+        "sub": "From pixels and filters to the CNN family (chapters released so far)",
         "problem": "A model that reads pixels one by one fails as soon as the picture moves by one pixel.",
         "dir": ROOT / "part04-deep-vision",
     },
@@ -71,6 +71,13 @@ PARTS = [
         "sub": "Turning text into numbers (chapters released so far)",
         "problem": "A model can only multiply numbers, and a sentence is not a number.",
         "dir": ROOT / "part06-classic-nlp",
+    },
+    {
+        "key": "VIII", "title": "Transformers", "volume": 3,
+        "sub": "Attention everywhere: text, images and graphs (chapters released so far)",
+        "problem": "Recurrent networks read one word at a time and forget the start of long inputs; convolutions see "
+                   "only a small window.",
+        "dir": ROOT / "part08-transformers",
     },
     {
         "key": "IX", "title": "Large Language Models", "volume": 3,

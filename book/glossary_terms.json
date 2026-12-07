@@ -702,21 +702,21 @@
  [
   "convolution",
   "convolution|conv2d|Conv2d|convolutional",
-  "IV.1",
+  "IV.2",
   "sliding one small filter over an image, a dot product at every position",
   false
  ],
  [
   "pooling",
   "max pool|max_pool|pooling",
-  "IV.1",
+  "IV.3",
   "keeping one summary value (usually the maximum) per small block of a feature map",
   false
  ],
  [
   "data augmentation",
   "data augmentation",
-  "IV.1",
+  "IV.3",
   "training on transformed copies (shifted, flipped) of the training examples",
   false
  ],
@@ -730,14 +730,14 @@
  [
   "bag of words",
   "bag of words|bag-of-words|CountVectorizer",
-  "VI.1",
+  "VI.2",
   "one column per word, one row per document, entries are counts",
   false
  ],
  [
   "TF-IDF",
   "TF-IDF|tf-idf|TfidfVectorizer",
-  "VI.1",
+  "VI.2",
   "word counts weighted by inverse document frequency, rows scaled to length 1",
   false
  ],
@@ -772,21 +772,21 @@
  [
   "attention",
   "self-attention|scaled_dot_product_attention|multi-head attention|attention weights",
-  "IV.7",
+  "VIII.6",
   "each token takes a softmax-weighted average of all tokens' values, weighted by query-key match",
   false
  ],
  [
   "vision transformer",
   "vision transformer|\\bViT\\b",
-  "IV.7",
+  "VIII.6",
   "a transformer applied to a sequence of image patches",
   false
  ],
  [
   "residual connection",
   "residual connection|skip connection",
-  "IV.7",
+  "VIII.6",
   "adding a block's input to its output, so information and gradients pass straight through",
   false
  ],

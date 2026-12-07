@@ -3372,7 +3372,7 @@ def vision_timeline():
         ax.text(cx, 450, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
     ax.text(40, 590, "Local filters, reused everywhere, then pooling: the recipe came from biology in 1959 and", fontsize=12.5,
             color=INK)
-    ax.text(40, 616, "ran the field until transformers learned to see without it (Chapter IV.7).", fontsize=12.5, color=INK)
+    ax.text(40, 616, "ran the field until transformers learned to see without it (Chapter VIII.6).", fontsize=12.5, color=INK)
     scribble(ax, 640, 670, "same filter, every position", size=15, rotation=-2)
     save(fig, "vision_timeline.png")
 
@@ -3452,7 +3452,7 @@ def nlp_timeline():
         ax.text(cx, 272, who, ha="center", va="center", fontsize=11, fontweight="bold", color=INK, linespacing=1.15)
         ax.text(cx, 345, field, ha="center", va="center", fontsize=10.5, color=col, fontweight="bold", style="italic")
         ax.text(cx, 450, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
-    ax.text(40, 590, "For forty years, a document was a bag of counted words. Chapter VI.2 gives each word a vector",
+    ax.text(40, 590, "For forty years, a document was a bag of counted words. Chapter VI.3 gives each word a vector",
             fontsize=12.5, color=INK)
     ax.text(40, 616, "that knows \"great\" and \"excellent\" are close.", fontsize=12.5, color=INK)
     scribble(ax, 640, 670, "count first, mean later", size=15, rotation=-2)

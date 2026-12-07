@@ -50,6 +50,15 @@ section with a timeline card and a small code demo of the problem that was stuck
 source before it goes in.
 
 
+## Basics first, one step at a time
+
+Every Part starts from what a beginner already knows and climbs one step per chapter; nothing advanced appears before
+its groundwork. Vision starts with what an image is (pixels, greyscale and colour), then edges and filters, then
+convolution, then each generation of CNNs (LeNet, AlexNet, VGG, ResNet, YOLO, U-Net), and only after the transformer
+itself does it reach vision transformers. Text starts with characters and cleaning before bags of words. If a chapter
+needs an idea that has not been taught, the fix is a new chapter before it, not a shortcut inside it. This is what
+gives "What broke next" its meaning.
+
 ## Stories, names and examples: a new cast every chapter
 
 Every chapter has its **own** setting and cast; no character carries over from one chapter to the next, so no two

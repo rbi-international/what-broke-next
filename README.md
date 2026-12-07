@@ -111,11 +111,11 @@ available now. The full chapter-by-chapter plan (about 135 chapters) is in [book
 | 1. Foundations | I | [The Language of Learning: maths and statistics for AI](part01-maths/) | **Available** |
 | 1. Foundations | II | [Classical Machine Learning: from k-NN to boosting, time series, recommenders and interpretability](part02-classical-ml/) | **In progress**: II.0 to II.13 available |
 | 2. Neurons | III | [The Artificial Neuron and Neural Networks: backpropagation, PyTorch, TensorFlow and JAX](part03-neural-networks/) | **Started**: III.1 available |
-| 2. Neurons | IV | [Deep Learning: CNNs, autoencoders, vision transformers and graph neural networks](part04-deep-vision/) | **Started**: IV.1 and IV.7 available |
+| 2. Neurons | IV | [Deep Learning for Vision: pixels, filters, CNNs, VGG, ResNet, YOLO, U-Net and autoencoders](part04-deep-vision/) | **Started**: IV.3 available; IV.1 and IV.2 being written |
 | 2. Neurons | V | Reinforcement Learning: from bandits to deep RL (DQN, PPO, AlphaZero) and RLHF | Planned |
-| 3. Language | VI | [Classic NLP](part06-classic-nlp/) | **Started**: VI.1 available |
+| 3. Language | VI | [Classic NLP](part06-classic-nlp/) | **Started**: VI.2 available; VI.1 being written |
 | 3. Language | VII | Sequences, Bottlenecks and Attention | Planned |
-| 3. Language | VIII | Transformers | Planned |
+| 3. Language | VIII | [Transformers: text, images (vision transformers) and graphs (GNNs)](part08-transformers/) | **Started**: VIII.6 available |
 | 3. Language | IX | [Large Language Models: training, fine-tuning (LoRA, QLoRA), quantization, GGUF](part09-llms/) | **Started**: IX.1 available |
 | 3. Language | X | [Generative AI beyond Text: VAEs, GANs, diffusion, multimodal models](part10-generative-ai/) | **Started**: X.1 available |
 | 4. Building | XI | Embeddings, Vector Databases (FAISS, pgvector, Redis, MongoDB) and RAG | Planned |

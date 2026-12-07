@@ -25,6 +25,7 @@ PARTS = [
     ("part03-neural-networks", "III"),
     ("part04-deep-vision", "IV"),
     ("part06-classic-nlp", "VI"),
+    ("part08-transformers", "VIII"),
     ("part09-llms", "IX"),
     ("part10-generative-ai", "X"),
 ]
