@@ -255,6 +255,15 @@ message and pull request rules (they are the same rules taught in notebooks 0.5 
   machine learning and deep learning in Hindi. The transformers part of this book recommends his
   [100 Days of Deep Learning](https://www.youtube.com/playlist?list=PLKnIA16_RmvYuZauWaPlRTC54KxSNLtNn) lectures as
   companion viewing, with the exact video linked in each chapter.
+- **Krish Naik and Sudhanshu Kumar** ([iNeuron](https://ineuron.ai), and Krish Naik's
+  [YouTube channel](https://www.youtube.com/@krishnaik06)), whose feature-engineering lessons shaped the order and
+  the advantages-and-disadvantages style of Chapters II.11 to II.15, and from whom many of us first learned machine
+  learning.
+- **Jose Portilla** ([Pierian Data](https://pieriandata.com)), **Kirill Eremenko and Hadelin de Ponteves**
+  ([SuperDataScience](https://www.superdatascience.com), Machine Learning A-Z), the **Lazy Programmer**, and the
+  **Modern NLP** course on Udemy, whose courses informed how several chapters are sequenced.
+- **Kristen Gorman and the Palmer Station LTER**, and **Allison Horst, Alison Hill and Kristen Gorman** for the
+  palmerpenguins package, for the penguin data used in Chapter II.10 (CC0).
 - The authors of every paper cited in the book. Each chapter credits the original work in its paper corner.
 - The open-source maintainers of Python, Jupyter, Git, conda-forge, Ruff and every library used here.
 
