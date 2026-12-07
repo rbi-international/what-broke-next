@@ -908,5 +908,47 @@
   "VI.1",
   "the Natural Language Toolkit, a teaching and research library for NLP",
   true
+ ],
+ [
+  "supervised fine-tuning",
+  "supervised fine-tuning|\\bSFT\\b|instruction tuning",
+  "IX.4",
+  "continuing next-token training on example conversations, graded on the answer tokens only",
+  false
+ ],
+ [
+  "RLHF",
+  "\\bRLHF\\b|reinforcement learning from human feedback",
+  "IX.4",
+  "training a model to maximise a learned human-preference reward, with a KL leash to the SFT model",
+  false
+ ],
+ [
+  "DPO",
+  "\\bDPO\\b|direct preference optimi[sz]ation",
+  "IX.4",
+  "training the policy directly on preference pairs, with the closed form of the RLHF objective",
+  false
+ ],
+ [
+  "reward model",
+  "reward model",
+  "IX.4",
+  "a model that scores answers, trained on human comparisons with the Bradley-Terry loss",
+  false
+ ],
+ [
+  "chat template",
+  "chat template|apply_chat_template",
+  "IX.4",
+  "the model-specific format that writes a conversation as one token sequence",
+  false
+ ],
+ [
+  "Hugging Face Transformers",
+  "Hugging Face \\*\\*Transformers|from transformers import|AutoModelForCausalLM",
+  "IX.4",
+  "the standard Python library for loading and running pretrained transformer models",
+  true
  ]
 ]

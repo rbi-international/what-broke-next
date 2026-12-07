@@ -155,7 +155,7 @@ transformers come only after the transformer itself (Chapter VIII.6).
 | IX.1 | [Next-token prediction](../part09-llms/01_next_token_prediction.ipynb) | n-grams, sampling, temperature, perplexity, softmax table | ✅ |
 | IX.2 | Pretrain once, use everywhere | GPT-1, BERT, encoder versus decoder, fine-tuning | ⬜ |
 | IX.3 | Scale changes behaviour | GPT-2 and GPT-3, in-context learning, scaling laws, Chinchilla, emergence | ⬜ |
-| IX.4 | From predictor to assistant | instruction tuning, RLHF, DPO, ChatGPT | ⬜ |
+| IX.4 | [From predictor to assistant](../part09-llms/04_from_predictor_to_assistant.ipynb) | chat templates, instruction tuning (SFT), reward models, RLHF, DPO, ChatGPT | ✅ |
 | IX.5 | Tokenisers in practice | BPE at scale, tiktoken, SentencePiece, special tokens, chat templates | ⬜ |
 | IX.6 | Decoding and serving one model | greedy, beam, top-k, top-p, KV cache, speculative decoding | ⬜ |
 | IX.7 | Fine-tuning on a budget | LoRA, QLoRA, PEFT, Hugging Face Transformers and TRL | ⬜ |

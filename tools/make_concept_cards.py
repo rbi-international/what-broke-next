@@ -3905,6 +3905,88 @@ def text_timeline():
     save(fig, "text_timeline.png")
 
 
+def assistant_card():
+    H = 640
+    fig, ax = card(H, "A pretrained model continues text; an assistant answers",
+                   "The same question, sent to two versions of one 135-million-parameter model")
+    cell(ax, 40, 110, 1020, 60, "Question: When is the next parent-teacher meeting?", BLUE, BLUE_F, size=14)
+    cell(ax, 40, 200, 490, 210, "", PEN, "#fde8ec")
+    ax.text(60, 230, "base model (next-token predictor)", fontsize=13, color=PEN, fontweight="bold")
+    for k, line in enumerate(["Answer: ...", "Question: When is the next", "sports day?", "Question: When is the next",
+                              "annual function? ..."]):
+        ax.text(60, 268 + k * 28, line, fontsize=12, color=INK, family="monospace")
+    cell(ax, 570, 200, 490, 210, "", GREEN, GREEN_F)
+    ax.text(590, 230, "assistant (after instruction tuning)", fontsize=13, color=GREEN, fontweight="bold")
+    for k, line in enumerate(["Parent-teacher meetings are", "held on the second Saturday", "of every month, 9 am to",
+                              "12 noon. <end of turn>"]):
+        ax.text(590, 268 + k * 28, line, fontsize=12, color=INK, family="monospace")
+    ax.text(40, 460, "The base model learned that a question on a web page is often followed by more questions, so it writes",
+            fontsize=12.3, color=INK)
+    ax.text(40, 486, "a list. Instruction tuning trains on conversations, so the most likely continuation becomes an answer",
+            fontsize=12.3, color=INK)
+    ax.text(40, 512, "that ends with a marker meaning \"my turn is over\".", fontsize=12.3, color=INK)
+    scribble(ax, 640, 560, "same weights, new habits", size=15, rotation=-2)
+    save(fig, "assistant_card.png")
+
+
+def alignment_pipeline_card():
+    H = 640
+    fig, ax = card(H, "From predictor to assistant: the recipe behind chat models",
+                   "InstructGPT (2022) used all three steps; many open models now replace steps 2 and 3 with DPO")
+    steps = [("0. Pretrain", "predict the next token\non trillions of tokens\n(Chapter IX.1)", GREY_F, INK),
+             ("1. SFT", "fine-tune on written\nconversations: prompt\nand ideal answer", BLUE_F, BLUE),
+             ("2. Reward model", "people rank pairs of\nanswers; a model learns\nto score them", ORANGE_F, ORANGE),
+             ("3. RL (PPO)", "raise the score, but\nstay close to the SFT\nmodel (a KL penalty)", GREEN_F, GREEN)]
+    for i, (t, body, fill, col) in enumerate(steps):
+        x = 40 + i * 262
+        cell(ax, x, 110, 230, 210, "", col, fill)
+        ax.text(x + 115, 145, t, ha="center", fontsize=15, fontweight="bold", color=col)
+        ax.text(x + 115, 240, body, ha="center", va="center", fontsize=11.5, color=INK, linespacing=1.4)
+        if i < 3:
+            ax.annotate("", xy=(x + 262, 215), xytext=(x + 232, 215),
+                        arrowprops=dict(arrowstyle="-|>", color=QUIET, lw=1.8, mutation_scale=16))
+    cell(ax, 564, 360, 492, 80, "DPO (2023): steps 2 and 3 in one loss,\ntrained directly on the ranked pairs", PURPLE,
+         PURPLE_F, size=12.5)
+    ax.annotate("", xy=(700, 345), xytext=(700, 360), arrowprops=dict(arrowstyle="-", color=PURPLE, lw=2))
+    ax.text(40, 490, "Pretraining gives knowledge and language; SFT gives the shape of a helpful answer; preferences teach",
+            fontsize=12.3, color=INK)
+    ax.text(40, 516, "which of two possible answers people like better, things that are easier to judge than to write.",
+            fontsize=12.3, color=INK)
+    scribble(ax, 640, 570, "write, then rank, then optimise", size=15, rotation=-2)
+    save(fig, "alignment_pipeline_card.png")
+
+
+def alignment_timeline():
+    H = 720
+    fig, ax = card(H, "How next-token predictors became assistants", "Learning from what people prefer")
+    events = [
+        (2017, "Christiano\net al.", "OpenAI and\nDeepMind", "RL from human\npreferences, for\nrobots and games",
+         BLUE, BLUE_F),
+        (2020, "Stiennon\net al.", "OpenAI", "Human feedback\ntrains better\nsummaries", GREEN, GREEN_F),
+        (2022, "Ouyang\net al.", "OpenAI", "InstructGPT:\nSFT, reward model\nand PPO", ORANGE, ORANGE_F),
+        (2022, "ChatGPT", "OpenAI", "Released 30 Nov;\na million users\nin five days", PEN, "#fde8ec"),
+        (2023, "Rafailov\net al.", "Stanford", "DPO: preferences\nwithout a reward\nmodel or RL", PURPLE,
+         PURPLE_F),
+        (2024, "Shao et al.;\nDeepSeek", "DeepSeek", "GRPO: RL with\nchecked answers\nfor reasoning", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 272, who, ha="center", va="center", fontsize=11, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 345, field, ha="center", va="center", fontsize=10.5, color=col, fontweight="bold", style="italic")
+        ax.text(cx, 450, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "The base models barely changed; what changed was the last, small stage of training. Chapter XII.1",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "starts using such assistants through prompts, and Part XIII turns them into agents.", fontsize=12.5,
+            color=INK)
+    scribble(ax, 640, 670, "a little training, a new product", size=15, rotation=-2)
+    save(fig, "alignment_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -4024,3 +4106,6 @@ if __name__ == "__main__":
     unicode_card()
     cleaning_card()
     text_timeline()
+    assistant_card()
+    alignment_pipeline_card()
+    alignment_timeline()

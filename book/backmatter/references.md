@@ -264,3 +264,13 @@ References are listed in the order in which they first appear in this volume.
 261. L. Carroll. *Alice's Adventures in Wonderland*. Macmillan, 1865. Project Gutenberg eBook #11.
 262. L. Xue, A. Barua, N. Constant et al. ByT5: towards a token-free future with pre-trained byte-to-byte models. *TACL*, 10:291 to 306, 2022. arXiv:2105.13626
 263. A. Petrov, E. La Malfa, P. H. S. Torr and A. Bibi. Language model tokenizers introduce unfairness between languages. *NeurIPS*, 2023. arXiv:2305.15425
+264. P. F. Christiano, J. Leike, T. B. Brown, M. Martic, S. Legg and D. Amodei. Deep reinforcement learning from human preferences. *NeurIPS*, 2017. arXiv:1706.03741
+265. N. Stiennon, L. Ouyang, J. Wu et al. Learning to summarize from human feedback. *NeurIPS*, 2020. arXiv:2009.01325
+266. L. Ouyang, J. Wu, X. Jiang et al. Training language models to follow instructions with human feedback. *NeurIPS*, 2022. arXiv:2203.02155
+267. R. Rafailov, A. Sharma, E. Mitchell, S. Ermon, C. D. Manning and C. Finn. Direct preference optimization: your language model is secretly a reward model. *NeurIPS*, 2023. arXiv:2305.18290
+268. R. A. Bradley and M. E. Terry. Rank analysis of incomplete block designs: I. The method of paired comparisons. *Biometrika*, 39(3/4):324 to 345, 1952.
+269. Z. Shao, P. Wang, Q. Zhu et al. DeepSeekMath: pushing the limits of mathematical reasoning in open language models. 2024. arXiv:2402.03300 (GRPO)
+270. Y. Bai, S. Kadavath, S. Kundu et al. Constitutional AI: harmlessness from AI feedback. 2022. arXiv:2212.08073
+271. L. Gao, J. Schulman and J. Hilton. Scaling laws for reward model overoptimization. *ICML*, 2023. arXiv:2210.10760
+272. L. Ben Allal, A. Lozhkov, E. Bakouch et al. SmolLM2: when smol goes big, data-centric training of a small language model. 2025. arXiv:2502.02737 (SmolLM2-135M, Apache 2.0)
+273. OpenAI. Introducing ChatGPT. openai.com/blog/chatgpt, 30 November 2022.

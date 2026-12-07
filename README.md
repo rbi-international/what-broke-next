@@ -117,7 +117,7 @@ as the page "What this book will cover", with each part's plan also shown on the
 | 3. Language | VI | [Classic NLP](part06-classic-nlp/) | **Started**: VI.1 and VI.2 available |
 | 3. Language | VII | Sequences, Bottlenecks and Attention | Planned |
 | 3. Language | VIII | [Transformers: text, images (vision transformers) and graphs (GNNs)](part08-transformers/) | **Started**: VIII.6 available |
-| 3. Language | IX | [Large Language Models: training, fine-tuning (LoRA, QLoRA), quantization, GGUF](part09-llms/) | **Started**: IX.1 available |
+| 3. Language | IX | [Large Language Models: training, fine-tuning (LoRA, QLoRA), quantization, GGUF](part09-llms/) | **Started**: IX.1 and IX.4 available |
 | 3. Language | X | [Generative AI beyond Text: VAEs, GANs, diffusion, multimodal models](part10-generative-ai/) | **Started**: X.1 available |
 | 4. Building | XI | Embeddings, Vector Databases (FAISS, pgvector, Redis, MongoDB) and RAG | Planned |
 | 4. Building | XII | LLM Application Engineering (LangChain, LCEL, guardrails) | Planned |
