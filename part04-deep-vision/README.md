@@ -10,7 +10,7 @@ automatically. Vision transformers come after the transformer itself, in Chapter
 
 | # | Notebook | What broke | What fixes it | Libraries introduced |
 | --- | --- | --- | --- | --- |
-| IV.1 | How a computer sees an image | A picture is not a number | Being written: pixels, greyscale and colour, resolution, histograms, thresholds | Pillow, OpenCV |
+| IV.1 | [How a computer sees an image](01_how_a_computer_sees.ipynb) | A picture is not a number; adding 100 turns white into black | Pixels and bit depth (levels and bytes derived), RGB channels, greyscale weights (derived) matching OpenCV and Pillow, the BGR trap, HSV (derived), resolution and posterisation, uint8 wrap-around (derived), contrast stretching, histogram equalisation (derived) matching OpenCV, Otsu's threshold (derived) matching OpenCV, PNG versus JPEG | OpenCV (`cv2`), Pillow |
 | IV.2 | Edges and filters | Raw pixels do not say where things are | Being written: gradients, kernels by hand, blur, sharpen, Sobel, Canny | `cv2.filter2D`, `cv2.Canny` |
 | IV.3 | [Convolution and pooling](03_convolution_and_pooling.ipynb) | A pixel model drops from 97% to 40% when digits move one pixel | Convolution by hand and from scratch matching SciPy and PyTorch, equivariance (derived), padding, stride and output size (derived), weight sharing (derived), max pooling and its limits (derived), a hand-made filter bank, augmentation, a McNemar check | `scipy.signal.correlate2d`, `torch.nn.functional.conv2d`, `max_pool2d` |
 | IV.4 | The convolutional network: LeNet to AlexNet | Hand-made filters are the bottleneck | Coming next: learned filters, stacked layers, training a CNN in PyTorch | `torch.nn.Conv2d` |

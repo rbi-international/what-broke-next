@@ -239,3 +239,10 @@ References are listed in the order in which they first appear in this volume.
 236. A. Kirillov, E. Mintun, N. Ravi et al. Segment anything. *ICCV*, 2023. arXiv:2304.02643
 237. T. Darcet, M. Oquab, J. Mairal and P. Bojanowski. Vision transformers need registers. *ICLR*, 2024. arXiv:2309.16588
 238. K. He, X. Chen, S. Xie, Y. Li, P. Dollár and R. Girshick. Masked autoencoders are scalable vision learners. *CVPR*, 2022. arXiv:2111.06377
+239. R. A. Kirsch, L. Cahn, C. Ray and G. H. Urban. Experiments in processing pictorial information with a digital computer. *Proceedings of the Eastern Joint Computer Conference*, 221 to 229, 1957.
+240. W. S. Boyle and G. E. Smith. Charge coupled semiconductor devices. *Bell System Technical Journal*, 49(4):587 to 593, 1970.
+241. N. Otsu. A threshold selection method from gray-level histograms. *IEEE Transactions on Systems, Man, and Cybernetics*, 9(1):62 to 66, 1979.
+242. B. E. Bayer. Color imaging array. US Patent 3,971,065, 1976.
+243. International Telecommunication Union. Recommendation ITU-R BT.601: studio encoding parameters of digital television. (Luma weights 0.299, 0.587, 0.114.)
+244. G. Gallego, T. Delbrück, G. Orchard et al. Event-based vision: a survey. *IEEE TPAMI*, 44(1):154 to 180, 2022. arXiv:1904.08405
+245. A. Ignatov, L. Van Gool and R. Timofte. Replacing mobile camera ISP with a single deep learning model. *CVPR Workshops*, 2020. arXiv:2002.05509

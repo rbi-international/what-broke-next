@@ -18,3 +18,6 @@ catboost>=1.2
 #   python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 torch>=2.4
 torchvision>=0.19
+# Part IV: images
+opencv-python-headless>=4.9
+pillow>=10.0

@@ -796,5 +796,33 @@
   "II.13",
   "rescaling each token to mean 0 and variance 1, then a learned scale and shift",
   false
+ ],
+ [
+  "channel (image)",
+  "colour channels?|RGB",
+  "IV.1",
+  "one of the three grids (red, green, blue) that make a colour image",
+  false
+ ],
+ [
+  "OpenCV",
+  "OpenCV|import cv2|cv2\\.",
+  "IV.1",
+  "the large open-source computer-vision library (cv2)",
+  true
+ ],
+ [
+  "histogram equalisation",
+  "histogram equali[sz]ation|equalizeHist",
+  "IV.1",
+  "remapping grey levels through the cumulative histogram so all shades are used",
+  false
+ ],
+ [
+  "Otsu's threshold",
+  "Otsu",
+  "IV.1",
+  "the threshold that maximises the between-class variance of two pixel groups",
+  false
  ]
 ]

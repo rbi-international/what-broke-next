@@ -3644,6 +3644,97 @@ def vit_timeline():
     save(fig, "vit_timeline.png")
 
 
+def pixel_card():
+    H = 640
+    fig, ax = card(H, "To a computer, a picture is a grid of numbers",
+                   "A 6 x 6 greyscale smiley: 0 is black, 255 is white, everything between is a shade of grey")
+    face = np.array([[255, 255, 255, 255, 255, 255],
+                     [255, 0, 255, 255, 0, 255],
+                     [255, 0, 255, 255, 0, 255],
+                     [255, 255, 255, 255, 255, 255],
+                     [128, 255, 255, 255, 255, 128],
+                     [255, 128, 128, 128, 128, 255]])
+    s = 52
+    for i in range(6):
+        for j in range(6):
+            v = face[i, j]
+            ax.add_patch(plt.Rectangle((40 + j * s, 125 + i * s), s, s, facecolor=str(v / 255), edgecolor=RULE))
+            ax.add_patch(plt.Rectangle((440 + j * s, 125 + i * s), s, s, facecolor="white", edgecolor=RULE))
+            ax.text(440 + j * s + s / 2, 125 + i * s + s / 2, str(v), ha="center", va="center", fontsize=11,
+                    color=INK if v else PEN, fontweight="bold" if v != 255 else "normal")
+    ax.text(196, 112, "what you see", ha="center", fontsize=12.5, color=QUIET, fontweight="bold")
+    ax.text(596, 112, "what the computer stores", ha="center", fontsize=12.5, color=QUIET, fontweight="bold")
+    ax.text(820, 160, "one number per pixel", fontsize=12, color=INK)
+    ax.text(820, 190, "8 bits: 2^8 = 256 levels", fontsize=12, color=INK)
+    ax.text(820, 220, "0 = no light (black)", fontsize=12, color=INK)
+    ax.text(820, 250, "255 = full light (white)", fontsize=12, color=INK)
+    ax.text(820, 280, "128 = middle grey", fontsize=12, color=INK)
+    ax.text(820, 330, "shape (6, 6)", fontsize=12, color=BLUE, family="monospace", fontweight="bold")
+    ax.text(820, 360, "dtype uint8", fontsize=12, color=BLUE, family="monospace", fontweight="bold")
+    ax.text(40, 470, "A phone photo is the same thing, bigger: 3000 rows by 4000 columns, and three numbers per pixel for",
+            fontsize=12.3, color=INK)
+    ax.text(40, 496, "colour. Every vision model in this book starts from this table.", fontsize=12.3, color=INK)
+    scribble(ax, 640, 550, "row first, then column", size=15, rotation=-2)
+    formula(fig, ax, 615, [("image[row, column] = ", INK), ("brightness", BLUE), (", from 0 to 255", INK)], size=15)
+    save(fig, "pixel_card.png")
+
+
+def rgb_card():
+    H = 640
+    fig, ax = card(H, "A colour pixel is three numbers: red, green and blue light",
+                   "Screens mix three coloured lights; each channel is its own greyscale grid")
+    mixes = [((255, 0, 0), "red"), ((0, 255, 0), "green"), ((0, 0, 255), "blue"), ((255, 255, 0), "yellow"),
+             ((255, 0, 255), "magenta"), ((0, 0, 0), "black"), ((255, 255, 255), "white"), ((128, 128, 128), "grey"),
+             ((255, 165, 0), "orange")]
+    for i, (rgb, name) in enumerate(mixes):
+        r, c = divmod(i, 3)
+        x, y = 40 + c * 185, 110 + r * 100
+        ax.add_patch(plt.Rectangle((x, y), 60, 60, facecolor=np.array(rgb) / 255, edgecolor=INK, lw=1))
+        ax.text(x + 70, y + 22, name, fontsize=12, color=INK, fontweight="bold")
+        ax.text(x + 70, y + 46, str(rgb).replace(" ", ""), fontsize=9.5, color=QUIET, family="monospace")
+    for k, (name, col) in enumerate([("B", BLUE), ("G", GREEN), ("R", PEN)]):
+        x0, y0 = 680 - k * 30, 170 - k * 30
+        ax.add_patch(plt.Rectangle((x0, y0), 200, 200, facecolor="white", edgecolor=col, lw=2.5, zorder=2 + k))
+        ax.text(x0 + 205, y0 + 200, name, fontsize=15, color=col, fontweight="bold", zorder=5)
+    ax.text(620, 430, "shape (height, width, 3)", fontsize=12, color=INK, family="monospace", fontweight="bold")
+    ax.text(40, 470, "Equal amounts of all three give a grey. To turn colour into one grey number, weigh green most:",
+            fontsize=12.3, color=INK)
+    ax.text(40, 496, "our eyes are most sensitive to it, and least to blue.", fontsize=12.3, color=INK)
+    scribble(ax, 640, 550, "red + green = yellow (light, not paint!)", size=15, rotation=-2)
+    formula(fig, ax, 615, [("grey = ", INK), ("0.299 R", PEN), (" + ", INK), ("0.587 G", GREEN), (" + ", INK),
+                           ("0.114 B", BLUE)], size=15)
+    save(fig, "rgb_card.png")
+
+
+def image_timeline():
+    H = 720
+    fig, ax = card(H, "From a scanned baby photo to OpenCV", "How pictures became numbers")
+    events = [
+        (1957, "Russell\nKirsch", "NBS (NIST)", "First digital\nimage: 176 x 176,\none bit a pixel", BLUE, BLUE_F),
+        (1969, "Boyle and\nSmith", "Bell Labs", "The CCD: a chip\nthat turns light\ninto charge", GREEN, GREEN_F),
+        (1975, "Steven\nSasson", "Kodak", "First digital\ncamera: 100 x 100,\n23 s per photo", ORANGE, ORANGE_F),
+        (1979, "Nobuyuki\nOtsu", "Japan", "Automatic\nthreshold from\nthe histogram", PEN, "#fde8ec"),
+        (1992, "JPEG\ncommittee", "ISO and ITU", "A standard that\nshrinks photos\n10 times or more", PURPLE,
+         PURPLE_F),
+        (2000, "Gary Bradski\net al.", "Intel", "OpenCV: free\ncomputer vision\nfor everyone", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 272, who, ha="center", va="center", fontsize=11, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 340, field, ha="center", va="center", fontsize=10.5, color=col, fontweight="bold", style="italic")
+        ax.text(cx, 450, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "Every step made pictures easier to capture, store and compute with. Chapter IV.2 asks the first",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "question of vision: where in this grid of numbers are the edges?", fontsize=12.5, color=INK)
+    scribble(ax, 640, 670, "light -> charge -> numbers", size=15, rotation=-2)
+    save(fig, "image_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -3754,3 +3845,6 @@ if __name__ == "__main__":
     patch_card()
     attention_card()
     vit_timeline()
+    pixel_card()
+    rgb_card()
+    image_timeline()
