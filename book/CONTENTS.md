@@ -66,7 +66,7 @@ transformers come only after the transformer itself (Chapter VIII.6).
 | # | Chapter | Covers | Status |
 | --- | --- | --- | --- |
 | IV.1 | [How a computer sees an image](../part04-deep-vision/01_how_a_computer_sees.ipynb) | pixels, greyscale and colour (RGB, HSV), resolution, bit depth, brightness, contrast, histograms, thresholding, OpenCV and Pillow | ✅ |
-| IV.2 | Edges and filters | image gradients, kernels by hand (blur, sharpen, Sobel, Prewitt, Laplacian), filtering as convolution, Canny edges | ✍️ |
+| IV.2 | [Edges and filters](../part04-deep-vision/02_edges_and_filters.ipynb) | image gradients, kernels by hand (blur, sharpen, Sobel, Prewitt, Laplacian), filtering as convolution, Canny edges | ✅ |
 | IV.3 | [Convolution and pooling](../part04-deep-vision/03_convolution_and_pooling.ipynb) | why sliding one filter everywhere helps, equivariance, padding and stride, weight sharing, max pooling, augmentation | ✅ |
 | IV.4 | The convolutional network: LeNet to AlexNet | learned filters, stacking, training a CNN in PyTorch, Fashion-MNIST and CIFAR-10 | ⬜ |
 | IV.5 | Going deeper: VGG16 and Inception | depth with 3x3 filters, VGG16 and VGG19, 1x1 convolutions, GoogLeNet | ⬜ |

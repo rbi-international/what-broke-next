@@ -246,3 +246,11 @@ References are listed in the order in which they first appear in this volume.
 243. International Telecommunication Union. Recommendation ITU-R BT.601: studio encoding parameters of digital television. (Luma weights 0.299, 0.587, 0.114.)
 244. G. Gallego, T. Delbrück, G. Orchard et al. Event-based vision: a survey. *IEEE TPAMI*, 44(1):154 to 180, 2022. arXiv:1904.08405
 245. A. Ignatov, L. Van Gool and R. Timofte. Replacing mobile camera ISP with a single deep learning model. *CVPR Workshops*, 2020. arXiv:2002.05509
+246. L. G. Roberts. Machine perception of three-dimensional solids. PhD thesis, MIT, 1963.
+247. I. Sobel and G. Feldman. A 3x3 isotropic gradient operator for image processing. Talk at the Stanford Artificial Intelligence Project, 1968; see I. Sobel, History and definition of the Sobel operator, 2014.
+248. R. O. Duda and P. E. Hart. *Pattern Classification and Scene Analysis*. Wiley, 1973.
+249. J. M. S. Prewitt. Object enhancement and extraction. In *Picture Processing and Psychopictorics*, Academic Press, 1970.
+250. D. Marr and E. Hildreth. Theory of edge detection. *Proceedings of the Royal Society of London B*, 207:187 to 217, 1980.
+251. J. Canny. A computational approach to edge detection. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 8(6):679 to 698, 1986.
+252. S. Xie and Z. Tu. Holistically-nested edge detection. *ICCV*, 2015. arXiv:1504.06375
+253. S. van der Walt, J. L. Schönberger, J. Nunez-Iglesias et al. scikit-image: image processing in Python. *PeerJ*, 2:e453, 2014. (Sample images: Chelsea the cat, CC0; Greek coins, Brooklyn Museum)

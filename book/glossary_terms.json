@@ -824,5 +824,40 @@
   "IV.1",
   "the threshold that maximises the between-class variance of two pixel groups",
   false
+ ],
+ [
+  "kernel (image filter)",
+  "image kernel|kernels? \\(filter|filter2D",
+  "IV.2",
+  "a small grid of weights slid over an image: multiply and add at every position",
+  false
+ ],
+ [
+  "Sobel operator",
+  "Sobel",
+  "IV.2",
+  "a 3 x 3 central difference with 1, 2, 1 smoothing, giving the image gradient",
+  false
+ ],
+ [
+  "Canny edge detector",
+  "Canny",
+  "IV.2",
+  "blur, gradient, thinning and two thresholds with hysteresis",
+  false
+ ],
+ [
+  "Gaussian blur",
+  "Gaussian blur|GaussianBlur",
+  "IV.2",
+  "a weighted average of neighbours with bell-curve weights",
+  false
+ ],
+ [
+  "scikit-image",
+  "scikit-image|skimage",
+  "IV.2",
+  "a Python library of image-processing tools and sample images",
+  true
  ]
 ]

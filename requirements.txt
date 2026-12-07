@@ -21,3 +21,4 @@ torchvision>=0.19
 # Part IV: images
 opencv-python-headless>=4.9
 pillow>=10.0
+scikit-image>=0.22

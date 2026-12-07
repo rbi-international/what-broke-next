@@ -3735,6 +3735,102 @@ def image_timeline():
     save(fig, "image_timeline.png")
 
 
+def edge_card():
+    H = 620
+    fig, ax = card(H, "An edge is where brightness changes fast",
+                   "One row of a photo, and the difference between each pixel and the next")
+    row = [10, 10, 12, 11, 80, 82, 81, 80]
+    diff = [row[i + 1] - row[i] for i in range(7)]
+    s = 70
+    for j, v in enumerate(row):
+        ax.add_patch(plt.Rectangle((60 + j * s, 120), s, s, facecolor=str(v / 100), edgecolor=RULE))
+        ax.text(60 + j * s + s / 2, 120 + s / 2, str(v), ha="center", va="center", fontsize=14,
+                color="white" if v < 50 else INK, fontweight="bold")
+    ax.text(40, 108, "pixels", fontsize=12, color=QUIET, fontweight="bold")
+    for j, v in enumerate(diff):
+        x = 60 + j * s + s / 2
+        ax.add_patch(plt.Rectangle((x, 250), s, s, facecolor=ORANGE_F if abs(v) > 20 else "white", edgecolor=RULE))
+        ax.text(x + s / 2, 250 + s / 2, f"{v:+d}", ha="center", va="center", fontsize=14,
+                color=ORANGE if abs(v) > 20 else QUIET, fontweight="bold")
+    ax.text(40, 238, "next minus this one", fontsize=12, color=QUIET, fontweight="bold")
+    ax.annotate("", xy=(60 + 3.5 * s + s / 2, 330), xytext=(60 + 3.5 * s + s / 2, 390),
+                arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=2, mutation_scale=16))
+    ax.text(330, 410, "the edge: one big jump among small wiggles", fontsize=12.5, color=ORANGE, fontweight="bold")
+    ax.text(700, 150, "a slope = change / step", fontsize=12, color=INK)
+    ax.text(700, 180, "(the derivative of I.4,", fontsize=12, color=INK)
+    ax.text(700, 210, " with a step of 1 pixel)", fontsize=12, color=INK)
+    ax.text(40, 470, "Flat regions give differences near 0; an edge gives a large difference. In two dimensions, take the",
+            fontsize=12.3, color=INK)
+    ax.text(40, 496, "difference across (left to right) and down (top to bottom): together they point across the edge.",
+            fontsize=12.3, color=INK)
+    scribble(ax, 640, 540, "edges live in the jumps", size=15, rotation=-2)
+    formula(fig, ax, 600, [("dI/dx ~ ", INK), ("I[x + 1]", BLUE), (" - ", INK), ("I[x]", ORANGE)], size=15)
+    save(fig, "edge_card.png")
+
+
+def kernels_card():
+    H = 640
+    fig, ax = card(H, "A kernel is a small grid of weights: slide it, multiply, add",
+                   "The same sliding sum blurs, sharpens or finds edges, depending only on the nine numbers")
+    kernels = [("blur (box)", [[1, 1, 1], [1, 1, 1], [1, 1, 1]], "x 1/9: average of\nthe neighbourhood", BLUE, BLUE_F),
+               ("sharpen", [[0, -1, 0], [-1, 5, -1], [0, -1, 0]], "centre minus\nneighbours, boosted", GREEN, GREEN_F),
+               ("Sobel x", [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]], "right minus left:\nvertical edges", ORANGE,
+                ORANGE_F),
+               ("Sobel y", [[-1, -2, -1], [0, 0, 0], [1, 2, 1]], "bottom minus top:\nhorizontal edges", PURPLE,
+                PURPLE_F)]
+    s = 48
+    for k, (name, kk, what, col, fill) in enumerate(kernels):
+        x0 = 40 + k * 262
+        ax.text(x0 + 72, 112, name, ha="center", fontsize=14, color=col, fontweight="bold")
+        for i in range(3):
+            for j in range(3):
+                v = kk[i][j]
+                ax.add_patch(plt.Rectangle((x0 + j * s, 130 + i * s), s, s, facecolor=fill if v else "white",
+                                           edgecolor=col))
+                ax.text(x0 + j * s + s / 2, 130 + i * s + s / 2, str(v), ha="center", va="center", fontsize=13,
+                        color=INK, fontweight="bold")
+        ax.text(x0 + 72, 320, what, ha="center", va="center", fontsize=11.5, color=INK, linespacing=1.4)
+    ax.text(40, 410, "Lay the kernel over a 3 x 3 patch, multiply matching numbers, add the nine products: that is the",
+            fontsize=12.3, color=INK)
+    ax.text(40, 436, "new value of the middle pixel. Slide one pixel and repeat. Every kernel whose weights add to 1",
+            fontsize=12.3, color=INK)
+    ax.text(40, 462, "keeps the overall brightness; every edge kernel's weights add to 0, so flat areas become 0.",
+            fontsize=12.3, color=INK)
+    scribble(ax, 640, 520, "nine numbers, four jobs", size=15, rotation=-2)
+    formula(fig, ax, 610, [("out[i, j] = sum ", INK), ("K[a, b]", BLUE), (" x ", INK), ("I[i + a, j + b]", ORANGE)],
+            size=15)
+    save(fig, "kernels_card.png")
+
+
+def edges_timeline():
+    H = 720
+    fig, ax = card(H, "Sixty years of finding edges", "From a 2 x 2 difference to networks that learn where edges are")
+    events = [
+        (1963, "Lawrence\nRoberts", "MIT", "Roberts cross:\n2 x 2 diagonal\ndifferences", BLUE, BLUE_F),
+        (1968, "Sobel and\nFeldman", "Stanford AI Lab", "3 x 3 gradient\nwith smoothing,\nshown in a talk",
+         GREEN, GREEN_F),
+        (1970, "Judith\nPrewitt", "image analysis", "Prewitt kernels:\nsmoothing plus\ndifferences", ORANGE, ORANGE_F),
+        (1980, "Marr and\nHildreth", "MIT", "Edges as zero\ncrossings of the\nblurred Laplacian", PEN, "#fde8ec"),
+        (1986, "John\nCanny", "MIT", "Three goals,\none optimal\nedge detector", PURPLE, PURPLE_F),
+        (2015, "Xie\nand Tu", "UC San Diego", "Deep networks\nlearn edges from\nhuman drawings", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 272, who, ha="center", va="center", fontsize=11, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 340, field, ha="center", va="center", fontsize=10.5, color=col, fontweight="bold", style="italic")
+        ax.text(cx, 450, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "Every detector on this line is a hand-designed kernel, until the last. Chapter IV.4 shows that",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "a trained CNN's first layer rediscovers edge kernels on its own.", fontsize=12.5, color=INK)
+    scribble(ax, 640, 670, "designed by hand, then learned", size=15, rotation=-2)
+    save(fig, "edges_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -3848,3 +3944,6 @@ if __name__ == "__main__":
     pixel_card()
     rgb_card()
     image_timeline()
+    edge_card()
+    kernels_card()
+    edges_timeline()
