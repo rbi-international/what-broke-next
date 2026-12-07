@@ -13,13 +13,13 @@ Status: ✅ available, ✍️ being written, ⬜ planned.
 
 | # | Chapter | Covers | Status |
 | --- | --- | --- | --- |
-| 0.1 | Anaconda and environments | conda, environments, why "works on my laptop" breaks | ✅ |
-| 0.2 | pip, venv and project files | pip, venv, requirements, pyproject.toml | ✅ |
-| 0.3 | Python style, PEP 8 and Ruff | style, linting, formatting | ✅ |
-| 0.4 | Git basics | commits, history, undo | ✅ |
-| 0.5 | Branches, merge and rebase | branching, conflicts | ✅ |
-| 0.6 | GitHub teamwork | push, pull, pull requests, review | ✅ |
-| 0.7 | VS Code setup | editor, debugger, notebooks, extensions | ✅ |
+| 0.1 | [Installing Anaconda and creating Python environments](../part00-workbench/01_anaconda_and_environments.ipynb) | conda, environments, why "works on my laptop" breaks | ✅ |
+| 0.2 | [pip, virtual environments and project files](../part00-workbench/02_pip_venv_and_project_files.ipynb) | pip, venv, requirements, pyproject.toml | ✅ |
+| 0.3 | [Writing Python the standard way](../part00-workbench/03_python_style_pep8_and_ruff.ipynb) | PEP 8, PEP 257, PEP 484, Ruff | ✅ |
+| 0.4 | [Git from zero](../part00-workbench/04_git_basics.ipynb) | init, add, commit, log, diff, undo | ✅ |
+| 0.5 | [Branches, merging, conflicts and rebase](../part00-workbench/05_git_branches_merge_rebase.ipynb) | branching, merging, conflicts, rebase | ✅ |
+| 0.6 | [GitHub and teamwork](../part00-workbench/06_github_teamwork_push_pull_pr.ipynb) | clone, push, pull, pull requests, review | ✅ |
+| 0.7 | [Setting up VS Code for Python, notebooks and Git](../part00-workbench/07_vscode_setup.ipynb) | editor, debugger, notebooks, Git in the editor | ✅ |
 | 0.8 | Python essentials for AI | types, functions, classes, comprehensions, files, errors, typing | ⬜ |
 | 0.9 | The command line and Linux | shell, files, pipes, processes, SSH, environment variables | ⬜ |
 | 0.10 | Jupyter, Colab and GPUs | notebooks, Colab, Kaggle, checking CUDA, cloud GPU basics | ⬜ |
@@ -32,13 +32,35 @@ Status: ✅ available, ✍️ being written, ⬜ planned.
 
 | # | Chapter | Covers | Status |
 | --- | --- | --- | --- |
-| I.1 to I.10 | Vectors to Bayesian statistics | vectors, matrices, eigenvectors and SVD, derivatives, probability, entropy, optimisation, statistics, inference, Bayesian simulation | ✅ |
+| I.1 | [Vectors and matrices as data](../part01-maths/01_vectors_norms_dot_product_cosine.ipynb) | dot product, norms, cosine similarity | ✅ |
+| I.2 | [Matrix operations, inverse, determinant and rank](../part01-maths/02_matrix_operations_inverse_rank.ipynb) | and the idea behind LoRA | ✅ |
+| I.3 | [Eigenvectors, eigenvalues and the SVD](../part01-maths/03_eigenvectors_svd_compression.ipynb) | and how a photo shrinks | ✅ |
+| I.4 | [Derivatives, gradients and the chain rule](../part01-maths/04_derivatives_gradients_chain_rule.ipynb) | how a model knows which way to learn | ✅ |
+| I.5 | [Probability and Bayes' theorem](../part01-maths/05_probability_bayes.ipynb) | how a model should change its mind | ✅ |
+| I.6 | [Entropy, cross-entropy and KL divergence](../part01-maths/06_entropy_cross_entropy_kl.ipynb) | how wrong is a probability? | ✅ |
+| I.7 | [Optimisation, from gradient descent to Adam](../part01-maths/07_optimisation_sgd_momentum_adam.ipynb) | how to walk downhill fast | ✅ |
+| I.8 | [Describing data](../part01-maths/08_describing_data_statistics.ipynb) | averages, spread, shape, the bell curve | ✅ |
+| I.9 | [From a sample to a decision](../part01-maths/09_sample_to_decision_inference.ipynb) | confidence intervals, tests, A/B experiments | ✅ |
+| I.10 | [Bayesian statistics, distributions and simulation](../part01-maths/10_bayesian_statistics_simulation.ipynb) | Bayesian statistics, distributions, simulation | ✅ |
 
 ### Part II. Pattern Classification and Classical Machine Learning
 
 | # | Chapter | Covers | Status |
 | --- | --- | --- | --- |
-| II.0 to II.13 | Data toolkit to scaling | pandas and scikit-learn, k-NN, overfitting, linear and logistic regression, regularisation, metrics, trees, ensembles and boosting, SVMs, clustering and PCA, missing values, categories, scaling | ✅ |
+| II.0 | [The data toolkit](../part02-classical-ml/00_data_toolkit_pandas_sklearn.ipynb) | pandas, Matplotlib, the scikit-learn pattern | ✅ |
+| II.1 | [The pattern problem and k-nearest neighbours](../part02-classical-ml/01_pattern_problem_knn.ipynb) | k-nearest neighbours, distances, scaling | ✅ |
+| II.2 | [Training, testing and overfitting](../part02-classical-ml/02_training_testing_overfitting.ipynb) | splits, cross-validation, grid search, leakage | ✅ |
+| II.3 | [Linear regression](../part02-classical-ml/03_linear_regression.ipynb) | least squares, gradient, R², residuals | ✅ |
+| II.4 | [Logistic regression](../part02-classical-ml/04_logistic_regression.ipynb) | sigmoid, log loss, odds, calibration | ✅ |
+| II.5 | [Regularisation](../part02-classical-ml/05_regularisation_ridge_lasso.ipynb) | ridge, lasso, bias and variance | ✅ |
+| II.6 | [Evaluation metrics](../part02-classical-ml/06_evaluation_metrics.ipynb) | precision, recall, F1, ROC, thresholds | ✅ |
+| II.7 | [Decision trees](../part02-classical-ml/07_decision_trees.ipynb) | Gini, information gain, pruning | ✅ |
+| II.8 | [Ensembles](../part02-classical-ml/08_ensembles_forests_boosting.ipynb) | random forest, AdaBoost, gradient boosting, XGBoost, LightGBM, CatBoost | ✅ |
+| II.9 | [Support vector machines](../part02-classical-ml/09_svm_kernels.ipynb) | margins, hinge loss, kernels, SMO | ✅ |
+| II.10 | [Unsupervised learning](../part02-classical-ml/10_unsupervised_clustering_pca.ipynb) | k-means, hierarchical, DBSCAN, PCA | ✅ |
+| II.11 | [Real data I, missing values](../part02-classical-ml/11_missing_values.ipynb) | MCAR, MAR, MNAR, imputation | ✅ |
+| II.12 | [Real data II, categorical features](../part02-classical-ml/12_categorical_features.ipynb) | one-hot, ordinal, target encoding, hashing | ✅ |
+| II.13 | [Real data III, scaling and transformations](../part02-classical-ml/13_scaling_transformations.ipynb) | standardisation, robust scaling, Box-Cox, cyclic features | ✅ |
 | II.14 | Real data IV: outliers and imbalance | z-score, IQR, MAD, isolation forest, LOF, one-class SVM, SMOTE, class weights | ⬜ |
 | II.15 | Real data V: feature selection and tuning | filters, mutual information, wrappers, randomised and Bayesian search, Optuna, one leak-free pipeline | ⬜ |
 | II.16 | Time series and forecasting | lags, seasonality, stationarity, ARIMA, exponential smoothing, time-aware validation, gradient boosting for forecasts | ⬜ |

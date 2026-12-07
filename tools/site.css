@@ -95,3 +95,18 @@ img { height: auto; }
   .side { transform: translateX(-100%); transition: transform 0.2s; box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3); }
   body.side-open .side { transform: none; }
 }
+
+/* the full plan: index page details and the plan page */
+.plan-btn { margin-left: 10px; background: #0f172a; }
+details.plan { margin: 10px 0 22px; }
+details.plan summary { cursor: pointer; font-weight: 700; color: #334155; padding: 6px 0; }
+.plan-list { list-style: none; padding: 0; margin: 8px 0 18px; }
+.plan-list li { display: grid; grid-template-columns: 70px 1fr 110px; gap: 10px; align-items: start; padding: 8px 10px;
+  border-bottom: 1px solid #e2e8f0; }
+.plan-list .pn { font-weight: 800; color: #334155; }
+.plan-list .pt small { display: block; color: #64748b; font-size: 0.82rem; margin-top: 2px; }
+.plan-list .ps { font-size: 0.78rem; text-align: right; padding: 2px 8px; border-radius: 999px; justify-self: end; }
+.plan-list li.done .ps { background: #dcfce7; color: #166534; }
+.plan-list li.writing .ps { background: #fef9c3; color: #854d0e; }
+.plan-list li.planned .ps { background: #f1f5f9; color: #64748b; }
+.plan-list li.planned .pt { color: #475569; }

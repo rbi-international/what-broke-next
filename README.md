@@ -103,7 +103,8 @@ every push. The book is free to read online; a downloadable edition will come wh
 ## Book map
 
 The book has 17 parts in 4 volumes. Notebooks are released part by part; the status column shows what is
-available now. The full chapter-by-chapter plan (about 135 chapters) is in [book/CONTENTS.md](book/CONTENTS.md).
+available now. The full chapter-by-chapter plan (about 140 chapters) is in [book/CONTENTS.md](book/CONTENTS.md), and on the website
+as the page "What this book will cover", with each part's plan also shown on the contents page.
 
 | Volume | Part | Title | Status |
 | --- | --- | --- | --- |

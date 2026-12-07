@@ -1,4 +1,4 @@
-The book has 17 parts in four volumes, about 135 chapters in all. The full chapter-by-chapter plan is in book/CONTENTS.md in the repository; chapters are released part by part.
+The book has 17 parts in four volumes, about 140 chapters in all. The full chapter-by-chapter plan is in book/CONTENTS.md in the repository; chapters are released part by part.
 
 ![](assets/journey.png){width=100%}
 

@@ -82,20 +82,71 @@ def sidebar(parts, fronts):
     """The left index on every page: front matter, then each part with its chapters."""
     out = ['<aside class="side"><a class="side-home" href="index.html">Contents</a>']
     out.append('<div class="side-group">Before the chapters</div>')
-    out += [f'<a href="{href}">{html.escape(t)}</a>' for href, t in fronts[:5]]
+    out += [f'<a href="{href}">{html.escape(t)}</a>' for href, t in fronts[:6]]
     for part, chapters in parts:
         out.append(f'<div class="side-group part-{part["key"]}">Part {part["key"]} &middot; {html.escape(part["title"])}</div>')
         out += [f'<a class="ch part-{part["key"]}" href="{href}"><b>{num}</b> {html.escape(title)}</a>'
                 for href, num, title, _ in chapters]
     out.append('<div class="side-group">At the back</div>')
-    out += [f'<a href="{href}">{html.escape(t)}</a>' for href, t in fronts[5:]]
+    out += [f'<a href="{href}">{html.escape(t)}</a>' for href, t in fronts[6:]]
     out.append("</aside>")
     return "".join(out)
 
 
-def index_page(parts, fronts, side):
+STATUS = {"✅": ("done", "available"), "✍️": ("writing", "being written"), "⬜": ("planned", "planned")}
+
+
+def read_plan():
+    """Parse book/CONTENTS.md into {part key: (title, [(num, chapter, covers, status, link)])}."""
+    plan, key = {}, None
+    for line in (bb.BOOK / "CONTENTS.md").read_text(encoding="utf-8").splitlines():
+        head = re.match(r"### Part ([0IVX]+)\. (.+)", line)
+        if head:
+            key = head.group(1)
+            plan[key] = (head.group(2), [])
+            continue
+        cols = [c.strip() for c in line.strip().strip("|").split("|")] if line.startswith("|") else []
+        if key and len(cols) == 4 and cols[0] not in ("#", "---"):
+            link = re.search(r"\(\.\./([\w-]+/[\w.-]+\.ipynb)\)", cols[1])
+            chapter = re.sub(r"\[(.+?)\]\(.+?\)", r"\1", cols[1])
+            plan[key][1].append((cols[0], chapter, cols[2], cols[3], link.group(1) if link else None))
+    return plan
+
+
+def plan_list(rows, hrefs):
+    """One part's planned chapters as a list, linking the ones already written."""
+    out = ['<ul class="plan-list">']
+    for num, chapter, covers, status, link in rows:
+        cls, label = STATUS.get(status, ("planned", "planned"))
+        name = html.escape(chapter)
+        if link and link in hrefs:
+            name = f'<a href="{hrefs[link]}">{name}</a>'
+        out.append(f'<li class="{cls}"><span class="pn">{html.escape(num)}</span><span class="pt">{name}'
+                   f'<small>{html.escape(covers)}</small></span><span class="ps">{label}</span></li>')
+    out.append("</ul>")
+    return "".join(out)
+
+
+def plan_page(plan, hrefs):
+    done = sum(r[3] == "✅" for _, rows in plan.values() for r in rows)
+    total = sum(len(rows) for _, rows in plan.values())
+    body = ['<section class="front plan-page"><h1>What this book will cover</h1>',
+            f"<p>The whole plan, part by part and chapter by chapter: {total} rows, {done} available so far. Every part "
+            "climbs from the basics to the advanced, one step at a time; written chapters are linked. The plan grows "
+            "and changes as chapters are written.</p>"]
+    for key, (title, rows) in plan.items():
+        n_done = sum(r[3] == "✅" for r in rows)
+        body.append(f'<div class="part-band part-{key}"><span>Part {key}</span>{html.escape(title)}</div>'
+                    f'<p class="part-problem">{n_done} of {len(rows)} available</p>')
+        body.append(plan_list(rows, hrefs))
+    body.append("</section>")
+    return "".join(body)
+
+
+def index_page(parts, fronts, side, plan=None, hrefs=None):
     rows = [bb.cover(), '<section class="contents-home">']
-    rows.append('<div class="start"><a class="btn" href="' + fronts[0][0] + '">Start reading</a></div>')
+    rows.append('<div class="start"><a class="btn" href="' + fronts[0][0] + '">Start reading</a>'
+                '<a class="btn plan-btn" href="book-plan.html">What this book will cover</a></div>')
     rows.append('<h2>Before the chapters</h2><div class="front-links">')
     rows += [f'<a href="{href}">{html.escape(t)}</a>' for href, t in fronts]
     rows.append("</div>")
@@ -107,6 +158,18 @@ def index_page(parts, fronts, side):
             rows.append(f'<a class="chapter-card part-{part["key"]}" href="{href}"><span class="n">{num}</span>'
                         f'<span class="t">{html.escape(title)}</span><span class="o">{html.escape(line)}</span></a>')
         rows.append("</div>")
+        if plan and part["key"] in plan:
+            prow = plan[part["key"]][1]
+            rows.append(f'<details class="plan"><summary>Full plan for Part {part["key"]}: {len(prow)} chapters, '
+                        f'{sum(r[3] == "✅" for r in prow)} available</summary>{plan_list(prow, hrefs)}</details>')
+    if plan:
+        shown = {p["key"] for p, _ in parts}
+        rows.append('<h2>Coming later</h2>')
+        for key, (title, prow) in plan.items():
+            if key not in shown:
+                rows.append(f'<div class="part-band part-{key}"><span>Part {key}</span>{html.escape(title)}</div>'
+                            f'<details class="plan"><summary>{len(prow)} chapters planned</summary>'
+                            f'{plan_list(prow, hrefs)}</details>')
     rows.append("</section>")
     return page("Contents", "".join(rows), pager=False, side=side, here="index.html")
 
@@ -134,7 +197,7 @@ def build():
         href = front_slug(title)
         order.append((href, title, bb.front_section(title, file)))
         fronts.append((href, title))
-    parts, counter = [], [0]
+    parts, counter, hrefs = [], [0], {}
     for part in bb.PARTS:
         chapters = []
         for nb in sorted(part["dir"].glob("*.ipynb")):
@@ -142,7 +205,12 @@ def build():
             href = slug(num)
             order.append((href, f"{num} {title}", body))
             chapters.append((href, num, title, opening_line(nb)))
+            hrefs[f"{nb.parent.name}/{nb.name}"] = href
         parts.append((part, chapters))
+    plan = read_plan()
+    at = len(fronts)  # the plan page goes right after the front matter, before Part 0
+    order.insert(at, ("book-plan.html", "What this book will cover", plan_page(plan, hrefs)))
+    fronts.append(("book-plan.html", "What this book will cover"))
     order.append(("references.html", "References",
                   f'<section class="front"><h1>References</h1>{bb.md(read("backmatter", "references.md"))}</section>'))
     order.append(("about-the-author.html", "About the author",
@@ -159,7 +227,7 @@ def build():
         prev = order[i - 1][:2] if i > 0 else None
         nxt = order[i + 1][:2] if i + 1 < len(order) else None
         (SITE / href).write_text(page(title, body, prev, nxt, side=side, here=href), encoding="utf-8")
-    (SITE / "index.html").write_text(index_page(parts, fronts, side), encoding="utf-8")
+    (SITE / "index.html").write_text(index_page(parts, fronts, side, plan, hrefs), encoding="utf-8")
     print("wrote", SITE.relative_to(bb.ROOT), "with", len(order) + 1, "pages")
 
 
