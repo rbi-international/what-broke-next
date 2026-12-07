@@ -136,7 +136,7 @@ Status: ✅ available, ✍️ being written, ⬜ planned.
 
 | # | Chapter | Covers | Status |
 | --- | --- | --- | --- |
-| X.1 | Learning to generate | density estimation, sampling, Gaussian mixtures, memorisation checks | ⬜ |
+| X.1 | [Learning to generate](../part10-generative-ai/01_learning_to_generate.ipynb) | density estimation, sampling, Gaussian mixtures, memorisation checks | ✅ |
 | X.2 | Variational autoencoders | latent variables, ELBO, reparameterisation, beta-VAE | ⬜ |
 | X.3 | GANs | generator and discriminator, minimax, DCGAN, conditional GANs, mode collapse, WGAN, StyleGAN | ⬜ |
 | X.4 | Normalising flows | change of variables, RealNVP, flow matching | ⬜ |

@@ -747,5 +747,26 @@
   "I.5",
   "Bayes' rule with features assumed independent given the class",
   false
+ ],
+ [
+  "Gaussian mixture",
+  "Gaussian mixture|GaussianMixture|mixture of Gaussians",
+  "X.1",
+  "K bell curves with weights; a point is drawn from one curve chosen at random",
+  false
+ ],
+ [
+  "EM algorithm",
+  "EM algorithm|expectation-maximi[sz]ation",
+  "X.1",
+  "alternate soft group guesses (E) and weighted refits (M); the likelihood never drops",
+  false
+ ],
+ [
+  "generative model",
+  "generative model",
+  "X.1",
+  "a model of P(x) that can score and sample new data",
+  false
  ]
 ]

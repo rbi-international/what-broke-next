@@ -3459,6 +3459,97 @@ def nlp_timeline():
     save(fig, "nlp_timeline.png")
 
 
+def generative_card():
+    H = 620
+    fig, ax = card(H, "A classifier answers \"which?\"; a generative model answers \"what else?\"",
+                   "Same data, two questions")
+    rng = np.random.default_rng(3)
+    a = rng.normal([2, 2], 0.6, (40, 2))
+    b = rng.normal([4.5, 4], 0.7, (40, 2))
+    left = inset(fig, H, 60, 140, 420, 300)
+    left.scatter(*a.T, color=BLUE, s=22)
+    left.scatter(*b.T, color=ORANGE, s=22)
+    xx = np.linspace(0, 6.5, 10)
+    left.plot(xx, 6.2 - xx, color=PURPLE, lw=2.5)
+    left.set_title("discriminative: P(label | x), a boundary", fontsize=12, color=PURPLE)
+    right = inset(fig, H, 600, 140, 420, 300)
+    gx, gy = np.meshgrid(np.linspace(0, 6.5, 120), np.linspace(0, 6.5, 120))
+    dens = np.exp(-((gx - 2) ** 2 + (gy - 2) ** 2) / (2 * 0.36)) + np.exp(-((gx - 4.5) ** 2 + (gy - 4) ** 2) / (2 * 0.49))
+    right.contourf(gx, gy, dens, levels=8, cmap="Greens", alpha=0.7)
+    new = np.r_[rng.normal([2, 2], 0.6, (6, 2)), rng.normal([4.5, 4], 0.7, (6, 2))]
+    right.scatter(*a.T, color="#9ca3af", s=14)
+    right.scatter(*b.T, color="#9ca3af", s=14)
+    right.scatter(*new.T, color=PEN, s=70, marker="*", zorder=3)
+    right.set_title("generative: P(x); red stars are new samples", fontsize=12, color=GREEN)
+    for a_ in (left, right):
+        a_.set_xticks([])
+        a_.set_yticks([])
+    ax.text(40, 500, "A classifier only needs the boundary. A generative model needs the whole shape of the data, so it can",
+            fontsize=12.3, color=INK)
+    ax.text(40, 526, "score how typical an example is and draw new examples that were never in the training set.",
+            fontsize=12.3, color=INK)
+    scribble(ax, 640, 580, "learn the shape, then sample it", size=15, rotation=-2)
+    save(fig, "generative_card.png")
+
+
+def em_card():
+    H = 640
+    fig, ax = card(H, "Expectation-maximisation: guess the groups, refit, repeat",
+                   "Two Gaussian bumps fitted to points whose group nobody told us")
+    steps = [("start", "two bumps placed\nanywhere", GREY_F, INK),
+             ("E step", "each point asks: how\nlikely is each bump to\nhave made me?\n(soft shares, sum to 1)",
+              BLUE_F, BLUE),
+             ("M step", "each bump moves to the\nshare-weighted mean and\nspread of its points", GREEN_F, GREEN),
+             ("repeat", "the fit can only\nimprove; stop when\nit stops improving", PURPLE_F, PURPLE)]
+    for i, (t, body, fill, col) in enumerate(steps):
+        x = 40 + i * 262
+        cell(ax, x, 110, 230, 230, "", col, fill)
+        ax.text(x + 115, 145, t, ha="center", fontsize=15, fontweight="bold", color=col)
+        ax.text(x + 115, 250, body, ha="center", va="center", fontsize=11.5, color=INK, linespacing=1.4)
+        if i < 3:
+            ax.annotate("", xy=(x + 262, 225), xytext=(x + 232, 225),
+                        arrowprops=dict(arrowstyle="-|>", color=QUIET, lw=1.8, mutation_scale=16))
+    ax.text(40, 400, "By hand, points 0, 1 and 10, bumps at 0 and 10 (spread 1): the point 1 belongs to the first bump",
+            fontsize=12.3, color=INK)
+    ax.text(40, 426, "with share e^-0.5 / (e^-0.5 + e^-40.5), essentially 1. The M step moves that bump to (0 + 1) / 2 = 0.5.",
+            fontsize=12.3, color=INK)
+    scribble(ax, 640, 480, "k-means with soft edges", size=15, rotation=-2)
+    formula(fig, ax, 610, [("r[n, k] = ", INK), ("w_k N(x_n | mu_k, S_k)", BLUE), (" / sum over j", INK),
+                           ("   mu_k = ", INK), ("sum r[n, k] x_n / sum r[n, k]", GREEN)], size=13)
+    save(fig, "em_card.png")
+
+
+def genai_timeline():
+    H = 720
+    fig, ax = card(H, "From fitting bumps to painting with words", "Fifty years of models that make new data")
+    events = [
+        (1977, "Dempster, Laird\nand Rubin", "Harvard", "The EM algorithm\nfits mixtures with\nhidden groups", BLUE, BLUE_F),
+        (1985, "Ackley, Hinton\nand Sejnowski", "CMU", "Boltzmann machines\nlearn a probability\nfor every pattern",
+         GREEN, GREEN_F),
+        (2013, "Kingma\nand Welling", "Amsterdam", "Variational\nautoencoders", ORANGE, ORANGE_F),
+        (2014, "Goodfellow\net al.", "Montreal", "GANs: a generator\nagainst a\ndiscriminator", PEN, "#fde8ec"),
+        (2020, "Ho, Jain\nand Abbeel", "Berkeley", "Diffusion models\n(DDPM) learn to\nremove noise", PURPLE,
+         PURPLE_F),
+        (2022, "Rombach et al.;\nOpenAI", "Munich; SF", "Stable Diffusion\nand DALL-E 2:\ntext to image", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 272, who, ha="center", va="center", fontsize=11, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 340, field, ha="center", va="center", fontsize=10.5, color=col, fontweight="bold", style="italic")
+        ax.text(cx, 450, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "Every model on this line learns where the data lives and samples from it. They differ in how they",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "describe the shape: bumps, energies, a decoder, a forger, or a denoiser (Chapters X.2 to X.6).",
+            fontsize=12.5, color=INK)
+    scribble(ax, 640, 670, "same goal, sharper pictures", size=15, rotation=-2)
+    save(fig, "genai_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -3563,3 +3654,6 @@ if __name__ == "__main__":
     bow_card()
     tfidf_card()
     nlp_timeline()
+    generative_card()
+    em_card()
+    genai_timeline()

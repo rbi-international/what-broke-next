@@ -218,3 +218,14 @@ References are listed in the order in which they first appear in this volume.
 215. P. Graham. A plan for spam. paulgraham.com/spam.html, 2002.
 216. N. Thakur, N. Reimers, A. Rücklé, A. Srivastava and I. Gurevych. BEIR: a heterogeneous benchmark for zero-shot evaluation of information retrieval models. *NeurIPS Datasets and Benchmarks*, 2021. arXiv:2104.08663
 217. T. Formal, B. Piwowarski and S. Clinchant. SPLADE: sparse lexical and expansion model for first stage ranking. *SIGIR*, 2021. arXiv:2107.05720
+218. A. P. Dempster, N. M. Laird and D. B. Rubin. Maximum likelihood from incomplete data via the EM algorithm. *Journal of the Royal Statistical Society, Series B*, 39(1):1 to 38, 1977.
+219. A. Y. Ng and M. I. Jordan. On discriminative vs. generative classifiers: a comparison of logistic regression and naive Bayes. *NeurIPS*, 2001.
+220. H. Xiao, K. Rasul and R. Vollgraf. Fashion-MNIST: a novel image dataset for benchmarking machine learning algorithms. 2017. arXiv:1708.07747
+221. W. Härdle. *Smoothing Techniques with Implementation in S*. Springer, 1991. (Old Faithful data)
+222. D. H. Ackley, G. E. Hinton and T. J. Sejnowski. A learning algorithm for Boltzmann machines. *Cognitive Science*, 9(1):147 to 169, 1985.
+223. D. P. Kingma and M. Welling. Auto-encoding variational Bayes. 2013. arXiv:1312.6114
+224. I. J. Goodfellow, J. Pouget-Abadie, M. Mirza et al. Generative adversarial nets. *NeurIPS*, 2014. arXiv:1406.2661
+225. J. Ho, A. Jain and P. Abbeel. Denoising diffusion probabilistic models. *NeurIPS*, 2020. arXiv:2006.11239
+226. N. Carlini, J. Hayes, M. Nasr et al. Extracting training data from diffusion models. *USENIX Security*, 2023. arXiv:2301.13188
+227. I. Shumailov, Z. Shumaylov, Y. Zhao et al. AI models collapse when trained on recursively generated data. *Nature*, 631:755 to 759, 2024.
+228. Y. Lipman, R. T. Q. Chen, H. Ben-Hamu, M. Nickel and M. Le. Flow matching for generative modeling. *ICLR*, 2023. arXiv:2210.02747
