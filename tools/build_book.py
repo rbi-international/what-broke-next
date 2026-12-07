@@ -36,7 +36,7 @@ PDF = BUILD / f"what-broke-next-volume-{VOLUME}.pdf"
 
 PARTS = [
     {
-        "key": "0", "title": "Before We Begin", "sub": "Python, environments, Git, GitHub and VS Code",
+        "key": "0", "title": "Before We Begin", "sub": "Python, environments, Git, GitHub, VS Code, the command line and databases",
         "problem": "Code that runs on one laptop and breaks on every other, and project folders full of "
                    "final_v2_really_final.py.",
         "dir": ROOT / "part00-workbench",

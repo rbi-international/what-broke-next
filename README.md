@@ -103,26 +103,26 @@ every push. The book is free to read online; a downloadable edition will come wh
 ## Book map
 
 The book has 17 parts in 4 volumes. Notebooks are released part by part; the status column shows what is
-available now.
+available now. The full chapter-by-chapter plan (about 135 chapters) is in [book/CONTENTS.md](book/CONTENTS.md).
 
 | Volume | Part | Title | Status |
 | --- | --- | --- | --- |
-| 1. Foundations | 0 | [Before We Begin: Python, environments, Git, GitHub and VS Code](part00-workbench/) | **Available** |
+| 1. Foundations | 0 | [Before We Begin: Python, Git, the command line, SQL, PostgreSQL, MySQL, MongoDB and Redis](part00-workbench/) | **Available**: 0.1 to 0.7; 0.8 to 0.14 planned |
 | 1. Foundations | I | [The Language of Learning: maths and statistics for AI](part01-maths/) | **Available** |
-| 1. Foundations | II | [Pattern Classification and Classical Machine Learning](part02-classical-ml/) | **In progress**: II.0 to II.13 available |
-| 2. Neurons | III | [The Artificial Neuron and Neural Networks](part03-neural-networks/) | **Started**: III.1 available |
-| 2. Neurons | IV | [Deep Learning: vision, depth and representation](part04-deep-vision/) | **Started**: IV.1 available |
-| 2. Neurons | V | Reinforcement Learning | Planned |
+| 1. Foundations | II | [Classical Machine Learning: from k-NN to boosting, time series, recommenders and interpretability](part02-classical-ml/) | **In progress**: II.0 to II.13 available |
+| 2. Neurons | III | [The Artificial Neuron and Neural Networks: backpropagation, PyTorch, TensorFlow and JAX](part03-neural-networks/) | **Started**: III.1 available |
+| 2. Neurons | IV | [Deep Learning: CNNs, autoencoders, vision transformers and graph neural networks](part04-deep-vision/) | **Started**: IV.1 available |
+| 2. Neurons | V | Reinforcement Learning: from bandits to deep RL (DQN, PPO, AlphaZero) and RLHF | Planned |
 | 3. Language | VI | Classic NLP | Planned |
 | 3. Language | VII | Sequences, Bottlenecks and Attention | Planned |
 | 3. Language | VIII | Transformers | Planned |
 | 3. Language | IX | [Large Language Models: training, fine-tuning (LoRA, QLoRA), quantization, GGUF](part09-llms/) | **Started**: IX.1 available |
-| 3. Language | X | Generative AI beyond text | Planned |
-| 4. Building | XI | Embeddings, Vector Databases and RAG | Planned |
+| 3. Language | X | Generative AI beyond Text: VAEs, GANs, diffusion, multimodal models | Planned |
+| 4. Building | XI | Embeddings, Vector Databases (FAISS, pgvector, Redis, MongoDB) and RAG | Planned |
 | 4. Building | XII | LLM Application Engineering (LangChain, LCEL, guardrails) | Planned |
 | 4. Building | XIII | Agents and Multi-Agent Systems (LangGraph, MCP, A2A) | Planned |
 | 4. Building | XIV | Skills and Context Engineering | Planned |
-| 4. Building | XV | Production: packaging, Docker, CI/CD, MLflow, Prometheus, Grafana | Planned |
+| 4. Building | XV | Production: MLOps, LLMOps, databases, Docker, CI/CD, AWS, Google Cloud and Azure | Planned |
 | 4. Building | XVI | Interview Track and Capstones | Planned |
 
 ## Start here: Part 0, the workbench

@@ -4,6 +4,9 @@ Where every advanced topic lives, and where its groundwork is laid first. Each t
 idea, introduced early, usually with a derivation) and a **home** (the full chapter, with its own "what broke").
 A topic is never taught before its seed.
 
+The chapter-by-chapter plan of the whole book is in [CONTENTS.md](CONTENTS.md); this file records where each
+advanced topic is seeded and where it lives.
+
 Status: planning list. New topics from the courses (Agentic AI, AI Engineer Launchpad and others) are added here
 first, then written into chapters.
 

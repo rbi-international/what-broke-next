@@ -3377,6 +3377,88 @@ def vision_timeline():
     save(fig, "vision_timeline.png")
 
 
+def bow_card():
+    H = 640
+    fig, ax = card(H, "Bag of words: one column per word, one row per message",
+                   "Three messages become a table of counts; the order of the words is thrown away")
+    msgs = ["win a free prize now", "are you free now", "call me now"]
+    for i, m in enumerate(msgs):
+        cell(ax, 40, 120 + i * 80, 260, 56, f"\"{m}\"", BLUE, BLUE_F, size=12.5, bold=False)
+    vocab = ["are", "call", "free", "me", "now", "prize", "win", "you"]
+    counts = [[0, 0, 1, 0, 1, 1, 1, 0], [1, 0, 1, 0, 1, 0, 0, 1], [0, 1, 0, 1, 1, 0, 0, 0]]
+    ax.annotate("", xy=(360, 230), xytext=(310, 230),
+                arrowprops=dict(arrowstyle="-|>", color=QUIET, lw=1.8, mutation_scale=16))
+    for j, w in enumerate(vocab):
+        ax.text(400 + j * 82, 108, w, ha="center", fontsize=12, fontweight="bold",
+                color=ORANGE if w in ("free", "now") else INK)
+    for i, row in enumerate(counts):
+        for j, v in enumerate(row):
+            ax.add_patch(plt.Rectangle((362 + j * 82, 120 + i * 80), 76, 56,
+                                       facecolor=GREEN_F if v else "white", edgecolor=RULE))
+            ax.text(400 + j * 82, 148 + i * 80, str(v), ha="center", va="center", fontsize=14,
+                    color=GREEN if v else QUIET, fontweight="bold" if v else "normal")
+    ax.text(40, 400, "\"a\" is dropped: the usual tokeniser keeps words of two or more letters or digits, in lower case.",
+            fontsize=12.3, color=INK)
+    ax.text(40, 428, "\"now\" is in every message, so it says nothing about which message is spam. TF-IDF turns it down.",
+            fontsize=12.3, color=INK)
+    scribble(ax, 640, 490, "\"now free\" = \"free now\"", size=15, rotation=-2)
+    formula(fig, ax, 600, [("x[d, w] = ", INK), ("count of word w", GREEN), (" in ", INK), ("message d", BLUE)], size=15)
+    save(fig, "bow_card.png")
+
+
+def tfidf_card():
+    H = 640
+    fig, ax = card(H, "TF-IDF: count a word, then divide out how common it is",
+                   "The same three messages; N = 3 messages in all")
+    rows = [("word", "in how many\nmessages (df)", "idf = ln((1 + N)/(1 + df)) + 1", "in \"are you free now\""),
+            ("now", "3", "ln(4/4) + 1 = 1.000", "0.345"), ("free", "2", "ln(4/3) + 1 = 1.288", "0.445"),
+            ("are, you", "1", "ln(4/2) + 1 = 1.693", "0.584 each")]
+    xs = [110, 300, 580, 900]
+    cell(ax, 40, 100, 1020, 330, "", QUIET, "#fafafa")
+    for i, r in enumerate(rows):
+        for x, v in zip(xs, r):
+            ax.text(x, 150 + i * 80, v, ha="center", va="center", fontsize=12.5 if i else 11.5,
+                    fontweight="bold" if i == 0 else "normal",
+                    color=(PEN if (i and x == 900 and r[0] == "now") else GREEN if (i and x == 900) else INK))
+    ax.text(40, 470, "Rare words get high weights, words in every message get the lowest. Each row is then scaled to",
+            fontsize=12.3, color=INK)
+    ax.text(40, 496, "length 1: 1.693, 1.693, 1.288 and 1 become 0.584, 0.584, 0.445 and 0.345.", fontsize=12.3,
+            color=INK)
+    scribble(ax, 700, 548, "common = uninformative", size=15, rotation=-2)
+    formula(fig, ax, 610, [("tfidf = ", INK), ("count", GREEN), (" x ", INK), ("idf", ORANGE),
+                           (", then divide by the row's length", INK)], size=14)
+    save(fig, "tfidf_card.png")
+
+
+def nlp_timeline():
+    H = 720
+    fig, ax = card(H, "From counting words to meaning in numbers", "How text became something a model can multiply")
+    events = [
+        (1958, "Hans Peter\nLuhn", "IBM", "Word counts pick\nthe key sentences\nof an article", BLUE, BLUE_F),
+        (1972, "Karen\nSpärck Jones", "Cambridge", "Inverse document\nfrequency: rare\nwords matter more", GREEN,
+         GREEN_F),
+        (1975, "Gerard Salton\net al.", "Cornell", "Documents as\nvectors; search\nby cosine", ORANGE, ORANGE_F),
+        (1998, "Sahami\net al.", "Stanford and\nMicrosoft", "Naive Bayes\nfilters junk\ne-mail", PEN, "#fde8ec"),
+        (2002, "Paul\nGraham", "essay", "\"A Plan for Spam\"\nmakes Bayesian\nfilters popular", PURPLE, PURPLE_F),
+        (2013, "Tomas Mikolov\net al.", "Google", "word2vec: words\nas dense vectors\nof meaning", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 272, who, ha="center", va="center", fontsize=11, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 345, field, ha="center", va="center", fontsize=10.5, color=col, fontweight="bold", style="italic")
+        ax.text(cx, 450, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "For forty years, a document was a bag of counted words. Chapter VI.2 gives each word a vector",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "that knows \"great\" and \"excellent\" are close.", fontsize=12.5, color=INK)
+    scribble(ax, 640, 670, "count first, mean later", size=15, rotation=-2)
+    save(fig, "nlp_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -3478,3 +3560,6 @@ if __name__ == "__main__":
     conv_card()
     shift_card()
     vision_timeline()
+    bow_card()
+    tfidf_card()
+    nlp_timeline()
