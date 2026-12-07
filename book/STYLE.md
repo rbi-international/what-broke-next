@@ -50,6 +50,17 @@ section with a timeline card and a small code demo of the problem that was stuck
 source before it goes in.
 
 
+## Stories, names and examples: a new cast every chapter
+
+Every chapter has its **own** setting and cast; no character carries over from one chapter to the next, so no two
+stories feel the same. Characters get **pun names** tied to the chapter's idea (Percy Ptron the perceptron intern,
+Inspector Kernel, Professor Perplexity, Greedy Gary who always takes the top choice). The setting changes too: a
+hackathon committee, a post office, a school drama club, a college fest hotline. The pun should help the reader
+remember the idea, never replace an explanation. The worked examples and the main dataset should differ from chapter
+to chapter as well. The one exception is Part II, which follows the placement dataset on purpose; its chapters vary
+the characters and situations and may add a second, lighter dataset for examples and exercises. Older chapters
+written with the recurring cast (Kabir, Ananya, Mrs. Kaur) are being refreshed to this rule.
+
 ## Statistics check box
 
 `> 📏 **Statistics check:**` follows any comparison of models or groups in Part II onward: give the 95% interval, use a paired test when the same examples are scored twice, and point to Chapter I.9.

@@ -3202,7 +3202,7 @@ def lm_timeline():
 def neuron_card():
     H = 640
     fig, ax = card(H, "An artificial neuron: weigh the evidence, then decide",
-                   "Mrs. Kaur's shortlist rule, written as one neuron")
+                   "Professor Weights's hackathon seat rule, written as one neuron")
     ins = [("CGPA", "8.2", "x 2.0"), ("aptitude", "0.7", "x 3.0"), ("backlogs", "1", "x -1.5")]
     for i, (name, v, w) in enumerate(ins):
         y = 150 + i * 120
@@ -3219,7 +3219,7 @@ def neuron_card():
     cell(ax, 762, 290, 150, 80, "step:\n2.0 > 0", GREEN, GREEN_F, size=13)
     ax.annotate("", xy=(960, 330), xytext=(914, 330),
                 arrowprops=dict(arrowstyle="-|>", color=QUIET, lw=1.8, mutation_scale=16))
-    ax.text(968, 330, "1\nshortlist", fontsize=14, color=GREEN, fontweight="bold", va="center")
+    ax.text(968, 330, "1\nseat", fontsize=14, color=GREEN, fontweight="bold", va="center")
     ax.text(40, 530, "Inputs times weights, plus a bias, then a yes or no. The perceptron learns the weights from mistakes.",
             fontsize=12.3, color=INK)
     scribble(ax, 640, 460, "the bias is the bar to clear", size=15, rotation=-2)
