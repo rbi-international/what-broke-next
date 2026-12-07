@@ -69,3 +69,9 @@ technical term and tool with its home chapter, and `tools/check_first_use.py` (r
 
 Add a new term to the glossary in the chapter that teaches it.
 
+
+## Credits and thanks
+
+Chapters and code never thank anyone. Teachers, courses and data providers are thanked only in the README's
+Acknowledgements and the book's Acknowledgements page (`book/frontmatter/04_acknowledgements.md`). Inside chapters,
+sources appear only as citations: papers in the paper corner and references, datasets with their licence.
