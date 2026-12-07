@@ -2289,7 +2289,7 @@ def confusion_card():
     ax.text(680, 330, "Accuracy = 902 / 1200 = 0.75", fontsize=13.5, family="monospace", color=INK, fontweight="bold")
     ax.text(680, 358, "treats both mistakes as equally bad", fontsize=11.5, color=QUIET)
     cell(ax, 670, 400, 380, 90, "", PURPLE, PURPLE_F)
-    ax.text(690, 435, "Mrs. Kaur cares most about the", fontsize=12.8, color=INK)
+    ax.text(690, 435, "Mrs. F. One cares most about the", fontsize=12.8, color=INK)
     ax.text(690, 462, "148 missed students: recall.", fontsize=12.8, color=PURPLE, fontweight="bold")
     formula(fig, ax, 600, [("precision = TP / (TP + FP)", BLUE), ("      ", INK), ("recall = TP / (TP + FN)", PEN)], size=14)
     scribble(ax, 760, 540, "which mistake hurts more?", size=15, rotation=-2)
@@ -2363,7 +2363,7 @@ def metrics_timeline():
 def tree_rule_card():
     H = 660
     fig, ax = card(H, "A tree asks one question at a time",
-                   "Mrs. Kaur's rule as a tree (left) and as boxes on the CGPA-internships map (right)")
+                   "Mrs. Root's rule as a tree (left) and as boxes on the CGPA-internships map (right)")
     # the tree, drawn by hand
     nodes = {"root": (180, 110, "CGPA > 8 ?"), "intern": (90, 230, "internships >= 2 ?"),
              "cg65": (190, 350, "CGPA > 6.5 ?")}
