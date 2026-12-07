@@ -73,6 +73,18 @@ def make(n=1200, seed=2027):
     for frame in (gaps, complete):
         frame["home_district"] = district
         frame["grade_12"] = grade_12
+
+    # Two columns for Chapter II.13, again from their own generator. github_commits is heavily skewed (most
+    # students commit a little, a few commit a lot), and placed students commit more. applied_at is when the
+    # student submitted the placement form; placed students tended to apply earlier in the window.
+    more = np.random.default_rng(seed + 2)
+    commits = np.round(np.exp(more.normal(3.0 + 0.7 * placed, 1.2, n))).astype(int)
+    start = np.datetime64("2026-07-01T09:00")
+    days = np.clip(more.gamma(2.0, 6.0 - 2.0 * placed, n), 0, 44)
+    applied = start + (days * 24 * 60).astype("timedelta64[m]") + more.integers(0, 14 * 60, n).astype("timedelta64[m]")
+    for frame in (gaps, complete):
+        frame["github_commits"] = commits
+        frame["applied_at"] = pd.to_datetime(applied).strftime("%Y-%m-%d %H:%M")
     return gaps, complete
 
 

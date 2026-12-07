@@ -173,4 +173,14 @@ References are listed in the order in which they first appear in this volume.
 171. X. Huang, A. Khetan, M. Cvitkovic and Z. Karnin. TabTransformer: tabular data modeling using contextual embeddings. 2020. arXiv:2012.06678
 172. R. Sennrich, B. Haddow and A. Birch. Neural machine translation of rare words with subword units. *ACL*, 2016. arXiv:1508.07909
 173. A. Niculescu-Mizil et al. Winning the KDD Cup Orange challenge with ensemble selection. *JMLR Workshop and Conference Proceedings*, 7:23 to 34, 2009.
+174. G. E. P. Box and D. R. Cox. An analysis of transformations. *Journal of the Royal Statistical Society, Series B*, 26(2):211 to 252, 1964.
+175. I.-K. Yeo and R. A. Johnson. A new family of power transformations to improve normality or symmetry. *Biometrika*, 87(4):954 to 959, 2000.
+176. J. W. Tukey. *Exploratory Data Analysis*. Reading, MA: Addison-Wesley, 1977.
+177. M. B. Wilk and R. Gnanadesikan. Probability plotting methods for the analysis of data. *Biometrika*, 55(1):1 to 17, 1968.
+178. D. McAlister. The law of the geometric mean. *Proceedings of the Royal Society of London*, 29:367 to 376, 1879.
+179. C. F. Richter. An instrumental earthquake magnitude scale. *Bulletin of the Seismological Society of America*, 25(1):1 to 32, 1935.
+180. S. Ioffe and C. Szegedy. Batch normalization: accelerating deep network training by reducing internal covariate shift. *ICML*, 2015. arXiv:1502.03167
+181. J. L. Ba, J. R. Kiros and G. E. Hinton. Layer normalization. 2016. arXiv:1607.06450
+182. S. Santurkar, D. Tsipras, A. Ilyas and A. Madry. How does batch normalization help optimization? *NeurIPS*, 2018. arXiv:1805.11604
+183. Y. Gorishniy, I. Rubachev and A. Babenko. On embeddings for numerical features in tabular deep learning. *NeurIPS*, 2022. arXiv:2203.05556
 

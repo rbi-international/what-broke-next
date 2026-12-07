@@ -3003,6 +3003,116 @@ def encoding_timeline():
     save(fig, "encoding_timeline.png")
 
 
+def scalers_card():
+    H = 660
+    fig, ax = card(H, "Three ways to put a column on a common scale",
+                   "Five students' GitHub commits, one of them a heavy committer")
+    vals = np.array([10.0, 20.0, 30.0, 40.0, 400.0])
+    z = (vals - vals.mean()) / vals.std()
+    mm = (vals - vals.min()) / (vals.max() - vals.min())
+    q1, med, q3 = np.percentile(vals, [25, 50, 75])
+    rb = (vals - med) / (q3 - q1)
+    rows = [("raw commits", vals, INK, "%.0f"), ("standardise: (x - mean) / sd", z, BLUE, "%.2f"),
+            ("min-max: (x - min) / (max - min)", mm, ORANGE, "%.2f"), ("robust: (x - median) / IQR", rb, GREEN, "%.2f")]
+    for i, (name, v, col, f) in enumerate(rows):
+        yy = 140 + i * 95
+        ax.text(40, yy, name, fontsize=13, fontweight="bold", color=col)
+        for j, x in enumerate(v):
+            ax.text(560 + j * 105, yy, f % x, ha="center", fontsize=13.5, color=PEN if j == 4 else col, family="monospace")
+    ax.text(40, 520, "Min-max squeezes the four ordinary students into 0 to 0.08 because one value sets the maximum.",
+            fontsize=12.3, color=INK)
+    ax.text(40, 546, "Standardising also lets the outlier set the scale. The robust scaler uses the median and IQR, which one",
+            fontsize=12.3, color=INK)
+    ax.text(40, 572, "extreme value cannot move: the ordinary students stay spread out from -1 to 0.5.", fontsize=12.3, color=INK)
+    formula(fig, ax, 640, [("mean 100, sd 150.3", BLUE), ("    min 10, max 400", ORANGE), ("    median 30, IQR 40 - 20 = 20", GREEN)], size=14)
+    save(fig, "scalers_card.png")
+
+
+def skew_card():
+    H = 660
+    fig, ax = card(H, "A log turns a long tail into a hill",
+                   "GitHub commits of 1,200 students: most commit a little, a few commit a lot")
+    rng = np.random.default_rng(7)
+    c = np.round(np.exp(rng.normal(3.3, 1.2, 1200))) + 1
+    a = inset(fig, H, 60, 110, 440, 360)
+    a.hist(c, bins=60, color=ORANGE, alpha=0.85)
+    a.set_title("raw: a long right tail", fontsize=12.5, color=INK)
+    a.set_xlabel("commits")
+    b = inset(fig, H, 600, 110, 440, 360)
+    b.hist(np.log(c), bins=40, color=GREEN, alpha=0.85)
+    b.set_title("log(commits): nearly symmetric", fontsize=12.5, color=INK)
+    b.set_xlabel("log(commits)")
+    ax.annotate("", xy=(590, 290), xytext=(515, 290), arrowprops=dict(arrowstyle="-|>", color=QUIET, lw=2))
+    ax.text(40, 525, "On the log scale, 10 to 100 commits is the same step as 100 to 1,000: a ratio becomes a difference.",
+            fontsize=12.3, color=INK)
+    ax.text(40, 551, "Box-Cox searches the whole ladder of powers for the best one; here it lands almost exactly on the log.",
+            fontsize=12.3, color=INK)
+    formula(fig, ax, 635, [("Box-Cox: ", INK), ("(x^lambda - 1) / lambda", BLUE), ("   ->   ", QUIET), ("log x", GREEN),
+                           ("  as lambda -> 0", QUIET)], size=14)
+    save(fig, "skew_card.png")
+
+
+def cyclic_card():
+    H = 640
+    fig, ax = card(H, "Hours go round: put them on a circle",
+                   "As a plain number, 23:00 and 00:00 are 23 apart; on the circle they are neighbours")
+    a = inset(fig, H, 60, 110, 380, 380)
+    t = np.linspace(0, 2 * np.pi, 200)
+    a.plot(np.cos(t), np.sin(t), color=RULE, lw=2)
+    for h in range(24):
+        ang = 2 * np.pi * h / 24
+        a.scatter([np.sin(ang)], [np.cos(ang)], s=30, color=QUIET)
+        if h % 3 == 0:
+            a.text(1.18 * np.sin(ang), 1.18 * np.cos(ang), str(h), ha="center", va="center", fontsize=10, color=INK)
+    for h, col in [(23, PEN), (0, PEN), (12, BLUE)]:
+        ang = 2 * np.pi * h / 24
+        a.scatter([np.sin(ang)], [np.cos(ang)], s=120, color=col, zorder=3)
+    a.set_aspect("equal")
+    a.set_xlim(-1.4, 1.4)
+    a.set_ylim(-1.4, 1.4)
+    a.set_xticks([])
+    a.set_yticks([])
+    a.set_title("(sin, cos) of 2 pi h / 24", fontsize=12, color=INK)
+    rows = [("pair", "as a number", "on the circle"), ("23:00 and 00:00", "23", "0.26"), ("00:00 and 01:00", "1", "0.26"),
+            ("00:00 and 12:00", "12", "2.00")]
+    for i, r in enumerate(rows):
+        for j, v in enumerate(r):
+            ax.text([500, 760, 930][j], 170 + i * 55, v, fontsize=13, fontweight="bold" if i == 0 else "normal",
+                    color=PEN if (i == 1 and j == 1) else INK, family="monospace" if i else None)
+    ax.text(520, 430, "Same for days of the week (7) and months (12).", fontsize=12.3, color=INK)
+    formula(fig, ax, 615, [("x = ", INK), ("sin(2 pi h / 24)", BLUE), ("   y = ", INK), ("cos(2 pi h / 24)", GREEN),
+                           ("   distance = 2 sin(pi |h1 - h2| / 24)", QUIET)], size=14)
+    save(fig, "cyclic_card.png")
+
+
+def transform_timeline():
+    H = 720
+    fig, ax = card(H, "From log tables to learned normalisation", "How data scientists learned to change the shape of a column")
+    events = [
+        (1879, "Donald\nMcAlister", "statistics", "The log-normal\nlaw, at Galton's\nsuggestion", ORANGE, ORANGE_F),
+        (1935, "Charles\nRichter", "seismology", "A log scale for\nearthquakes", BLUE, BLUE_F),
+        (1964, "George Box\nand David Cox", "statistics", "Choose the power\nlambda by\nlikelihood", GREEN, GREEN_F),
+        (1968, "Wilk and\nGnanadesikan", "Bell Labs", "Q-Q plots:\ncompare quantiles\nby eye", PEN, "#fde8ec"),
+        (1977, "John\nTukey", "statistics", "The ladder of\npowers in\nExploratory Data Analysis", PURPLE, PURPLE_F),
+        (2000, "In-Kwon Yeo and\nRichard Johnson", "statistics", "Power transforms\nthat allow zero\nand negatives", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 272, who, ha="center", va="center", fontsize=11.5, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 340, field, ha="center", va="center", fontsize=10.5, color=col, fontweight="bold", style="italic")
+        ax.text(cx, 450, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "Deep networks took the idea inside the model: batch and layer normalisation rescale every layer's",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "numbers during training, the same standardising this chapter does once, before training.", fontsize=12.5, color=INK)
+    scribble(ax, 640, 670, "same data, kinder shape", size=15, rotation=-2)
+    save(fig, "transform_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -3091,3 +3201,7 @@ if __name__ == "__main__":
     encodings_card()
     dummy_trap_card()
     encoding_timeline()
+    scalers_card()
+    skew_card()
+    cyclic_card()
+    transform_timeline()

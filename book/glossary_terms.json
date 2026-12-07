@@ -635,5 +635,33 @@
   "II.12",
   "each label replaced by the smoothed average target of its rows",
   true
+ ],
+ [
+  "Box-Cox and Yeo-Johnson",
+  "Box-Cox|Yeo-Johnson|PowerTransformer",
+  "II.13",
+  "power transforms whose strength is chosen from the data",
+  true
+ ],
+ [
+  "Q-Q plot",
+  "Q-Q plot|probplot",
+  "II.13",
+  "sorted values plotted against the quantiles of a reference distribution",
+  true
+ ],
+ [
+  "robust scaler",
+  "RobustScaler|robust scal",
+  "II.13",
+  "scaling by the median and the interquartile range",
+  true
+ ],
+ [
+  "condition number",
+  "condition number",
+  "II.13",
+  "how stretched a loss bowl is: largest over smallest curvature",
+  false
  ]
 ]

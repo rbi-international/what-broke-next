@@ -68,3 +68,7 @@ Two more columns, added for Chapter II.12 and drawn from a separate random gener
 `home_district` (60 invented districts, a few large and many with two or three students, some sending more placed students
 than others) and `grade_12` (the Class XII grade, A to D, which follows CGPA). Neither has gaps.
 
+Two more columns for Chapter II.13, from a third separate generator: `github_commits` (heavily right-skewed, from 1
+to over 2,600; placed students commit more) and `applied_at` (when the student submitted the placement form, between
+1 July and mid-August 2026; placed students tended to apply earlier).
+
