@@ -768,5 +768,33 @@
   "X.1",
   "a model of P(x) that can score and sample new data",
   false
+ ],
+ [
+  "attention",
+  "self-attention|scaled_dot_product_attention|multi-head attention|attention weights",
+  "IV.7",
+  "each token takes a softmax-weighted average of all tokens' values, weighted by query-key match",
+  false
+ ],
+ [
+  "vision transformer",
+  "vision transformer|\\bViT\\b",
+  "IV.7",
+  "a transformer applied to a sequence of image patches",
+  false
+ ],
+ [
+  "residual connection",
+  "residual connection|skip connection",
+  "IV.7",
+  "adding a block's input to its output, so information and gradients pass straight through",
+  false
+ ],
+ [
+  "layer normalisation",
+  "layer normali[sz]ation|LayerNorm",
+  "II.13",
+  "rescaling each token to mean 0 and variance 1, then a learned scale and shift",
+  false
  ]
 ]

@@ -67,7 +67,7 @@ Status: ✅ available, ✍️ being written, ⬜ planned.
 | IV.4 | Transfer learning | pretrained backbones, fine-tuning, feature extraction, torchvision and timm | ⬜ |
 | IV.5 | Detection and segmentation | IoU, anchors, YOLO, Faster R-CNN, U-Net, SAM | ⬜ |
 | IV.6 | Autoencoders and representation learning | autoencoders (undercomplete, denoising, sparse), latent spaces, anomaly detection, contrastive self-supervision (SimCLR, DINO) | ⬜ |
-| IV.7 | Vision transformers | patches as tokens, attention for images, ViT from scratch, DeiT, Swin, CLIP preview | ✍️ |
+| IV.7 | [Vision transformers](../part04-deep-vision/07_vision_transformers.ipynb) | patches as tokens, attention for images, ViT from scratch, DeiT, Swin, CLIP preview | ✅ |
 | IV.8 | Graph neural networks | graphs as data, message passing, GCN, GraphSAGE, GAT, node and graph classification, PyTorch Geometric | ⬜ |
 | IV.9 | Seeing inside the network | saliency, CAM and Grad-CAM, feature visualisation, style transfer, adversarial examples | ⬜ |
 

@@ -229,3 +229,13 @@ References are listed in the order in which they first appear in this volume.
 226. N. Carlini, J. Hayes, M. Nasr et al. Extracting training data from diffusion models. *USENIX Security*, 2023. arXiv:2301.13188
 227. I. Shumailov, Z. Shumaylov, Y. Zhao et al. AI models collapse when trained on recursively generated data. *Nature*, 631:755 to 759, 2024.
 228. Y. Lipman, R. T. Q. Chen, H. Ben-Hamu, M. Nickel and M. Le. Flow matching for generative modeling. *ICLR*, 2023. arXiv:2210.02747
+229. J. Jongejan, H. Rowley, T. Kawashima, J. Kim and N. Fox-Gieg. The Quick, Draw! dataset. Google Creative Lab, 2016. github.com/googlecreativelab/quickdraw-dataset (CC BY 4.0)
+230. D. Bahdanau, K. Cho and Y. Bengio. Neural machine translation by jointly learning to align and translate. *ICLR*, 2015. arXiv:1409.0473
+231. A. Vaswani, N. Shazeer, N. Parmar et al. Attention is all you need. *NeurIPS*, 2017. arXiv:1706.03762
+232. A. Dosovitskiy, L. Beyer, A. Kolesnikov et al. An image is worth 16x16 words: transformers for image recognition at scale. *ICLR*, 2021. arXiv:2010.11929
+233. H. Touvron, M. Cord, M. Douze et al. Training data-efficient image transformers and distillation through attention. *ICML*, 2021. arXiv:2012.12877
+234. A. Radford, J. W. Kim, C. Hallacy et al. Learning transferable visual models from natural language supervision. *ICML*, 2021. arXiv:2103.00020
+235. M. Oquab, T. Darcet, T. Moutakanni et al. DINOv2: learning robust visual features without supervision. 2023. arXiv:2304.07193
+236. A. Kirillov, E. Mintun, N. Ravi et al. Segment anything. *ICCV*, 2023. arXiv:2304.02643
+237. T. Darcet, M. Oquab, J. Mairal and P. Bojanowski. Vision transformers need registers. *ICLR*, 2024. arXiv:2309.16588
+238. K. He, X. Chen, S. Xie, Y. Li, P. Dollár and R. Girshick. Masked autoencoders are scalable vision learners. *CVPR*, 2022. arXiv:2111.06377

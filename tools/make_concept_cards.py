@@ -3550,6 +3550,100 @@ def genai_timeline():
     save(fig, "genai_timeline.png")
 
 
+def patch_card():
+    H = 640
+    Z = np.load(ROOT / "part04-deep-vision" / "data" / "doodles.npz")
+    img = Z["images"][Z["labels"] == 0][3] / 255
+    fig, ax = card(H, "A vision transformer reads an image as a sentence of patches",
+                   "A 28 x 28 doodle of a cat becomes 16 patches of 7 x 7 pixels, plus one summary token")
+    a = inset(fig, H, 40, 110, 260, 260)
+    a.imshow(img, cmap="gray")
+    for k in range(1, 4):
+        a.axhline(k * 7 - 0.5, color=ORANGE, lw=2)
+        a.axvline(k * 7 - 0.5, color=ORANGE, lw=2)
+    a.set_xticks([])
+    a.set_yticks([])
+    ax.annotate("", xy=(360, 240), xytext=(310, 240),
+                arrowprops=dict(arrowstyle="-|>", color=QUIET, lw=1.8, mutation_scale=16))
+    for i in range(16):
+        r, c = divmod(i, 4)
+        b = inset(fig, H, 375 + i * 42, 205, 36, 36)
+        b.imshow(img[r * 7:(r + 1) * 7, c * 7:(c + 1) * 7], cmap="gray", vmin=0, vmax=1)
+        b.set_xticks([])
+        b.set_yticks([])
+        for sp in b.spines.values():
+            sp.set_color(ORANGE)
+    ax.text(375, 190, "16 patches in reading order, each flattened to 49 numbers", fontsize=11.5, color=QUIET)
+    cell(ax, 375, 270, 130, 50, "[CLS]", PURPLE, PURPLE_F, size=13)
+    ax.text(520, 300, "+ 16 patch tokens: each patch x a matrix = a 64-number token", fontsize=11.5, color=INK)
+    ax.text(375, 352, "+ a learned position vector for each of the 17 slots, so order is not lost", fontsize=11.5,
+            color=INK)
+    ax.text(40, 440, "Then every token looks at every other token (attention), layer after layer. The [CLS] token gathers",
+            fontsize=12.3, color=INK)
+    ax.text(40, 466, "a summary of the whole image, and a final linear layer turns it into class scores.", fontsize=12.3,
+            color=INK)
+    scribble(ax, 640, 520, "an image is worth 16 words", size=15, rotation=-2)
+    formula(fig, ax, 610, [("z0 = [", INK), ("x_cls", PURPLE), ("; ", INK), ("x_1 E", ORANGE), ("; ... ; ", INK),
+                           ("x_16 E", ORANGE), ("] + ", INK), ("E_pos", BLUE)], size=15)
+    save(fig, "patch_card.png")
+
+
+def attention_card():
+    H = 660
+    fig, ax = card(H, "Attention: each token takes a weighted average of the others",
+                   "Three tokens (1, 0), (0, 1) and (1, 1); here query = key = value = the token itself")
+    rows = [("token 1 asks", "score = q . k / sqrt(2)", "softmax weight", "times value"),
+            ("token 1 (1, 0)", "1 / 1.414 = 0.707", "0.401", "(0.401, 0)"),
+            ("token 2 (0, 1)", "0 / 1.414 = 0", "0.198", "(0, 0.198)"),
+            ("token 3 (1, 1)", "1 / 1.414 = 0.707", "0.401", "(0.401, 0.401)")]
+    xs = [140, 410, 660, 900]
+    cell(ax, 40, 100, 1020, 330, "", QUIET, "#fafafa")
+    for i, r in enumerate(rows):
+        for x, v in zip(xs, r):
+            ax.text(x, 150 + i * 75, v, ha="center", va="center", fontsize=12.5 if i else 12,
+                    fontweight="bold" if i == 0 else "normal", color=BLUE if (i and x == 660) else INK)
+    ax.text(40, 470, "Token 1's new value is the sum of the last column: (0.802, 0.599). It mixes in the tokens that",
+            fontsize=12.3, color=INK)
+    ax.text(40, 496, "resemble it most. In a real model, queries, keys and values are three different learned projections.",
+            fontsize=12.3, color=INK)
+    scribble(ax, 660, 548, "look everywhere, weigh by match", size=15, rotation=-2)
+    formula(fig, ax, 630, [("Attention(Q, K, V) = softmax(", INK), ("Q", BLUE), (" ", INK), ("K", ORANGE),
+                           ("^T / sqrt(d)) ", INK), ("V", GREEN)], size=15)
+    save(fig, "attention_card.png")
+
+
+def vit_timeline():
+    H = 720
+    fig, ax = card(H, "How attention learned to see", "From translating sentences to reading images")
+    events = [
+        (2014, "Bahdanau, Cho\nand Bengio", "Montreal", "Attention lets a\ntranslator look\nback at the input",
+         BLUE, BLUE_F),
+        (2017, "Vaswani\net al.", "Google", "The transformer:\nattention is\nall you need", GREEN, GREEN_F),
+        (2020, "Dosovitskiy\net al.", "Google", "ViT: 16 x 16\npatches as words;\nneeds huge data", ORANGE,
+         ORANGE_F),
+        (2021, "Touvron\net al.", "Facebook AI", "DeiT: ViTs trained\non ImageNet alone\nwith strong tricks", PEN,
+         "#fde8ec"),
+        (2021, "Radford\net al.", "OpenAI", "CLIP: images and\ntext in one\nspace", PURPLE, PURPLE_F),
+        (2023, "Oquab et al.;\nKirillov et al.", "Meta", "DINOv2 and SAM:\nViT backbones\nfor everything", INK,
+         GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 272, who, ha="center", va="center", fontsize=11, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 340, field, ha="center", va="center", fontsize=10.5, color=col, fontweight="bold", style="italic")
+        ax.text(cx, 450, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "Convolutions build in \"look locally, everywhere\". A transformer must learn it from data, which",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "is why it loses on small datasets and wins on huge ones.", fontsize=12.5, color=INK)
+    scribble(ax, 640, 670, "less built in, more learned", size=15, rotation=-2)
+    save(fig, "vit_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -3657,3 +3751,6 @@ if __name__ == "__main__":
     generative_card()
     em_card()
     genai_timeline()
+    patch_card()
+    attention_card()
+    vit_timeline()
