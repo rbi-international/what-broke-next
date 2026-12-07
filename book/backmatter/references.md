@@ -194,3 +194,12 @@ References are listed in the order in which they first appear in this volume.
 191. J. Liu, S. Min, L. Zettlemoyer, Y. Choi and H. Hajishirzi. Infini-gram: scaling unbounded n-gram language models to a trillion tokens. 2024. arXiv:2401.17377
 192. G. Delétang et al. Language modeling is compression. *ICLR*, 2024. arXiv:2309.10668
 193. F. Gloeckle, B. Y. Idrissi, B. Rozière, D. Lopez-Paz and G. Synnaeve. Better and faster large language models via multi-token prediction. *ICML*, 2024. arXiv:2404.19737
+194. W. S. McCulloch and W. Pitts. A logical calculus of the ideas immanent in nervous activity. *Bulletin of Mathematical Biophysics*, 5:115 to 133, 1943.
+195. F. Rosenblatt. The perceptron: a probabilistic model for information storage and organization in the brain. *Psychological Review*, 65(6):386 to 408, 1958.
+196. A. B. J. Novikoff. On convergence proofs on perceptrons. *Symposium on the Mathematical Theory of Automata*, 12:615 to 622, 1962.
+197. B. Widrow and M. E. Hoff. Adaptive switching circuits. *IRE WESCON Convention Record*, 4:96 to 104, 1960.
+198. A. Krizhevsky, I. Sutskever and G. E. Hinton. ImageNet classification with deep convolutional neural networks. *NeurIPS*, 2012.
+199. M. Collins. Discriminative training methods for hidden Markov models: theory and experiments with perceptron algorithms. *EMNLP*, 2002.
+200. A. Gidon, T. A. Zolnik, P. Fidzinski et al. Dendritic action potentials and computation in human layer 2/3 cortical neurons. *Science*, 367(6473):83 to 87, 2020.
+201. Z. Liu, Y. Wang, S. Vaidya et al. KAN: Kolmogorov-Arnold networks. 2024. arXiv:2404.19756
+202. G. E. Hinton. The forward-forward algorithm: some preliminary investigations. 2022. arXiv:2212.13345

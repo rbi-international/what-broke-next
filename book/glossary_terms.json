@@ -684,5 +684,19 @@
   "IX.1",
   "adding k imaginary sightings of every pair so no probability is zero",
   false
+ ],
+ [
+  "perceptron",
+  "perceptron",
+  "III.1",
+  "a single neuron trained by Rosenblatt's rule: on a mistake, add the label times the input",
+  false
+ ],
+ [
+  "PyTorch",
+  "PyTorch|import torch",
+  "III.1",
+  "the Python library most deep learning is written in",
+  true
  ]
 ]

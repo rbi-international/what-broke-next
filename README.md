@@ -110,7 +110,7 @@ available now.
 | 1. Foundations | 0 | [Before We Begin: Python, environments, Git, GitHub and VS Code](part00-workbench/) | **Available** |
 | 1. Foundations | I | [The Language of Learning: maths and statistics for AI](part01-maths/) | **Available** |
 | 1. Foundations | II | [Pattern Classification and Classical Machine Learning](part02-classical-ml/) | **In progress**: II.0 to II.13 available |
-| 2. Neurons | III | The Artificial Neuron and Neural Networks | Planned |
+| 2. Neurons | III | [The Artificial Neuron and Neural Networks](part03-neural-networks/) | **Started**: III.1 available |
 | 2. Neurons | IV | Deep Learning: vision, depth and representation | Planned |
 | 2. Neurons | V | Reinforcement Learning | Planned |
 | 3. Language | VI | Classic NLP | Planned |

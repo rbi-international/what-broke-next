@@ -55,11 +55,35 @@ PARTS = [
         "dir": ROOT / "part02-classical-ml",
     },
     {
+        "key": "III", "title": "The Artificial Neuron and Neural Networks", "volume": 2,
+        "sub": "From one neuron to deep networks (chapters released so far)",
+        "problem": "Every model so far needs a human to choose its features, and a single line cannot even learn XOR.",
+        "dir": ROOT / "part03-neural-networks",
+    },
+    {
+        "key": "IV", "title": "Deep Learning: Vision, Depth and Representation", "volume": 2,
+        "sub": "Teaching machines to see, from filters to vision transformers (chapters released so far)",
+        "problem": "A model that reads pixels one by one fails as soon as the picture moves by one pixel.",
+        "dir": ROOT / "part04-deep-vision",
+    },
+    {
+        "key": "VI", "title": "Classic NLP", "volume": 3,
+        "sub": "Turning text into numbers (chapters released so far)",
+        "problem": "A model can only multiply numbers, and a sentence is not a number.",
+        "dir": ROOT / "part06-classic-nlp",
+    },
+    {
         "key": "IX", "title": "Large Language Models", "volume": 3,
         "sub": "From predicting the next word to assistants (chapters released so far)",
         "problem": "A model that can only count words cannot continue a sentence, and a model trained for one task "
                    "has to be rebuilt for every other.",
         "dir": ROOT / "part09-llms",
+    },
+    {
+        "key": "X", "title": "Generative AI beyond Text", "volume": 3,
+        "sub": "Learning the data well enough to make new examples (chapters released so far)",
+        "problem": "A classifier can say that a picture is a 3, but it cannot draw one.",
+        "dir": ROOT / "part10-generative-ai",
     },
 ]
 

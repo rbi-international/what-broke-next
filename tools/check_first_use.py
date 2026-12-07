@@ -19,7 +19,15 @@ TERMS = json.loads((ROOT / "book" / "glossary_terms.json").read_text(encoding="u
 
 NUMERALS = "I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI".split()
 ROMAN = {r: i + 1 for i, r in enumerate(NUMERALS)}
-PARTS = [("part01-maths", "I"), ("part02-classical-ml", "II"), ("part09-llms", "IX")]
+PARTS = [
+    ("part01-maths", "I"),
+    ("part02-classical-ml", "II"),
+    ("part03-neural-networks", "III"),
+    ("part04-deep-vision", "IV"),
+    ("part06-classic-nlp", "VI"),
+    ("part09-llms", "IX"),
+    ("part10-generative-ai", "X"),
+]
 
 
 def chapters():

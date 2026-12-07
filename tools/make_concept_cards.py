@@ -3199,6 +3199,94 @@ def lm_timeline():
     save(fig, "lm_timeline.png")
 
 
+def neuron_card():
+    H = 640
+    fig, ax = card(H, "An artificial neuron: weigh the evidence, then decide",
+                   "Mrs. Kaur's shortlist rule, written as one neuron")
+    ins = [("CGPA", "8.2", "x 2.0"), ("aptitude", "0.7", "x 3.0"), ("backlogs", "1", "x -1.5")]
+    for i, (name, v, w) in enumerate(ins):
+        y = 150 + i * 120
+        cell(ax, 40, y, 190, 70, f"{name} = {v}", BLUE, BLUE_F, size=14)
+        ax.annotate("", xy=(520, 330), xytext=(232, y + 35),
+                    arrowprops=dict(arrowstyle="-|>", color=QUIET, lw=1.6, mutation_scale=14))
+        ax.text(330, y + 30 + (330 - y - 35) * 0.35, w, fontsize=13, color=ORANGE, fontweight="bold")
+    ax.add_patch(plt.Circle((590, 330), 72, facecolor=PURPLE_F, edgecolor=PURPLE, lw=2.2))
+    ax.text(590, 312, "sum + bias", ha="center", fontsize=13, fontweight="bold", color=PURPLE)
+    ax.text(590, 345, "16.4 + 2.1 - 1.5", ha="center", fontsize=10.5, color=INK)
+    ax.text(590, 368, "- 15 = 2.0", ha="center", fontsize=10.5, color=INK)
+    ax.annotate("", xy=(760, 330), xytext=(664, 330),
+                arrowprops=dict(arrowstyle="-|>", color=QUIET, lw=1.8, mutation_scale=16))
+    cell(ax, 762, 290, 150, 80, "step:\n2.0 > 0", GREEN, GREEN_F, size=13)
+    ax.annotate("", xy=(960, 330), xytext=(914, 330),
+                arrowprops=dict(arrowstyle="-|>", color=QUIET, lw=1.8, mutation_scale=16))
+    ax.text(968, 330, "1\nshortlist", fontsize=14, color=GREEN, fontweight="bold", va="center")
+    ax.text(40, 530, "Inputs times weights, plus a bias, then a yes or no. The perceptron learns the weights from mistakes.",
+            fontsize=12.3, color=INK)
+    scribble(ax, 640, 460, "the bias is the bar to clear", size=15, rotation=-2)
+    formula(fig, ax, 600, [("y = step(", INK), ("w", ORANGE), (" . ", INK), ("x", BLUE), (" + ", INK), ("b", PURPLE),
+                           (")", INK)], size=15)
+    save(fig, "neuron_card.png")
+
+
+def xor_card():
+    H = 640
+    fig, ax = card(H, "One line can do AND and OR, but not XOR",
+                   "Four points, two classes: green = 1, red = 0")
+    cases = [("AND", [0, 0, 0, 1], True), ("OR", [0, 1, 1, 1], True), ("XOR", [0, 1, 1, 0], False)]
+    pts = [(0, 0), (0, 1), (1, 0), (1, 1)]
+    for i, (name, ys, ok) in enumerate(cases):
+        a = inset(fig, H, 60 + i * 350, 110, 280, 280)
+        for (x0, x1), y in zip(pts, ys):
+            a.scatter(x0, x1, s=380, color=GREEN if y else PEN, edgecolor="white", lw=2, zorder=3)
+        xx = np.linspace(-0.5, 1.5, 10)
+        if name == "AND":
+            a.plot(xx, 1.5 - xx, color=PURPLE, lw=2.5)
+        elif name == "OR":
+            a.plot(xx, 0.5 - xx, color=PURPLE, lw=2.5)
+        a.set_xlim(-0.4, 1.4)
+        a.set_ylim(-0.4, 1.4)
+        a.set_xticks([0, 1])
+        a.set_yticks([0, 1])
+        a.set_title(f"{name}: {'one line works' if ok else 'no line works'}", color=GREEN if ok else PEN,
+                    fontsize=13, fontweight="bold")
+        a.set_aspect("equal")
+    ax.text(40, 450, "XOR is 1 when exactly one input is 1. Its two green points sit on one diagonal and its two red points",
+            fontsize=12.3, color=INK)
+    ax.text(40, 476, "on the other, so any straight line leaves a mistake. A hidden layer fixes it: XOR = OR and not AND.",
+            fontsize=12.3, color=INK)
+    scribble(ax, 760, 535, "Minsky and Papert, 1969", size=15, rotation=-2)
+    formula(fig, ax, 610, [("XOR(a, b) = ", INK), ("OR(a, b)", GREEN), (" AND NOT ", INK), ("AND(a, b)", PEN)], size=15)
+    save(fig, "xor_card.png")
+
+
+def neuron_timeline():
+    H = 720
+    fig, ax = card(H, "From a logic neuron to deep learning", "The first winter and the way out")
+    events = [
+        (1943, "McCulloch\nand Pitts", "logic", "A neuron as\na threshold\nunit", BLUE, BLUE_F),
+        (1958, "Frank\nRosenblatt", "Cornell", "The perceptron\nlearns its\nweights", GREEN, GREEN_F),
+        (1960, "Widrow\nand Hoff", "Stanford", "ADALINE: learn\nfrom the error,\nnot the step", ORANGE, ORANGE_F),
+        (1969, "Minsky\nand Papert", "MIT", "Perceptrons:\none layer cannot\ndo XOR", PEN, "#fde8ec"),
+        (1986, "Rumelhart,\nHinton, Williams", "UCSD", "Backpropagation\ntrains hidden\nlayers", PURPLE, PURPLE_F),
+        (2012, "Krizhevsky,\nSutskever, Hinton", "Toronto", "AlexNet: deep\nnetworks on GPUs\nwin ImageNet", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 272, who, ha="center", va="center", fontsize=11, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 340, field, ha="center", va="center", fontsize=10.5, color=col, fontweight="bold", style="italic")
+        ax.text(cx, 450, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "A neuron is old; learning many layers of them is what took decades. Chapter III.2 builds", fontsize=12.5,
+            color=INK)
+    ax.text(40, 616, "backpropagation, the tool that made hidden layers trainable.", fontsize=12.5, color=INK)
+    scribble(ax, 640, 670, "the idea waited for data and GPUs", size=15, rotation=-2)
+    save(fig, "neuron_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -3294,3 +3382,6 @@ if __name__ == "__main__":
     next_token_card()
     bigram_card()
     lm_timeline()
+    neuron_card()
+    xor_card()
+    neuron_timeline()
