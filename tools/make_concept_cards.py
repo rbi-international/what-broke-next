@@ -3831,6 +3831,80 @@ def edges_timeline():
     save(fig, "edges_timeline.png")
 
 
+def unicode_card():
+    H = 640
+    fig, ax = card(H, "Every character is a number, and UTF-8 stores the number in 1 to 4 bytes",
+                   "Four characters from students' messages: an English letter, a French accent, Hindi, and the smiling-with-heart-eyes emoji")
+    rows = [("character", "code point (its number)", "UTF-8 bytes", "bytes"),
+            ("A", "U+0041 = 65", "41", "1"), ("é", "U+00E9 = 233", "C3 A9", "2"),
+            ("अ", "U+0905 = 2,309", "E0 A4 85", "3"), ("emoji", "U+1F60D = 128,525", "F0 9F 98 8D", "4")]
+    xs = [120, 380, 690, 920]
+    cell(ax, 40, 100, 1020, 330, "", QUIET, "#fafafa")
+    for i, r in enumerate(rows):
+        for x, v in zip(xs, r):
+            ax.text(x, 140 + i * 62, v, ha="center", va="center", fontsize=14 if i else 12,
+                    fontweight="bold" if i == 0 else "normal",
+                    family="monospace" if (i and x in (380, 690)) else None,
+                    color=ORANGE if (i and x == 920) else INK)
+    ax.text(40, 470, "ASCII (1963) gave 128 characters numbers 0 to 127, one byte each. Unicode gives every character in",
+            fontsize=12.3, color=INK)
+    ax.text(40, 496, "every script a number; UTF-8 keeps ASCII as it was and uses more bytes for bigger numbers.",
+            fontsize=12.3, color=INK)
+    scribble(ax, 600, 550, "an emoji: 1 character, 4 bytes", size=15, rotation=-2)
+    formula(fig, ax, 615, [("ord(\"é\") = ", INK), ("233", BLUE), ("    \"é\".encode(\"utf-8\") = ", INK),
+                           ("b\"\\xc3\\xa9\"", ORANGE)], size=14)
+    save(fig, "unicode_card.png")
+
+
+def cleaning_card():
+    H = 600
+    fig, ax = card(H, "From messy text to clean tokens, one step at a time",
+                   "One line of fest feedback, through the usual cleaning steps")
+    steps = [("raw", "AMAZING fest!!! Loved the DJ <3 https://fest.in #fest2026", GREY_F, INK),
+             ("lowercase", "amazing fest!!! loved the dj <3 https://fest.in #fest2026", BLUE_F, BLUE),
+             ("regex: drop links,\nkeep words", "amazing fest loved the dj fest2026", GREEN_F, GREEN),
+             ("tokens", "[amazing, fest, loved, the, dj, fest2026]", ORANGE_F, ORANGE),
+             ("drop stop words", "[amazing, fest, loved, dj, fest2026]", PURPLE_F, PURPLE),
+             ("lemmas", "[amazing, fest, love, dj, fest2026]", "#fde8ec", PEN)]
+    for i, (name, text, fill, col) in enumerate(steps):
+        y = 100 + i * 68
+        cell(ax, 40, y, 210, 54, name, col, fill, size=12)
+        ax.text(275, y + 27, text, va="center", fontsize=12.5, color=INK, family="monospace")
+    scribble(ax, 700, 540, "every step throws something away", size=15, rotation=-2)
+    save(fig, "cleaning_card.png")
+
+
+def text_timeline():
+    H = 720
+    fig, ax = card(H, "How computers learned to store and clean words", "From 128 characters to every script on Earth")
+    events = [
+        (1963, "ASA (now\nANSI)", "standards", "ASCII: 128\ncharacters in\n7 bits", BLUE, BLUE_F),
+        (1980, "Martin\nPorter", "Cambridge", "The Porter\nstemmer chops\nsuffixes by rules", GREEN, GREEN_F),
+        (1991, "Unicode\nConsortium", "California", "Unicode 1.0:\none number per\ncharacter, 23 scripts",
+         ORANGE, ORANGE_F),
+        (1992, "Ken Thompson\nand Rob Pike", "Bell Labs", "UTF-8, sketched\non a diner\nplacemat", PEN, "#fde8ec"),
+        (2001, "Steven Bird and\nEdward Loper", "Pennsylvania", "NLTK: a toolkit\nfor teaching\nlanguage processing",
+         PURPLE, PURPLE_F),
+        (2015, "Matthew\nHonnibal", "Explosion", "spaCy: fast,\nindustrial\ntext processing", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 272, who, ha="center", va="center", fontsize=11, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 340, field, ha="center", va="center", fontsize=10.5, color=col, fontweight="bold", style="italic")
+        ax.text(cx, 450, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "Unicode 17.0 (2025) holds 159,801 characters in 172 scripts. Cleaning them into tokens is the first",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "step of every NLP system; Chapter VI.2 turns the tokens into numbers a model can use.", fontsize=12.5,
+            color=INK)
+    scribble(ax, 640, 670, "bytes -> characters -> tokens", size=15, rotation=-2)
+    save(fig, "text_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -3947,3 +4021,6 @@ if __name__ == "__main__":
     edge_card()
     kernels_card()
     edges_timeline()
+    unicode_card()
+    cleaning_card()
+    text_timeline()

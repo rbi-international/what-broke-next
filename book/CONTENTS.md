@@ -97,7 +97,7 @@ transformers come only after the transformer itself (Chapter VIII.6).
 
 | # | Chapter | Covers | Status |
 | --- | --- | --- | --- |
-| VI.1 | Text as data | characters, ASCII and Unicode, encodings, cleaning, regular expressions, tokenising, lowercasing, stop words, stemming and lemmatisation, NLTK and spaCy | ✍️ |
+| VI.1 | [Text as data](../part06-classic-nlp/01_text_as_data.ipynb) | characters, ASCII and Unicode, encodings, cleaning, regular expressions, tokenising, lowercasing, stop words, stemming and lemmatisation, NLTK and spaCy | ✅ |
 | VI.2 | [Bags of words and TF-IDF](../part06-classic-nlp/02_bag_of_words_tfidf.ipynb) | bag of words, TF-IDF, naive Bayes, spam filtering | ✅ |
 | VI.3 | Word embeddings | distributional meaning, word2vec, GloVe, fastText, analogies, bias in embeddings | ⬜ |
 | VI.4 | Neural text classification | embeddings plus pooling, CNNs for text, sentiment on Sentiment140 | ⬜ |

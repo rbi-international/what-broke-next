@@ -859,5 +859,54 @@
   "IV.2",
   "a Python library of image-processing tools and sample images",
   true
+ ],
+ [
+  "Unicode and UTF-8",
+  "Unicode|UTF-8|utf-8",
+  "VI.1",
+  "Unicode numbers every character; UTF-8 stores the numbers in 1 to 4 bytes",
+  false
+ ],
+ [
+  "regular expression",
+  "regular expressions?|\\bregex",
+  "VI.1",
+  "a small pattern language for finding and replacing text",
+  false
+ ],
+ [
+  "tokenisation",
+  "tokeni[sz](e|es|ed|ing|ation|er|ers)\\b",
+  "VI.1",
+  "cutting text into the pieces (tokens) a program counts",
+  false
+ ],
+ [
+  "stop words",
+  "stop words?|ENGLISH_STOP_WORDS",
+  "VI.1",
+  "very common words (the, and, of) often dropped before counting",
+  false
+ ],
+ [
+  "stemming and lemmatisation",
+  "stemm(ing|er)|lemmati[sz]",
+  "VI.1",
+  "merging word forms: chopping suffixes by rule, or looking up the dictionary form",
+  false
+ ],
+ [
+  "spaCy",
+  "spaCy|import spacy",
+  "VI.1",
+  "a production-grade NLP library with tokenisers, taggers and lemmatisers",
+  true
+ ],
+ [
+  "NLTK",
+  "NLTK|nltk",
+  "VI.1",
+  "the Natural Language Toolkit, a teaching and research library for NLP",
+  true
  ]
 ]

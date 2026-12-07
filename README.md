@@ -113,7 +113,7 @@ available now. The full chapter-by-chapter plan (about 135 chapters) is in [book
 | 2. Neurons | III | [The Artificial Neuron and Neural Networks: backpropagation, PyTorch, TensorFlow and JAX](part03-neural-networks/) | **Started**: III.1 available |
 | 2. Neurons | IV | [Deep Learning for Vision: pixels, filters, CNNs, VGG, ResNet, YOLO, U-Net and autoencoders](part04-deep-vision/) | **Started**: IV.1 to IV.3 available |
 | 2. Neurons | V | Reinforcement Learning: from bandits to deep RL (DQN, PPO, AlphaZero) and RLHF | Planned |
-| 3. Language | VI | [Classic NLP](part06-classic-nlp/) | **Started**: VI.2 available; VI.1 being written |
+| 3. Language | VI | [Classic NLP](part06-classic-nlp/) | **Started**: VI.1 and VI.2 available |
 | 3. Language | VII | Sequences, Bottlenecks and Attention | Planned |
 | 3. Language | VIII | [Transformers: text, images (vision transformers) and graphs (GNNs)](part08-transformers/) | **Started**: VIII.6 available |
 | 3. Language | IX | [Large Language Models: training, fine-tuning (LoRA, QLoRA), quantization, GGUF](part09-llms/) | **Started**: IX.1 available |

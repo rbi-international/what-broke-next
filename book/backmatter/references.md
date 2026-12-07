@@ -254,3 +254,13 @@ References are listed in the order in which they first appear in this volume.
 251. J. Canny. A computational approach to edge detection. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 8(6):679 to 698, 1986.
 252. S. Xie and Z. Tu. Holistically-nested edge detection. *ICCV*, 2015. arXiv:1504.06375
 253. S. van der Walt, J. L. Schönberger, J. Nunez-Iglesias et al. scikit-image: image processing in Python. *PeerJ*, 2:e453, 2014. (Sample images: Chelsea the cat, CC0; Greek coins, Brooklyn Museum)
+254. American Standards Association. *American Standard Code for Information Interchange* (ASCII), X3.4-1963.
+255. The Unicode Consortium. *The Unicode Standard, Version 17.0*. 2025. (159,801 characters, 172 scripts)
+256. R. Pike and K. Thompson. Hello world, or Καλημέρα κόσμε, or こんにちは 世界. *Proceedings of the Winter 1993 USENIX Conference*, 1993. (UTF-8 in Plan 9); see also R. Pike, UTF-8 history, 2003.
+257. M. F. Porter. An algorithm for suffix stripping. *Program*, 14(3):130 to 137, 1980.
+258. G. K. Zipf. *Human Behavior and the Principle of Least Effort*. Addison-Wesley, 1949.
+259. S. Bird, E. Klein and E. Loper. *Natural Language Processing with Python*. O'Reilly, 2009. (NLTK)
+260. M. Honnibal, I. Montani, S. Van Landeghem and A. Boyd. spaCy: industrial-strength natural language processing in Python. 2020. doi:10.5281/zenodo.1212303
+261. L. Carroll. *Alice's Adventures in Wonderland*. Macmillan, 1865. Project Gutenberg eBook #11.
+262. L. Xue, A. Barua, N. Constant et al. ByT5: towards a token-free future with pre-trained byte-to-byte models. *TACL*, 10:291 to 306, 2022. arXiv:2105.13626
+263. A. Petrov, E. La Malfa, P. H. S. Torr and A. Bibi. Language model tokenizers introduce unfairness between languages. *NeurIPS*, 2023. arXiv:2305.15425
