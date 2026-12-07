@@ -203,3 +203,10 @@ References are listed in the order in which they first appear in this volume.
 200. A. Gidon, T. A. Zolnik, P. Fidzinski et al. Dendritic action potentials and computation in human layer 2/3 cortical neurons. *Science*, 367(6473):83 to 87, 2020.
 201. Z. Liu, Y. Wang, S. Vaidya et al. KAN: Kolmogorov-Arnold networks. 2024. arXiv:2404.19756
 202. G. E. Hinton. The forward-forward algorithm: some preliminary investigations. 2022. arXiv:2212.13345
+203. D. H. Hubel and T. N. Wiesel. Receptive fields, binocular interaction and functional architecture in the cat's visual cortex. *Journal of Physiology*, 160(1):106 to 154, 1962.
+204. K. Fukushima. Neocognitron: a self-organizing neural network model for a mechanism of pattern recognition unaffected by shift in position. *Biological Cybernetics*, 36:193 to 202, 1980.
+205. Y. LeCun, B. Boser, J. S. Denker et al. Backpropagation applied to handwritten zip code recognition. *Neural Computation*, 1(4):541 to 551, 1989.
+206. Y. LeCun, L. Bottou, Y. Bengio and P. Haffner. Gradient-based learning applied to document recognition. *Proceedings of the IEEE*, 86(11):2278 to 2324, 1998.
+207. E. Alpaydin and C. Kaynak. Optical recognition of handwritten digits (dataset). UCI Machine Learning Repository, 1998. CC BY 4.0
+208. R. Zhang. Making convolutional networks shift-invariant again. *ICML*, 2019. arXiv:1904.11486
+209. Z. Liu, H. Mao, C.-Y. Wu et al. A ConvNet for the 2020s. *CVPR*, 2022. arXiv:2201.03545

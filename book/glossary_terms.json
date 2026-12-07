@@ -698,5 +698,33 @@
   "III.1",
   "the Python library most deep learning is written in",
   true
+ ],
+ [
+  "convolution",
+  "convolution|conv2d|Conv2d|convolutional",
+  "IV.1",
+  "sliding one small filter over an image, a dot product at every position",
+  false
+ ],
+ [
+  "pooling",
+  "max pool|max_pool|pooling",
+  "IV.1",
+  "keeping one summary value (usually the maximum) per small block of a feature map",
+  false
+ ],
+ [
+  "data augmentation",
+  "data augmentation",
+  "IV.1",
+  "training on transformed copies (shifted, flipped) of the training examples",
+  false
+ ],
+ [
+  "ReLU",
+  "\\bReLU\\b|F\\.relu",
+  "III.2",
+  "max(0, z): keep positive values, set negative ones to zero",
+  false
  ]
 ]

@@ -3287,6 +3287,96 @@ def neuron_timeline():
     save(fig, "neuron_timeline.png")
 
 
+def conv_card():
+    H = 660
+    fig, ax = card(H, "Convolution: slide a small filter over the image",
+                   "A 3 x 3 vertical-edge filter on a 5 x 5 image: dark on the left, bright on the right")
+    img = np.array([[0, 0, 9, 9, 9]] * 5)
+    k = np.array([[-1, 0, 1]] * 3)
+    out = np.array([[27, 27, 0]] * 3)
+    def grid(x0, y0, arr, size, hl=None, fill_fn=None, col=INK):
+        n, m = arr.shape
+        for i in range(n):
+            for j in range(m):
+                inside = hl is not None and hl[0] <= i < hl[0] + 3 and hl[1] <= j < hl[1] + 3
+                fc = fill_fn(arr[i, j]) if fill_fn else "white"
+                ax.add_patch(plt.Rectangle((x0 + j * size, y0 + i * size), size, size, facecolor=fc,
+                                           edgecolor=ORANGE if inside else RULE, lw=2.6 if inside else 1))
+                ax.text(x0 + j * size + size / 2, y0 + i * size + size / 2, str(arr[i, j]), ha="center",
+                        va="center", fontsize=13, color=col if not (fill_fn and arr[i, j] > 4) else INK)
+    grid(40, 140, img, 56, hl=(0, 0), fill_fn=lambda v: "#fde68a" if v else "#e5e7eb")
+    ax.text(180, 125, "image", ha="center", fontsize=13, color=QUIET, fontweight="bold")
+    ax.text(345, 285, "x", fontsize=24, color=INK, ha="center")
+    grid(385, 200, k, 56, fill_fn=lambda v: BLUE_F if v > 0 else ("#fde8ec" if v < 0 else "white"))
+    ax.text(469, 185, "filter", ha="center", fontsize=13, color=QUIET, fontweight="bold")
+    ax.text(600, 285, "=", fontsize=24, color=INK, ha="center")
+    grid(640, 200, out, 56, fill_fn=lambda v: GREEN_F if v else "white")
+    ax.text(724, 185, "feature map", ha="center", fontsize=13, color=QUIET, fontweight="bold")
+    ax.text(820, 220, "top-left 3 x 3 window:", fontsize=11.5, color=INK)
+    ax.text(820, 248, "3 x (-1 x 0 + 0 x 0 + 1 x 9)", fontsize=11.5, color=INK, family="monospace")
+    ax.text(820, 276, "= 27", fontsize=12, color=GREEN, fontweight="bold", family="monospace")
+    ax.text(820, 320, "last window: -9 + 9", fontsize=11.5, color=INK)
+    ax.text(820, 348, "per row = 0", fontsize=11.5, color=INK)
+    ax.text(40, 470, "Each output is a dot product of the filter with one window. The same 9 weights are reused at every",
+            fontsize=12.3, color=INK)
+    ax.text(40, 496, "position, so the filter finds its pattern anywhere: move the edge, and the 27s move with it.",
+            fontsize=12.3, color=INK)
+    scribble(ax, 700, 555, "big where the edge is", size=15, rotation=-2)
+    formula(fig, ax, 630, [("out[i, j] = ", INK), ("sum", INK), (" K[a, b]", BLUE), (" x ", INK),
+                           ("X[i + a, j + b]", ORANGE)], size=15)
+    save(fig, "conv_card.png")
+
+
+def shift_card():
+    H = 560
+    fig, ax = card(H, "Move a digit by one pixel and a pixel model is lost",
+                   "Logistic regression on raw pixels, tested on the same digits shifted right")
+    bars = [("0 pixels", 96.9, GREEN), ("1 pixel", 39.6, ORANGE), ("2 pixels", 5.6, PEN)]
+    for i, (lab, v, col) in enumerate(bars):
+        y = 140 + i * 90
+        ax.text(40, y + 25, lab, fontsize=14, color=INK, va="center", fontweight="bold")
+        ax.add_patch(plt.Rectangle((180, y), 6.5 * v, 50, facecolor=col, alpha=0.85))
+        ax.text(190 + 6.5 * v, y + 25, f"{v:.1f}%", fontsize=14, color=col, va="center", fontweight="bold")
+    ax.text(40, 440, "Weight 37 only knows pixel 37. After a shift, the stroke lands on pixels with other weights.",
+            fontsize=12.3, color=INK)
+    ax.text(40, 466, "Guessing at random scores 10%. Two pixels of movement is worse than guessing.", fontsize=12.3,
+            color=INK)
+    scribble(ax, 720, 520, "same digit, new pixels", size=15, rotation=-2)
+    save(fig, "shift_card.png")
+
+
+def vision_timeline():
+    H = 720
+    fig, ax = card(H, "From a cat's visual cortex to vision transformers", "Sixty years of learning to see")
+    events = [
+        (1959, "Hubel and\nWiesel", "neuroscience", "Cells in a cat's\ncortex fire for\nedges at angles", BLUE, BLUE_F),
+        (1980, "Kunihiko\nFukushima", "NHK, Tokyo", "Neocognitron:\nlayers of local\nfilters and pooling", GREEN,
+         GREEN_F),
+        (1989, "Yann LeCun\net al.", "Bell Labs", "Convolution learned\nby backprop reads\nzip codes", ORANGE,
+         ORANGE_F),
+        (1998, "LeCun, Bottou,\nBengio, Haffner", "AT&T", "LeNet-5 reads\nmillions of bank\nchecks a day", PEN,
+         "#fde8ec"),
+        (2012, "Krizhevsky,\nSutskever, Hinton", "Toronto", "AlexNet wins\nImageNet on\ntwo GPUs", PURPLE, PURPLE_F),
+        (2020, "Dosovitskiy\net al.", "Google", "Vision transformer:\nan image as a\nsequence of patches", INK,
+         GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 272, who, ha="center", va="center", fontsize=11, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 340, field, ha="center", va="center", fontsize=10.5, color=col, fontweight="bold", style="italic")
+        ax.text(cx, 450, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "Local filters, reused everywhere, then pooling: the recipe came from biology in 1959 and", fontsize=12.5,
+            color=INK)
+    ax.text(40, 616, "ran the field until transformers learned to see without it (Chapter IV.7).", fontsize=12.5, color=INK)
+    scribble(ax, 640, 670, "same filter, every position", size=15, rotation=-2)
+    save(fig, "vision_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -3385,3 +3475,6 @@ if __name__ == "__main__":
     neuron_card()
     xor_card()
     neuron_timeline()
+    conv_card()
+    shift_card()
+    vision_timeline()
