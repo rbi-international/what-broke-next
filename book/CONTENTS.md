@@ -50,7 +50,7 @@ Status: ✅ available, ✍️ being written, ⬜ planned.
 
 | # | Chapter | Covers | Status |
 | --- | --- | --- | --- |
-| III.1 | The artificial neuron | neuron, perceptron rule, convergence, XOR, two layers | ✅ |
+| III.1 | [The artificial neuron](../part03-neural-networks/01_artificial_neuron_perceptron.ipynb) | neuron, perceptron rule, convergence, XOR, two layers | ✅ |
 | III.2 | The multilayer network and backpropagation | activations (sigmoid, tanh, ReLU), backprop from scratch, gradient checking | ⬜ |
 | III.3 | PyTorch properly | tensors, autograd, `nn.Module`, Dataset and DataLoader, the training loop, GPU and Apple MPS | ⬜ |
 | III.4 | Training deep networks | initialisation, vanishing gradients, dropout, batch and layer normalisation, learning-rate schedules, early stopping | ⬜ |
@@ -61,7 +61,7 @@ Status: ✅ available, ✍️ being written, ⬜ planned.
 
 | # | Chapter | Covers | Status |
 | --- | --- | --- | --- |
-| IV.1 | Images and convolution | convolution, padding and stride, equivariance, pooling, augmentation | ✅ |
+| IV.1 | [Images and convolution](../part04-deep-vision/01_images_and_convolution.ipynb) | convolution, padding and stride, equivariance, pooling, augmentation | ✅ |
 | IV.2 | The convolutional network: LeNet to AlexNet | learned filters, stacking, training a CNN, Fashion-MNIST and CIFAR-10 | ⬜ |
 | IV.3 | Going deeper: VGG, Inception, ResNet | depth, 1x1 convolutions, residual connections, EfficientNet | ⬜ |
 | IV.4 | Transfer learning | pretrained backbones, fine-tuning, feature extraction, torchvision and timm | ⬜ |
@@ -90,7 +90,7 @@ Status: ✅ available, ✍️ being written, ⬜ planned.
 
 | # | Chapter | Covers | Status |
 | --- | --- | --- | --- |
-| VI.1 | Text to numbers | tokens, bag of words, TF-IDF, naive Bayes, spam filtering | ✍️ |
+| VI.1 | [Text to numbers](../part06-classic-nlp/01_text_to_numbers.ipynb) | tokens, bag of words, TF-IDF, naive Bayes, spam filtering | ✅ |
 | VI.2 | Word embeddings | distributional meaning, word2vec, GloVe, fastText, analogies, bias in embeddings | ⬜ |
 | VI.3 | Neural text classification | embeddings plus pooling, CNNs for text, sentiment on Sentiment140 | ⬜ |
 | VI.4 | Sequence labelling | part-of-speech tagging, named entities, HMMs and CRFs, spaCy and NLTK | ⬜ |
@@ -120,7 +120,7 @@ Status: ✅ available, ✍️ being written, ⬜ planned.
 
 | # | Chapter | Covers | Status |
 | --- | --- | --- | --- |
-| IX.1 | Next-token prediction | n-grams, sampling, temperature, perplexity, softmax table | ✅ |
+| IX.1 | [Next-token prediction](../part09-llms/01_next_token_prediction.ipynb) | n-grams, sampling, temperature, perplexity, softmax table | ✅ |
 | IX.2 | Pretrain once, use everywhere | GPT-1, BERT, encoder versus decoder, fine-tuning | ⬜ |
 | IX.3 | Scale changes behaviour | GPT-2 and GPT-3, in-context learning, scaling laws, Chinchilla, emergence | ⬜ |
 | IX.4 | From predictor to assistant | instruction tuning, RLHF, DPO, ChatGPT | ⬜ |

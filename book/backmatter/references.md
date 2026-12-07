@@ -210,3 +210,11 @@ References are listed in the order in which they first appear in this volume.
 207. E. Alpaydin and C. Kaynak. Optical recognition of handwritten digits (dataset). UCI Machine Learning Repository, 1998. CC BY 4.0
 208. R. Zhang. Making convolutional networks shift-invariant again. *ICML*, 2019. arXiv:1904.11486
 209. Z. Liu, H. Mao, C.-Y. Wu et al. A ConvNet for the 2020s. *CVPR*, 2022. arXiv:2201.03545
+210. T. A. Almeida, J. M. Gómez Hidalgo and A. Yamakami. Contributions to the study of SMS spam filtering: new collection and results. *ACM Symposium on Document Engineering*, 2011. (SMS Spam Collection, CC BY 4.0)
+211. K. Spärck Jones. A statistical interpretation of term specificity and its application in retrieval. *Journal of Documentation*, 28(1):11 to 21, 1972.
+212. G. Salton, A. Wong and C. S. Yang. A vector space model for automatic indexing. *Communications of the ACM*, 18(11):613 to 620, 1975.
+213. H. P. Luhn. The automatic creation of literature abstracts. *IBM Journal of Research and Development*, 2(2):159 to 165, 1958.
+214. M. Sahami, S. Dumais, D. Heckerman and E. Horvitz. A Bayesian approach to filtering junk e-mail. *AAAI Workshop on Learning for Text Categorization*, 1998.
+215. P. Graham. A plan for spam. paulgraham.com/spam.html, 2002.
+216. N. Thakur, N. Reimers, A. Rücklé, A. Srivastava and I. Gurevych. BEIR: a heterogeneous benchmark for zero-shot evaluation of information retrieval models. *NeurIPS Datasets and Benchmarks*, 2021. arXiv:2104.08663
+217. T. Formal, B. Piwowarski and S. Clinchant. SPLADE: sparse lexical and expansion model for first stage ranking. *SIGIR*, 2021. arXiv:2107.05720

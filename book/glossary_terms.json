@@ -726,5 +726,26 @@
   "III.2",
   "max(0, z): keep positive values, set negative ones to zero",
   false
+ ],
+ [
+  "bag of words",
+  "bag of words|bag-of-words|CountVectorizer",
+  "VI.1",
+  "one column per word, one row per document, entries are counts",
+  false
+ ],
+ [
+  "TF-IDF",
+  "TF-IDF|tf-idf|TfidfVectorizer",
+  "VI.1",
+  "word counts weighted by inverse document frequency, rows scaled to length 1",
+  false
+ ],
+ [
+  "naive Bayes",
+  "naive Bayes|MultinomialNB|GaussianNB",
+  "I.5",
+  "Bayes' rule with features assumed independent given the class",
+  false
  ]
 ]
