@@ -116,7 +116,7 @@ available now.
 | 3. Language | VI | Classic NLP | Planned |
 | 3. Language | VII | Sequences, Bottlenecks and Attention | Planned |
 | 3. Language | VIII | Transformers | Planned |
-| 3. Language | IX | Large Language Models: training, fine-tuning (LoRA, QLoRA), quantization, GGUF | Planned |
+| 3. Language | IX | [Large Language Models: training, fine-tuning (LoRA, QLoRA), quantization, GGUF](part09-llms/) | **Started**: IX.1 available |
 | 3. Language | X | Generative AI beyond text | Planned |
 | 4. Building | XI | Embeddings, Vector Databases and RAG | Planned |
 | 4. Building | XII | LLM Application Engineering (LangChain, LCEL, guardrails) | Planned |

@@ -3113,6 +3113,92 @@ def transform_timeline():
     save(fig, "transform_timeline.png")
 
 
+def next_token_card():
+    H = 640
+    fig, ax = card(H, "A language model is a probability for the next word",
+                   "Given the words so far, it spreads 100% of probability over every possible next word")
+    ax.text(40, 150, "the placement drive starts on", fontsize=20, color=INK, family="monospace")
+    ax.text(560, 150, "_____ ?", fontsize=20, color=PEN, family="monospace", fontweight="bold")
+    words = ["Monday", "the", "Friday", "time", "campus", "banana"]
+    probs = [0.31, 0.24, 0.18, 0.07, 0.04, 0.0001]
+    a = inset(fig, H, 120, 190, 500, 260)
+    a.barh(words[::-1], probs[::-1], color=[QUIET, QUIET, BLUE, BLUE, BLUE, GREEN])
+    a.set_xlim(0, 0.36)
+    a.set_xlabel("P(next word | the words so far)")
+    for i, pv in enumerate(probs[::-1]):
+        a.text(pv + 0.005, i, f"{pv:g}", va="center", fontsize=10)
+    a.set_title("a toy model's guesses (the rest share 16%)", fontsize=11.5, color=INK)
+    lines = ["1. read the words so far", "2. score every word in the vocabulary",
+             "3. softmax: scores become probabilities", "4. pick one (sample or take the top)",
+             "5. append it, and repeat"]
+    cell(ax, 680, 200, 360, 260, "", BLUE, BLUE_F)
+    for i, t in enumerate(lines):
+        ax.text(700, 240 + i * 44, t, fontsize=12.3, color=INK)
+    ax.text(40, 560, "An n-gram model looks only at the last few words; GPT looks at all of them. The question is the same.",
+            fontsize=12.3, color=INK)
+    formula(fig, ax, 618, [("P(w1 ... wn) = ", INK), ("P(w1)", BLUE), (" P(w2 | w1)", BLUE), (" ... ", QUIET),
+                           ("P(wn | w1 ... wn-1)", GREEN)], size=15)
+    save(fig, "next_token_card.png")
+
+
+def bigram_card():
+    H = 640
+    fig, ax = card(H, "A bigram model is a table of counts",
+                   "Corpus: \"the cat sat on the mat . the cat ate the fish .\"")
+    rows = [("after", "next word", "count", "P(next | after)"),
+            ("the", "cat", "2", "2/4 = 0.50"), ("the", "mat", "1", "1/4 = 0.25"), ("the", "fish", "1", "1/4 = 0.25"),
+            ("cat", "sat", "1", "1/2 = 0.50"), ("cat", "ate", "1", "1/2 = 0.50"), ("sat", "on", "1", "1/1 = 1.00"),
+            ("on", "the", "1", "1/1 = 1.00")]
+    xs = [90, 260, 430, 620]
+    cell(ax, 40, 105, 760, 410, "", QUIET, "#fafafa")
+    for i, r in enumerate(rows):
+        for x, v in zip(xs, r):
+            ax.text(x, 140 + i * 46, v, ha="center", fontsize=13, family="monospace" if i else None,
+                    fontweight="bold" if i == 0 else "normal", color=BLUE if (i and x == 620) else INK)
+    ax.text(830, 160, "P(cat sat on the mat)", fontsize=12, color=INK, fontweight="bold")
+    ax.text(830, 195, "= P(sat|cat) P(on|sat)", fontsize=12, color=INK)
+    ax.text(830, 225, "  x P(the|on) P(mat|the)", fontsize=12, color=INK)
+    ax.text(830, 255, "= 0.5 x 1 x 1 x 0.25", fontsize=12, color=INK)
+    ax.text(830, 285, "= 0.125", fontsize=12, color=GREEN, fontweight="bold")
+    ax.text(830, 345, "P(fish sat on the mat)", fontsize=12, color=INK, fontweight="bold")
+    ax.text(830, 375, "= P(sat|fish) x ...", fontsize=12, color=INK)
+    ax.text(830, 405, "= 0 x ... = 0", fontsize=12, color=PEN, fontweight="bold")
+    ax.text(830, 440, "fish was only ever", fontsize=11, color=QUIET)
+    ax.text(830, 465, "followed by \".\"", fontsize=11, color=QUIET)
+    ax.text(40, 555, "Counting is the maximum-likelihood answer. Its flaw: any pair it never saw gets probability 0.",
+            fontsize=12.3, color=INK)
+    formula(fig, ax, 620, [("P(w | v) = ", INK), ("count(v, w)", BLUE), (" / ", INK), ("count(v)", ORANGE)], size=15)
+    save(fig, "bigram_card.png")
+
+
+def lm_timeline():
+    H = 720
+    fig, ax = card(H, "From counting letters to large language models", "A century of predicting the next symbol")
+    events = [
+        (1913, "Andrey\nMarkov", "probability", "Counts vowel and\nconsonant pairs in\nEugene Onegin", ORANGE, ORANGE_F),
+        (1948, "Claude\nShannon", "Bell Labs", "n-gram text and\nthe entropy of\nEnglish", BLUE, BLUE_F),
+        (1976, "Frederick\nJelinek", "IBM", "n-gram models\nrun speech\nrecognition", GREEN, GREEN_F),
+        (1995, "Kneser\nand Ney", "speech", "Smarter\nsmoothing for\nunseen n-grams", PEN, "#fde8ec"),
+        (2003, "Yoshua Bengio\net al.", "Montreal", "A neural network\nlanguage model\nwith embeddings", PURPLE, PURPLE_F),
+        (2007, "Thorsten Brants\net al.", "Google", "\"Large language\nmodels\" in translation:\n2 trillion tokens", INK, GREY_F),
+    ]
+    ax.plot([60, 1040], [190, 190], color=RULE, lw=4)
+    for i, (year, who, field, what, col, fill) in enumerate(events):
+        x = 40 + i * 172
+        cx = x + 80
+        ax.scatter([cx], [190], s=160, color=col, zorder=3)
+        ax.text(cx, 158, str(year), ha="center", fontsize=17, fontweight="bold", color=col)
+        cell(ax, x, 222, 160, 320, "", col, fill)
+        ax.text(cx, 272, who, ha="center", va="center", fontsize=11.5, fontweight="bold", color=INK, linespacing=1.15)
+        ax.text(cx, 340, field, ha="center", va="center", fontsize=10.5, color=col, fontweight="bold", style="italic")
+        ax.text(cx, 450, what, ha="center", va="center", fontsize=10.3, color=INK, linespacing=1.4)
+    ax.text(40, 590, "Every model on this line predicts the next symbol from the ones before it. GPT (2018) asked the same",
+            fontsize=12.5, color=INK)
+    ax.text(40, 616, "question with a transformer and far more text; Chapter IX.2 picks up the story there.", fontsize=12.5, color=INK)
+    scribble(ax, 640, 670, "same question, better guesser", size=15, rotation=-2)
+    save(fig, "lm_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -3205,3 +3291,6 @@ if __name__ == "__main__":
     skew_card()
     cyclic_card()
     transform_timeline()
+    next_token_card()
+    bigram_card()
+    lm_timeline()

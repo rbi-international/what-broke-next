@@ -13,6 +13,7 @@ Writes book/build/what-broke-next-volume-1.pdf. Box conventions are documented i
 
 import base64
 import html
+import os
 import re
 import shutil
 import subprocess
@@ -29,7 +30,9 @@ ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "book"
 BUILD = BOOK / "build"
 IMG = BUILD / "img"
-PDF = BUILD / "what-broke-next-volume-1.pdf"
+VOLUME = int(os.environ.get("BOOK_VOLUME", "1"))  # BOOK_VOLUME=3 python tools/build_book.py builds Volume 3
+VOLUME_NAMES = {1: "Foundations", 2: "Neurons", 3: "Language", 4: "Building"}
+PDF = BUILD / f"what-broke-next-volume-{VOLUME}.pdf"
 
 PARTS = [
     {
@@ -51,7 +54,18 @@ PARTS = [
                    "on the data it has seen can fail on the data it has not.",
         "dir": ROOT / "part02-classical-ml",
     },
+    {
+        "key": "IX", "title": "Large Language Models", "volume": 3,
+        "sub": "From predicting the next word to assistants (chapters released so far)",
+        "problem": "A model that can only count words cannot continue a sentence, and a model trained for one task "
+                   "has to be rebuilt for every other.",
+        "dir": ROOT / "part09-llms",
+    },
 ]
+
+
+def volume_parts():
+    return [part for part in PARTS if part.get("volume", 1) == VOLUME]
 
 FRONT = [("Preface", "03_preface.md"), ("Acknowledgements", "04_acknowledgements.md"),
          ("How to use this book", "05_how_to_use.md"), ("The book at a glance", "06_book_map.md")]
@@ -316,7 +330,7 @@ def chapter_html(path, part_key, counter):
 
 # ----------------------------------------------------------------------------- front matter
 def cover():
-    return """<section class="dark cover-page">
+    return f"""<section class="dark cover-page">
 <div class="cover">
   <div>
     <div class="kicker">every idea starts with something that broke...</div>
@@ -324,7 +338,7 @@ def cover():
     <div class="sub">From Patterns to Agents</div>
     <div class="tag">A problem-first, picture-first journey through Machine Learning, NLP, Generative AI and
     Agentic AI, from zero to production and interview-ready.</div>
-    <div class="vol">Volume 1 &middot; Foundations</div>
+    <div class="vol">Volume {VOLUME} &middot; {VOLUME_NAMES[VOLUME]}</div>
   </div>
   <div class="journey"><img src="assets/journey.png"></div>
   <div>
@@ -392,7 +406,7 @@ def part_page(part, chapters):
 def assemble(pages):
     counter = [0]
     metas_by_part, blocks_by_part = [], []
-    for part in PARTS:
+    for part in volume_parts():
         blocks, metas = [], []
         for nb in sorted(part["dir"].glob("*.ipynb")):
             block, meta = chapter_html(nb, part["key"], counter)
@@ -402,7 +416,7 @@ def assemble(pages):
         blocks_by_part.append(blocks)
 
     entries = [("front", "", t, pages.get(f"FM-{t}", ""), "I") for t, _ in FRONT]
-    for part, metas in zip(PARTS, metas_by_part):
+    for part, metas in zip(volume_parts(), metas_by_part):
         entries.append(("part", part["key"], part["title"], pages.get(f"PART-{part['key']}", ""), part["key"]))
         entries += [("chapter", n, t, pages.get(f"CH-{n}", ""), part["key"]) for n, t in metas]
     entries.append(("front", "", "References", pages.get("FM-References", ""), "I"))
@@ -413,7 +427,7 @@ def assemble(pages):
             f'<section class="dark dedication page-break">{md(read("frontmatter", "02_dedication.md"))}</section>',
             toc(entries)]
     body += [front_section(t, f) for t, f in FRONT]
-    for part, metas, blocks in zip(PARTS, metas_by_part, blocks_by_part):
+    for part, metas, blocks in zip(volume_parts(), metas_by_part, blocks_by_part):
         body.append(part_page(part, metas))
         body += blocks
     body.append(f'<section class="front page-break"><h1>References</h1>{HIDDEN.format("FM-References")}'
@@ -447,7 +461,7 @@ def print_pdf(html_text):
     page_file.write_text(html_text, encoding="utf-8")
     footer = ('<div style="width:100%;font-family:Inter,sans-serif;font-size:8px;color:#94a3b8;'
               'padding:0 16mm;display:flex;justify-content:space-between">'
-              '<span>What Broke Next &middot; Volume 1 &middot; draft 0.4</span>'
+              f'<span>What Broke Next &middot; Volume {VOLUME} &middot; draft 0.4</span>'
               '<span class="pageNumber"></span></div>')
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="chrome")
@@ -500,7 +514,7 @@ def build():
     print_pdf(assemble({}))
     pages = find_pages()  # the second pass puts real page numbers into the contents
     print_pdf(assemble(pages))
-    underlay(range(0, find_pages()["PART-0"] - 1))
+    underlay(range(0, find_pages()[f"PART-{volume_parts()[0]['key']}"] - 1))
     print("wrote", PDF.relative_to(ROOT), "with", len(PdfReader(str(PDF)).pages), "pages;",
           len(pages), "contents entries located")
 

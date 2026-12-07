@@ -663,5 +663,26 @@
   "II.13",
   "how stretched a loss bowl is: largest over smallest curvature",
   false
+ ],
+ [
+  "n-gram model",
+  "n-gram",
+  "IX.1",
+  "a language model that looks only at the last n - 1 tokens, trained by counting",
+  false
+ ],
+ [
+  "perplexity",
+  "perplexity",
+  "I.6",
+  "exp of the average negative log-probability on held-out text: the effective number of choices per token",
+  false
+ ],
+ [
+  "add-k smoothing",
+  "add-k",
+  "IX.1",
+  "adding k imaginary sightings of every pair so no probability is zero",
+  false
  ]
 ]

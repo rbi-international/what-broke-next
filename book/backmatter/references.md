@@ -184,3 +184,13 @@ References are listed in the order in which they first appear in this volume.
 182. S. Santurkar, D. Tsipras, A. Ilyas and A. Madry. How does batch normalization help optimization? *NeurIPS*, 2018. arXiv:1805.11604
 183. Y. Gorishniy, I. Rubachev and A. Babenko. On embeddings for numerical features in tabular deep learning. *NeurIPS*, 2022. arXiv:2203.05556
 
+184. A. A. Markov. An example of statistical investigation of the text *Eugene Onegin* concerning the connection of samples in chains. *Bulletin of the Imperial Academy of Sciences of St. Petersburg*, 6th series, 7:153 to 162, 1913.
+185. C. E. Shannon. Prediction and entropy of printed English. *Bell System Technical Journal*, 30:50 to 64, 1951.
+186. F. Jelinek. Continuous speech recognition by statistical methods. *Proceedings of the IEEE*, 64(4):532 to 556, 1976.
+187. R. Kneser and H. Ney. Improved backing-off for M-gram language modeling. *ICASSP*, 1995.
+188. Y. Bengio, R. Ducharme, P. Vincent and C. Jauvin. A neural probabilistic language model. *Journal of Machine Learning Research*, 3:1137 to 1155, 2003.
+189. T. Brants, A. C. Popat, P. Xu, F. J. Och and J. Dean. Large language models in machine translation. *EMNLP-CoNLL*, 858 to 867, 2007. aclanthology.org/D07-1090
+190. A. Karpathy. char-rnn (Tiny Shakespeare dataset) and nanoGPT. github.com/karpathy/char-rnn, github.com/karpathy/nanoGPT
+191. J. Liu, S. Min, L. Zettlemoyer, Y. Choi and H. Hajishirzi. Infini-gram: scaling unbounded n-gram language models to a trillion tokens. 2024. arXiv:2401.17377
+192. G. Delétang et al. Language modeling is compression. *ICLR*, 2024. arXiv:2309.10668
+193. F. Gloeckle, B. Y. Idrissi, B. Rozière, D. Lopez-Paz and G. Synnaeve. Better and faster large language models via multi-token prediction. *ICML*, 2024. arXiv:2404.19737

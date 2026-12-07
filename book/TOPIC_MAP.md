@@ -149,6 +149,8 @@ Topics go where they first become necessary.
 
 ## Large language models: exhaustive, with architecture choice
 
+Status: IX.1 (next-token prediction, n-grams, perplexity) written; IX.2 next.
+
 Part IX must be exhaustive, in the spirit of the author's CSE476 Agentic AI slides and the AI Engineer Launchpad
 course. Beyond training and inference, one chapter section answers **which architecture for which job**, with a
 decision table and a small demo of each:

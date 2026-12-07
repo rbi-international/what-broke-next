@@ -17,9 +17,14 @@ ROOT = Path(__file__).resolve().parents[1]
 TERMS = json.loads((ROOT / "book" / "glossary_terms.json").read_text(encoding="utf-8"))
 
 
+NUMERALS = "I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI".split()
+ROMAN = {r: i + 1 for i, r in enumerate(NUMERALS)}
+PARTS = [("part01-maths", "I"), ("part02-classical-ml", "II"), ("part09-llms", "IX")]
+
+
 def chapters():
     out = []
-    for part, roman in [("part01-maths", "I"), ("part02-classical-ml", "II")]:
+    for part, roman in PARTS:
         for f in sorted((ROOT / part).glob("*.ipynb")):
             out.append((f"{roman}.{int(f.name[:2])}", f))
     return out
@@ -27,7 +32,7 @@ def chapters():
 
 def key(ch):
     roman, n = ch.split(".")
-    return ({"I": 1, "II": 2}[roman], int(n))
+    return (ROMAN[roman], int(n))
 
 
 def strip_attachments(src):
@@ -64,7 +69,11 @@ def main():
                             f"{ch}: '{name}' in cell {i} before {home}, no pointer"
                         )
             elif needs_backref:
-                if not any(home_ref.search(t) for t in texts):
+                # from another part, naming the part is enough ("Part VIII builds it")
+                other_part = ch.split(".")[0] != home.split(".")[0]
+                hits = [home_ref.search(t) or (other_part and part_ref.search(t))
+                        for t in texts]
+                if not any(hits):
                     problems.append(
                         f"{ch}: uses '{name}' (cell {uses[0]}), no pointer to {home}"
                     )
