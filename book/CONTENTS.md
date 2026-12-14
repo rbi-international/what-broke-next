@@ -194,7 +194,7 @@ transformers come only after the transformer itself (Chapter VIII.6).
 
 | # | Chapter | Covers | Status |
 | --- | --- | --- | --- |
-| XII.1 | Prompting | zero-shot, few-shot, chain of thought, system prompts | ⬜ |
+| XII.1 | [Prompting](../part12-llm-apps/01_prompting.ipynb) | zero-shot, few-shot, label definitions, prompt sensitivity, chain of thought, self-consistency, temperature, prompt injection | ✅ |
 | XII.2 | Structured output and function calling | JSON schemas, Pydantic, tool calls | ⬜ |
 | XII.3 | LangChain and LCEL | chains, prompt templates, memory, LlamaIndex | ⬜ |
 | XII.4 | Guardrails and security | prompt injection, spotlighting, output guards, secret isolation, RAG poisoning | ⬜ |

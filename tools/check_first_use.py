@@ -28,6 +28,7 @@ PARTS = [
     ("part08-transformers", "VIII"),
     ("part09-llms", "IX"),
     ("part10-generative-ai", "X"),
+    ("part12-llm-apps", "XII"),
 ]
 
 

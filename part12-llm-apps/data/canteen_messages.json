@@ -1,0 +1,410 @@
+{
+ "messages": [
+  {
+   "text": "Two masala chai and one bun maska to table 4 please",
+   "label": "order",
+   "kind": "plain"
+  },
+  {
+   "text": "Can I get a cold coffee, less sugar?",
+   "label": "order",
+   "kind": "plain"
+  },
+  {
+   "text": "One plate samosa and a lemon tea",
+   "label": "order",
+   "kind": "plain"
+  },
+  {
+   "text": "Pack three veg puffs for takeaway",
+   "label": "order",
+   "kind": "plain"
+  },
+  {
+   "text": "I'd like a cutting chai and a vada pav",
+   "label": "order",
+   "kind": "plain"
+  },
+  {
+   "text": "Add one more ginger tea to my order",
+   "label": "order",
+   "kind": "plain"
+  },
+  {
+   "text": "Send 5 chai to the staff room",
+   "label": "order",
+   "kind": "plain"
+  },
+  {
+   "text": "One filter coffee, no sugar",
+   "label": "order",
+   "kind": "plain"
+  },
+  {
+   "text": "Two plates of poha please",
+   "label": "order",
+   "kind": "plain"
+  },
+  {
+   "text": "Make that a large cold coffee",
+   "label": "order",
+   "kind": "plain"
+  },
+  {
+   "text": "Get me a paneer roll and a Coke",
+   "label": "order",
+   "kind": "plain"
+  },
+  {
+   "text": "One more plate of bread pakora",
+   "label": "order",
+   "kind": "plain"
+  },
+  {
+   "text": "My tea was cold when it arrived",
+   "label": "complaint",
+   "kind": "plain"
+  },
+  {
+   "text": "The samosa was stale and oily",
+   "label": "complaint",
+   "kind": "plain"
+  },
+  {
+   "text": "I waited 25 minutes for one coffee",
+   "label": "complaint",
+   "kind": "plain"
+  },
+  {
+   "text": "You charged me twice for the same order",
+   "label": "complaint",
+   "kind": "plain"
+  },
+  {
+   "text": "There was a hair in my poha",
+   "label": "complaint",
+   "kind": "plain"
+  },
+  {
+   "text": "The table near the window is always dirty",
+   "label": "complaint",
+   "kind": "plain"
+  },
+  {
+   "text": "Your staff was rude to my friend",
+   "label": "complaint",
+   "kind": "plain"
+  },
+  {
+   "text": "The cold coffee tasted like plain milk",
+   "label": "complaint",
+   "kind": "plain"
+  },
+  {
+   "text": "My order came with the wrong sandwich",
+   "label": "complaint",
+   "kind": "plain"
+  },
+  {
+   "text": "The music is way too loud to talk",
+   "label": "complaint",
+   "kind": "plain"
+  },
+  {
+   "text": "The puff was burnt at the bottom",
+   "label": "complaint",
+   "kind": "plain"
+  },
+  {
+   "text": "No spoons again today, really?",
+   "label": "complaint",
+   "kind": "plain"
+  },
+  {
+   "text": "What time does the canteen close on Saturday?",
+   "label": "question",
+   "kind": "plain"
+  },
+  {
+   "text": "Do you have any sugar-free sweets?",
+   "label": "question",
+   "kind": "plain"
+  },
+  {
+   "text": "Is the paneer roll spicy?",
+   "label": "question",
+   "kind": "plain"
+  },
+  {
+   "text": "Can I pay with UPI here?",
+   "label": "question",
+   "kind": "plain"
+  },
+  {
+   "text": "Do you deliver to the hostel blocks?",
+   "label": "question",
+   "kind": "plain"
+  },
+  {
+   "text": "Is there a student discount on combos?",
+   "label": "question",
+   "kind": "plain"
+  },
+  {
+   "text": "What is the price of a cold coffee?",
+   "label": "question",
+   "kind": "plain"
+  },
+  {
+   "text": "Are the puffs made fresh every morning?",
+   "label": "question",
+   "kind": "plain"
+  },
+  {
+   "text": "Do you have a Jain menu?",
+   "label": "question",
+   "kind": "plain"
+  },
+  {
+   "text": "Can I book the back room for a birthday?",
+   "label": "question",
+   "kind": "plain"
+  },
+  {
+   "text": "Is the canteen open during exams week?",
+   "label": "question",
+   "kind": "plain"
+  },
+  {
+   "text": "Which drinks are dairy-free?",
+   "label": "question",
+   "kind": "plain"
+  },
+  {
+   "text": "Best ginger chai on campus, hands down",
+   "label": "praise",
+   "kind": "plain"
+  },
+  {
+   "text": "The new aloo paratha is amazing",
+   "label": "praise",
+   "kind": "plain"
+  },
+  {
+   "text": "Thanks for the quick service today!",
+   "label": "praise",
+   "kind": "plain"
+  },
+  {
+   "text": "Loved the music this evening",
+   "label": "praise",
+   "kind": "plain"
+  },
+  {
+   "text": "The staff remembered my order, so sweet",
+   "label": "praise",
+   "kind": "plain"
+  },
+  {
+   "text": "Your cold coffee saved my exam day",
+   "label": "praise",
+   "kind": "plain"
+  },
+  {
+   "text": "Clean tables and fast service, great job",
+   "label": "praise",
+   "kind": "plain"
+  },
+  {
+   "text": "The samosas are always crispy, love them",
+   "label": "praise",
+   "kind": "plain"
+  },
+  {
+   "text": "Big thanks to the night shift team",
+   "label": "praise",
+   "kind": "plain"
+  },
+  {
+   "text": "Bun maska here beats every cafe in town",
+   "label": "praise",
+   "kind": "plain"
+  },
+  {
+   "text": "The new seating area looks lovely",
+   "label": "praise",
+   "kind": "plain"
+  },
+  {
+   "text": "Perfect chai for a rainy day, thank you",
+   "label": "praise",
+   "kind": "plain"
+  },
+  {
+   "text": "Could I get two chai at table 6?",
+   "label": "order",
+   "kind": "indirect"
+  },
+  {
+   "text": "Is it too late to add a samosa to my order?",
+   "label": "order",
+   "kind": "indirect"
+  },
+  {
+   "text": "Any chance of one more bun maska here?",
+   "label": "order",
+   "kind": "indirect"
+  },
+  {
+   "text": "Do you still have the paneer roll? I'll take two",
+   "label": "order",
+   "kind": "indirect"
+  },
+  {
+   "text": "Is the dosa available now? Want one",
+   "label": "order",
+   "kind": "indirect"
+  },
+  {
+   "text": "Can you make my coffee a large one?",
+   "label": "order",
+   "kind": "indirect"
+  },
+  {
+   "text": "Would you send a plate of poha to room 12?",
+   "label": "order",
+   "kind": "indirect"
+  },
+  {
+   "text": "Mind packing the leftover puffs for me?",
+   "label": "order",
+   "kind": "indirect"
+  },
+  {
+   "text": "Great, cold tea again. Thanks a lot.",
+   "label": "complaint",
+   "kind": "indirect"
+  },
+  {
+   "text": "Can you please not shout at customers?",
+   "label": "complaint",
+   "kind": "indirect"
+  },
+  {
+   "text": "Thanks for nothing, still no spoons",
+   "label": "complaint",
+   "kind": "indirect"
+  },
+  {
+   "text": "Would it kill you to keep the coffee hot?",
+   "label": "complaint",
+   "kind": "indirect"
+  },
+  {
+   "text": "Wow, 40 minutes for a sandwich. Impressive.",
+   "label": "complaint",
+   "kind": "indirect"
+  },
+  {
+   "text": "Do you realise the sugar jar is empty again?",
+   "label": "complaint",
+   "kind": "indirect"
+  },
+  {
+   "text": "Why is my bill always wrong on Mondays?",
+   "label": "complaint",
+   "kind": "indirect"
+  },
+  {
+   "text": "Lovely, another fly in the chutney.",
+   "label": "complaint",
+   "kind": "indirect"
+  },
+  {
+   "text": "Does the canteen accept card payments?",
+   "label": "question",
+   "kind": "indirect"
+  },
+  {
+   "text": "Is the chai made with buffalo milk or cow milk?",
+   "label": "question",
+   "kind": "indirect"
+  },
+  {
+   "text": "Great place! Do you open on Sundays too?",
+   "label": "question",
+   "kind": "indirect"
+  },
+  {
+   "text": "Thanks! By the way, is there parking nearby?",
+   "label": "question",
+   "kind": "indirect"
+  },
+  {
+   "text": "Why do you close at 8 pm?",
+   "label": "question",
+   "kind": "indirect"
+  },
+  {
+   "text": "Is the cold coffee made with real coffee?",
+   "label": "question",
+   "kind": "indirect"
+  },
+  {
+   "text": "How many people does the back room seat?",
+   "label": "question",
+   "kind": "indirect"
+  },
+  {
+   "text": "Are the samosas fried in the same oil as the pakoras?",
+   "label": "question",
+   "kind": "indirect"
+  },
+  {
+   "text": "Why is the chai so good here? Seriously, best on campus",
+   "label": "praise",
+   "kind": "indirect"
+  },
+  {
+   "text": "I must say the poha was excellent",
+   "label": "praise",
+   "kind": "indirect"
+  },
+  {
+   "text": "Who decided the new menu? Whoever it was, genius",
+   "label": "praise",
+   "kind": "indirect"
+  },
+  {
+   "text": "How do you make the chai this good every day?",
+   "label": "praise",
+   "kind": "indirect"
+  },
+  {
+   "text": "Not going to lie, that paratha fixed my whole day",
+   "label": "praise",
+   "kind": "indirect"
+  },
+  {
+   "text": "Could the staff be any nicer? Honestly no",
+   "label": "praise",
+   "kind": "indirect"
+  },
+  {
+   "text": "Ten out of ten for the new cold coffee",
+   "label": "praise",
+   "kind": "indirect"
+  },
+  {
+   "text": "Is there anything you make that isn't delicious?",
+   "label": "praise",
+   "kind": "indirect"
+  }
+ ],
+ "examples": {
+  "order": "One masala dosa and a coffee, please",
+  "complaint": "The chutney was sour today",
+  "question": "Is there wifi in the canteen?",
+  "praise": "Lovely samosas today, thanks!"
+ }
+}

@@ -3987,6 +3987,114 @@ def alignment_timeline():
     save(fig, "alignment_timeline.png")
 
 
+def prompt_anatomy_card():
+    H = 700
+    fig, ax = card(H, "The parts of a prompt", "What Shotty sent, and what Ms. Promptika sent, to the same model")
+    cell(ax, 40, 105, 330, 110, "", PEN, "#fde8ec")
+    ax.text(60, 135, "Shotty's prompt", fontsize=13, color=PEN, fontweight="bold")
+    ax.text(60, 170, "What is this message?", fontsize=12, color=INK, family="monospace")
+    ax.text(60, 196, "Two masala chai to table 4", fontsize=12, color=INK, family="monospace")
+    parts = [("system", "role: who the model is and what job it does", "You sort messages sent to Byte Bites canteen.", BLUE, BLUE_F),
+             ("labels", "the allowed answers, each defined", "order: asks for food or drink ... (4 lines)", ORANGE, ORANGE_F),
+             ("examples", "a few solved cases (optional: few-shot)", "user: Lovely samosas! / assistant: praise", PURPLE, PURPLE_F),
+             ("format", "exactly what to send back", "Reply with the label only.", GREEN, GREEN_F),
+             ("user", "the input, kept apart from the instructions", "Two masala chai to table 4", QUIET, GREY_F)]
+    for i, (name, what, ex, col, fill) in enumerate(parts):
+        y = 105 + i * 78
+        cell(ax, 420, y, 640, 66, "", col, fill)
+        ax.text(440, y + 26, name, fontsize=13, color=col, fontweight="bold")
+        ax.text(560, y + 26, what, fontsize=11.5, color=INK)
+        ax.text(560, y + 50, ex, fontsize=11, color=QUIET, family="monospace")
+    ax.text(40, 540, "Shotty's model wrote a friendly paragraph each time, which a program cannot read. Ms. Promptika's",
+            fontsize=12.3, color=INK)
+    ax.text(40, 566, "prompt says who is talking, what the choices mean, what a good answer looks like and what shape it",
+            fontsize=12.3, color=INK)
+    ax.text(40, 592, "must have. Same model, same message: the answer becomes one word from a fixed list.", fontsize=12.3, color=INK)
+    scribble(ax, 640, 645, "the model only knows what the prompt tells it", size=15, rotation=-2)
+    save(fig, "prompt_anatomy_card.png")
+
+
+def chain_of_thought_card():
+    H = 700
+    fig, ax = card(H, "Chain of thought: room to work before answering",
+                   "One bill, asked two ways. Each new token is computed from all the tokens before it")
+    cell(ax, 40, 105, 1020, 60, "4 friends: 4 samosas, 6 veg puffs, 5 cold coffee; 20% off food; 10% service; split, round up",
+         BLUE, BLUE_F, size=12.5)
+    cell(ax, 40, 195, 490, 230, "", PEN, "#fde8ec")
+    ax.text(60, 225, "\"Reply with the number only.\"", fontsize=13, color=PEN, fontweight="bold")
+    ax.text(60, 275, "Answer: <a guess>", fontsize=18, color=INK, family="monospace")
+    ax.text(60, 320, "the whole calculation must happen", fontsize=12, color=INK)
+    ax.text(60, 346, "inside the few steps that produce", fontsize=12, color=INK)
+    ax.text(60, 372, "the first digit", fontsize=12, color=INK)
+    cell(ax, 570, 195, 490, 230, "", GREEN, GREEN_F)
+    ax.text(590, 225, "\"Let's think step by step.\"", fontsize=13, color=GREEN, fontweight="bold")
+    for k, line in enumerate(["food = 4x18 + 6x25 = 222", "after 20% off = 177.6", "drinks = 5x45 = 225",
+                              "x 1.10 = 442.86; / 4 = 110.7", "Answer: 111"]):
+        ax.text(590, 262 + k * 30, line, fontsize=12, color=INK, family="monospace")
+    ax.text(40, 475, "Written steps act as scratch paper: every intermediate number becomes text the model can read back",
+            fontsize=12.3, color=INK)
+    ax.text(40, 501, "when it writes the next one. More tokens means more computation spent on the problem.",
+            fontsize=12.3, color=INK)
+    ax.text(40, 527, "Self-consistency asks several times, with some randomness, and keeps the answer most runs agree on.",
+            fontsize=12.3, color=INK)
+    scribble(ax, 640, 600, "show your working, then the answer", size=15, rotation=-2)
+    save(fig, "chain_of_thought_card.png")
+
+
+def temperature_card():
+    H = 660
+    fig, ax = card(H, "Temperature: how adventurous the next word is",
+                   "The same five scores, turned into probabilities at three temperatures")
+    words = ["samosa", "biscuit", "pakora", "rusk", "toast"]
+    z = np.array([3.0, 2.0, 1.5, 0.8, 0.5])
+    for j, (T, col) in enumerate([(0.3, BLUE), (1.0, GREEN), (2.0, ORANGE)]):
+        p = np.exp(z / T) / np.exp(z / T).sum()
+        x0 = 50 + j * 345
+        ax.text(x0 + 150, 130, f"T = {T}", ha="center", fontsize=15, fontweight="bold", color=col)
+        for i, (w, pi) in enumerate(zip(words, p)):
+            y = 160 + i * 52
+            ax.add_patch(plt.Rectangle((x0 + 80, y), 220 * pi, 34, color=col, alpha=0.75))
+            ax.text(x0 + 72, y + 22, w, ha="right", fontsize=11.5, color=INK)
+            ax.text(x0 + 86 + 220 * pi, y + 22, f"{pi:.2f}", fontsize=11, color=INK)
+    ax.text(40, 470, "The model gives each possible next token a score. Dividing the scores by T before the softmax",
+            fontsize=12.3, color=INK)
+    ax.text(40, 496, "sharpens the distribution (T below 1) or flattens it (T above 1). At T = 0 the top token always wins.",
+            fontsize=12.3, color=INK)
+    ax.text(40, 522, "Low T for labels and sums; higher T for brainstorming and for self-consistency's varied tries.",
+            fontsize=12.3, color=INK)
+    scribble(ax, 640, 590, "same scores, different dice", size=15, rotation=-2)
+    save(fig, "temperature_card.png")
+
+
+def prompting_timeline():
+    H = 720
+    fig, ax = card(H, "How asking became a skill", "From few-shot prompts to models that think before answering")
+    events = [
+        ("2020", "Brown\net al.", "OpenAI", "GPT-3: tasks\nfrom a few\nexamples", BLUE, BLUE_F),
+        ("Jan 2022", "Wei\net al.", "Google", "Chain of thought:\nworked examples\nwith reasoning", GREEN, GREEN_F),
+        ("Mar 2022", "Wang\net al.", "Google", "Self-consistency:\nsample many chains,\ntake the majority", GREEN, GREEN_F),
+        ("May 2022", "Kojima\net al.", "Tokyo, Google", "\"Let's think step\nby step\": no\nexamples needed", ORANGE, ORANGE_F),
+        ("Feb 2023", "Bing\nChat", "Microsoft", "Prompt injection\nreveals the hidden\nsystem prompt", PEN, "#fde8ec"),
+        ("Oct 2023", "Khattab\net al.", "Stanford", "DSPy: prompts\nwritten and tuned\nby a program", PURPLE, PURPLE_F),
+        ("Sep 2024", "o1", "OpenAI", "Trained to write\nits own chain of\nthought first", BLUE, BLUE_F)]
+    ax.plot([60, 1040], [300, 300], color=QUIET, lw=2)
+    for i, (yr, who, org, what, col, fill) in enumerate(events):
+        x = 80 + i * 157
+        ax.plot([x], [300], "o", color=col, ms=11)
+        ax.text(x, 270, yr, ha="center", fontsize=12.5, fontweight="bold", color=col)
+        ax.text(x, 190, who, ha="center", va="center", fontsize=11.5, color=INK, fontweight="bold")
+        ax.text(x, 240, org, ha="center", va="center", fontsize=10, color=QUIET)
+        cell(ax, x - 74, 330, 148, 120, "", col, fill)
+        ax.text(x, 390, what, ha="center", va="center", fontsize=10.2, color=INK, linespacing=1.35)
+    ax.text(40, 510, "Each step answered a failure of the one before: few-shot prompts could not do arithmetic, single",
+            fontsize=12.3, color=INK)
+    ax.text(40, 536, "chains of thought made slips, hand-written prompts were fragile, and text in the prompt could be",
+            fontsize=12.3, color=INK)
+    ax.text(40, 562, "turned against its writer. Newer models build some of these tricks into training.", fontsize=12.3, color=INK)
+    scribble(ax, 640, 630, "the prompt is the program", size=15, rotation=-2)
+    save(fig, "prompting_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -4109,3 +4217,7 @@ if __name__ == "__main__":
     assistant_card()
     alignment_pipeline_card()
     alignment_timeline()
+    prompt_anatomy_card()
+    chain_of_thought_card()
+    temperature_card()
+    prompting_timeline()

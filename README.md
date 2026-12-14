@@ -120,7 +120,7 @@ as the page "What this book will cover", with each part's plan also shown on the
 | 3. Language | IX | [Large Language Models: training, fine-tuning (LoRA, QLoRA), quantization, GGUF](part09-llms/) | **Started**: IX.1 and IX.4 available |
 | 3. Language | X | [Generative AI beyond Text: VAEs, GANs, diffusion, multimodal models](part10-generative-ai/) | **Started**: X.1 available |
 | 4. Building | XI | Embeddings, Vector Databases (FAISS, pgvector, Redis, MongoDB) and RAG | Planned |
-| 4. Building | XII | LLM Application Engineering (LangChain, LCEL, guardrails) | Planned |
+| 4. Building | XII | [LLM Application Engineering (prompting, structured output, LangChain, LCEL, guardrails)](part12-llm-apps/) | **Started**: XII.1 available |
 | 4. Building | XIII | Agents and Multi-Agent Systems (LangGraph, MCP, A2A) | Planned |
 | 4. Building | XIV | Skills and Context Engineering | Planned |
 | 4. Building | XV | Production: MLOps, LLMOps, databases, Docker, CI/CD, AWS, Google Cloud and Azure | Planned |

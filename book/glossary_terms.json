@@ -950,5 +950,47 @@
   "IX.4",
   "the standard Python library for loading and running pretrained transformer models",
   true
+ ],
+ [
+  "zero-shot prompting",
+  "\\bzero-shot\\b",
+  "XII.1",
+  "Asking a model to do a task from instructions alone, with no solved examples in the prompt.",
+  false
+ ],
+ [
+  "few-shot prompting",
+  "\\bfew-shot\\b",
+  "XII.1",
+  "Putting a handful of solved examples in the prompt so the model copies the pattern (in-context learning).",
+  false
+ ],
+ [
+  "chain of thought",
+  "\\bchain[- ]of[- ]thought\\b",
+  "XII.1",
+  "Prompting a model to write out intermediate reasoning steps before its final answer.",
+  false
+ ],
+ [
+  "self-consistency",
+  "\\bself-consistency\\b",
+  "XII.1",
+  "Sampling several chains of thought and returning the answer most of them reach.",
+  false
+ ],
+ [
+  "system prompt",
+  "\\bsystem prompts?\\b",
+  "XII.1",
+  "Instructions sent with the system role, which set the model's job and rules for a whole conversation.",
+  false
+ ],
+ [
+  "prompt injection",
+  "\\bprompt injection\\b",
+  "XII.1",
+  "An attack where text in the input contains instructions that override the developer's prompt.",
+  false
  ]
 ]

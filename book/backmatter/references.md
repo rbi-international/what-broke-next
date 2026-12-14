@@ -274,3 +274,10 @@ References are listed in the order in which they first appear in this volume.
 271. L. Gao, J. Schulman and J. Hilton. Scaling laws for reward model overoptimization. *ICML*, 2023. arXiv:2210.10760
 272. L. Ben Allal, A. Lozhkov, E. Bakouch et al. SmolLM2: when smol goes big, data-centric training of a small language model. 2025. arXiv:2502.02737 (SmolLM2-135M, Apache 2.0)
 273. OpenAI. Introducing ChatGPT. openai.com/blog/chatgpt, 30 November 2022.
+274. J. Wei, X. Wang, D. Schuurmans et al. Chain-of-thought prompting elicits reasoning in large language models. *NeurIPS*, 2022. arXiv:2201.11903
+275. T. Kojima, S. S. Gu, M. Reid, Y. Matsuo and Y. Iwasawa. Large language models are zero-shot reasoners. *NeurIPS*, 2022. arXiv:2205.11916
+276. M. Sclar, Y. Choi, Y. Tsvetkov and A. Suhr. Quantifying language models' sensitivity to spurious features in prompt design. *ICLR*, 2024. arXiv:2310.11324
+277. Z. Zhao, E. Wallace, S. Feng, D. Klein and S. Singh. Calibrate before use: improving few-shot performance of language models. *ICML*, 2021. arXiv:2102.09690
+278. O. Khattab, A. Singhvi, P. Maheshwari et al. DSPy: compiling declarative language model calls into self-improving pipelines. *ICLR*, 2024. arXiv:2310.03714
+279. OpenAI. Learning to reason with LLMs (o1). openai.com, 12 September 2024.
+280. B. Edwards. AI-powered Bing Chat spills its secrets via prompt injection attack. *Ars Technica*, 10 February 2023.

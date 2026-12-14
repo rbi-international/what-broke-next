@@ -92,6 +92,12 @@ PARTS = [
         "problem": "A classifier can say that a picture is a 3, but it cannot draw one.",
         "dir": ROOT / "part10-generative-ai",
     },
+    {
+        "key": "XII", "title": "LLM Application Engineering", "volume": 4,
+        "sub": "Building with language models: prompts, structured output, tools (chapters released so far)",
+        "problem": "An assistant answers well when asked well, and a program needs its answers in a fixed shape.",
+        "dir": ROOT / "part12-llm-apps",
+    },
 ]
 
 
