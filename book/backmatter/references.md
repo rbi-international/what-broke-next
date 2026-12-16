@@ -301,3 +301,17 @@ References are listed in the order in which they first appear in this volume.
 298. Anthropic. "Introducing the Model Context Protocol." 25 November 2024. https://www.anthropic.com/news/model-context-protocol
 299. Civil Resolution Tribunal of British Columbia. *Moffatt v. Air Canada*, 2024 BCCRT 149, 14 February 2024. https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do
 300. OWASP GenAI Security Project. "LLM06:2025 Excessive Agency." OWASP Top 10 for LLM Applications, 2025. https://genai.owasp.org/llmrisk/llm062025-excessive-agency/
+301. S. Willison. "Prompt injection attacks against GPT-3." 12 September 2022. https://simonwillison.net/2022/Sep/12/prompt-injection/
+302. OpenAI. "GPT-4o mini: advancing cost-efficient intelligence." 18 July 2024. https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/
+303. OpenAI. "Chat Completions" API reference (`seed`, `logprobs`, `n`). https://platform.openai.com/docs/api-reference/chat
+304. OpenAI. "Introducing ChatGPT." 30 November 2022. https://openai.com/index/chatgpt/
+305. Q. McNemar. "Note on the sampling error of the difference between correlated proportions or percentages." *Psychometrika* 12(2):153-157, 1947. https://doi.org/10.1007/BF02295996
+306. M. Turpin, J. Michael, E. Perez and S. R. Bowman. "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting." *NeurIPS*, 2023. https://arxiv.org/abs/2305.04388
+307. D. H. Ackley, G. E. Hinton and T. J. Sejnowski. "A learning algorithm for Boltzmann machines." *Cognitive Science* 9(1):147-169, 1985. https://doi.org/10.1207/s15516709cog0901_7
+308. A. Holtzman, J. Buys, L. Du, M. Forbes and Y. Choi. "The Curious Case of Neural Text Degeneration." *ICLR*, 2020. https://arxiv.org/abs/1904.09751
+309. K. Greshake, S. Abdelnabi, S. Mishra et al. "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection." *AISec*, 2023. https://arxiv.org/abs/2302.12173
+310. OWASP GenAI Security Project. "OWASP Top 10 for LLM Applications 2025." https://genai.owasp.org/llm-top-10/
+311. K. Hines, G. Lopez, M. Hall et al. "Defending Against Indirect Prompt Injection Attacks With Spotlighting." arXiv:2403.14720, 2024. https://arxiv.org/abs/2403.14720
+312. OpenAI. "Learning to reason with LLMs." 12 September 2024. https://openai.com/index/learning-to-reason-with-llms/
+313. B. Edwards. "AI-powered Bing Chat spills its secrets via prompt injection attack." *Ars Technica*, 10 February 2023. https://arstechnica.com/information-technology/2023/02/ai-powered-bing-chat-spills-its-secrets-via-prompt-injection-attack/
+314. T. Warren. "These are Microsoft's Bing AI secret rules and why it says it's named Sydney." *The Verge*, 14 February 2023. https://www.theverge.com/23599441/microsoft-bing-ai-sydney-secret-rules
