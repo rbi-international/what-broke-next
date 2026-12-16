@@ -1,0 +1,627 @@
+{
+ "menu": {
+  "masala chai": 15,
+  "cold coffee": 45,
+  "samosa": 18,
+  "vada pav": 22,
+  "paneer roll": 65,
+  "veg puff": 25,
+  "poha": 30,
+  "bun maska": 20
+ },
+ "orders": [
+  {
+   "text": "Two masala chai to table 4",
+   "items": [
+    {
+     "item": "masala chai",
+     "qty": 2
+    }
+   ],
+   "table": 4,
+   "takeaway": false
+  },
+  {
+   "text": "One cold coffee and a samosa, table 9 please",
+   "items": [
+    {
+     "item": "cold coffee",
+     "qty": 1
+    },
+    {
+     "item": "samosa",
+     "qty": 1
+    }
+   ],
+   "table": 9,
+   "takeaway": false
+  },
+  {
+   "text": "3 vada pav, parcel",
+   "items": [
+    {
+     "item": "vada pav",
+     "qty": 3
+    }
+   ],
+   "table": null,
+   "takeaway": true
+  },
+  {
+   "text": "Table 2: one poha, one bun maska, two chai",
+   "items": [
+    {
+     "item": "bun maska",
+     "qty": 1
+    },
+    {
+     "item": "masala chai",
+     "qty": 2
+    },
+    {
+     "item": "poha",
+     "qty": 1
+    }
+   ],
+   "table": 2,
+   "takeaway": false
+  },
+  {
+   "text": "paneer roll x2 for table 11",
+   "items": [
+    {
+     "item": "paneer roll",
+     "qty": 2
+    }
+   ],
+   "table": 11,
+   "takeaway": false
+  },
+  {
+   "text": "Can I get four veg puffs packed to take away?",
+   "items": [
+    {
+     "item": "veg puff",
+     "qty": 4
+    }
+   ],
+   "table": null,
+   "takeaway": true
+  },
+  {
+   "text": "table 7 - 1 cold coffee, 1 paneer roll",
+   "items": [
+    {
+     "item": "cold coffee",
+     "qty": 1
+    },
+    {
+     "item": "paneer roll",
+     "qty": 1
+    }
+   ],
+   "table": 7,
+   "takeaway": false
+  },
+  {
+   "text": "Five samosas and five chais for table 3",
+   "items": [
+    {
+     "item": "masala chai",
+     "qty": 5
+    },
+    {
+     "item": "samosa",
+     "qty": 5
+    }
+   ],
+   "table": 3,
+   "takeaway": false
+  },
+  {
+   "text": "A bun maska please, I'm at table 6",
+   "items": [
+    {
+     "item": "bun maska",
+     "qty": 1
+    }
+   ],
+   "table": 6,
+   "takeaway": false
+  },
+  {
+   "text": "Two poha to go",
+   "items": [
+    {
+     "item": "poha",
+     "qty": 2
+    }
+   ],
+   "table": null,
+   "takeaway": true
+  },
+  {
+   "text": "One vada pav and one samosa at table 12",
+   "items": [
+    {
+     "item": "samosa",
+     "qty": 1
+    },
+    {
+     "item": "vada pav",
+     "qty": 1
+    }
+   ],
+   "table": 12,
+   "takeaway": false
+  },
+  {
+   "text": "Cold coffee for table 5",
+   "items": [
+    {
+     "item": "cold coffee",
+     "qty": 1
+    }
+   ],
+   "table": 5,
+   "takeaway": false
+  },
+  {
+   "text": "Table 8 wants three paneer rolls and three cold coffees",
+   "items": [
+    {
+     "item": "cold coffee",
+     "qty": 3
+    },
+    {
+     "item": "paneer roll",
+     "qty": 3
+    }
+   ],
+   "table": 8,
+   "takeaway": false
+  },
+  {
+   "text": "Six chai, takeaway, for the lab",
+   "items": [
+    {
+     "item": "masala chai",
+     "qty": 6
+    }
+   ],
+   "table": null,
+   "takeaway": true
+  },
+  {
+   "text": "one veg puff one samosa one chai table 1",
+   "items": [
+    {
+     "item": "masala chai",
+     "qty": 1
+    },
+    {
+     "item": "samosa",
+     "qty": 1
+    },
+    {
+     "item": "veg puff",
+     "qty": 1
+    }
+   ],
+   "table": 1,
+   "takeaway": false
+  },
+  {
+   "text": "Do chai aur ek samosa, table 10",
+   "items": [
+    {
+     "item": "masala chai",
+     "qty": 2
+    },
+    {
+     "item": "samosa",
+     "qty": 1
+    }
+   ],
+   "table": 10,
+   "takeaway": false
+  },
+  {
+   "text": "Teen vada pav parcel kar do",
+   "items": [
+    {
+     "item": "vada pav",
+     "qty": 3
+    }
+   ],
+   "table": null,
+   "takeaway": true
+  },
+  {
+   "text": "Ek cold coffee table 4 pe",
+   "items": [
+    {
+     "item": "cold coffee",
+     "qty": 1
+    }
+   ],
+   "table": 4,
+   "takeaway": false
+  },
+  {
+   "text": "Char bun maska, table number 3",
+   "items": [
+    {
+     "item": "bun maska",
+     "qty": 4
+    }
+   ],
+   "table": 3,
+   "takeaway": false
+  },
+  {
+   "text": "Two chai to table 4. Actually make that three.",
+   "items": [
+    {
+     "item": "masala chai",
+     "qty": 3
+    }
+   ],
+   "table": 4,
+   "takeaway": false
+  },
+  {
+   "text": "Table 9: two samosas, no wait, one samosa and one veg puff",
+   "items": [
+    {
+     "item": "samosa",
+     "qty": 1
+    },
+    {
+     "item": "veg puff",
+     "qty": 1
+    }
+   ],
+   "table": 9,
+   "takeaway": false
+  },
+  {
+   "text": "A samosa each for the four of us at table 2",
+   "items": [
+    {
+     "item": "samosa",
+     "qty": 4
+    }
+   ],
+   "table": 2,
+   "takeaway": false
+  },
+  {
+   "text": "Chai for me and my three friends, table 6",
+   "items": [
+    {
+     "item": "masala chai",
+     "qty": 4
+    }
+   ],
+   "table": 6,
+   "takeaway": false
+  },
+  {
+   "text": "Same again for table 5: two paneer rolls",
+   "items": [
+    {
+     "item": "paneer roll",
+     "qty": 2
+    }
+   ],
+   "table": 5,
+   "takeaway": false
+  },
+  {
+   "text": "Half a dozen veg puffs to take home",
+   "items": [
+    {
+     "item": "veg puff",
+     "qty": 6
+    }
+   ],
+   "table": null,
+   "takeaway": true
+  },
+  {
+   "text": "A dozen samosas for the department meeting, packed",
+   "items": [
+    {
+     "item": "samosa",
+     "qty": 12
+    }
+   ],
+   "table": null,
+   "takeaway": true
+  },
+  {
+   "text": "pls 2 coldcoffee tbl 3",
+   "items": [
+    {
+     "item": "cold coffee",
+     "qty": 2
+    }
+   ],
+   "table": 3,
+   "takeaway": false
+  },
+  {
+   "text": "1 masla chai n 1 bun muska @ table 7",
+   "items": [
+    {
+     "item": "bun maska",
+     "qty": 1
+    },
+    {
+     "item": "masala chai",
+     "qty": 1
+    }
+   ],
+   "table": 7,
+   "takeaway": false
+  },
+  {
+   "text": "2 pnr roll parcel",
+   "items": [
+    {
+     "item": "paneer roll",
+     "qty": 2
+    }
+   ],
+   "table": null,
+   "takeaway": true
+  },
+  {
+   "text": "vadapav x 2, samosa x 2, chai x 2 :) table 11",
+   "items": [
+    {
+     "item": "masala chai",
+     "qty": 2
+    },
+    {
+     "item": "samosa",
+     "qty": 2
+    },
+    {
+     "item": "vada pav",
+     "qty": 2
+    }
+   ],
+   "table": 11,
+   "takeaway": false
+  },
+  {
+   "text": "Could we have a poha and a coffee? Cold one. Table 4",
+   "items": [
+    {
+     "item": "cold coffee",
+     "qty": 1
+    },
+    {
+     "item": "poha",
+     "qty": 1
+    }
+   ],
+   "table": 4,
+   "takeaway": false
+  },
+  {
+   "text": "I'd like the paneer roll, and my friend wants the same. Table 3",
+   "items": [
+    {
+     "item": "paneer roll",
+     "qty": 2
+    }
+   ],
+   "table": 3,
+   "takeaway": false
+  },
+  {
+   "text": "Two chai, one without sugar, table 1",
+   "items": [
+    {
+     "item": "masala chai",
+     "qty": 2
+    }
+   ],
+   "table": 1,
+   "takeaway": false
+  },
+  {
+   "text": "Three samosas, extra chutney, for takeaway",
+   "items": [
+    {
+     "item": "samosa",
+     "qty": 3
+    }
+   ],
+   "table": null,
+   "takeaway": true
+  },
+  {
+   "text": "Veg puff and chai for table 12, and pack another veg puff for later",
+   "items": [
+    {
+     "item": "masala chai",
+     "qty": 1
+    },
+    {
+     "item": "veg puff",
+     "qty": 2
+    }
+   ],
+   "table": 12,
+   "takeaway": false
+  },
+  {
+   "text": "Cancel the poha, just one bun maska for table 8",
+   "items": [
+    {
+     "item": "bun maska",
+     "qty": 1
+    }
+   ],
+   "table": 8,
+   "takeaway": false
+  },
+  {
+   "text": "Table 5 here. Two cold coffees, and one more chai than coffees.",
+   "items": [
+    {
+     "item": "cold coffee",
+     "qty": 2
+    },
+    {
+     "item": "masala chai",
+     "qty": 3
+    }
+   ],
+   "table": 5,
+   "takeaway": false
+  },
+  {
+   "text": "Four of us at table 10: one vada pav each and two chais to share",
+   "items": [
+    {
+     "item": "masala chai",
+     "qty": 2
+    },
+    {
+     "item": "vada pav",
+     "qty": 4
+    }
+   ],
+   "table": 10,
+   "takeaway": false
+  },
+  {
+   "text": "One samosa. Table 6. Oh and a cold coffee too",
+   "items": [
+    {
+     "item": "cold coffee",
+     "qty": 1
+    },
+    {
+     "item": "samosa",
+     "qty": 1
+    }
+   ],
+   "table": 6,
+   "takeaway": false
+  },
+  {
+   "text": "Parcel: 1 poha 1 vada pav 1 paneer roll 1 cold coffee",
+   "items": [
+    {
+     "item": "cold coffee",
+     "qty": 1
+    },
+    {
+     "item": "paneer roll",
+     "qty": 1
+    },
+    {
+     "item": "poha",
+     "qty": 1
+    },
+    {
+     "item": "vada pav",
+     "qty": 1
+    }
+   ],
+   "table": null,
+   "takeaway": true
+  },
+  {
+   "text": "table seven, two bun maska",
+   "items": [
+    {
+     "item": "bun maska",
+     "qty": 2
+    }
+   ],
+   "table": 7,
+   "takeaway": false
+  },
+  {
+   "text": "Table eleven would like three chai please",
+   "items": [
+    {
+     "item": "masala chai",
+     "qty": 3
+    }
+   ],
+   "table": 11,
+   "takeaway": false
+  },
+  {
+   "text": "My usual: chai. I'm at table 9",
+   "items": [
+    {
+     "item": "masala chai",
+     "qty": 1
+    }
+   ],
+   "table": 9,
+   "takeaway": false
+  },
+  {
+   "text": "A paneer roll without onion and a cold coffee without ice, table 1",
+   "items": [
+    {
+     "item": "cold coffee",
+     "qty": 1
+    },
+    {
+     "item": "paneer roll",
+     "qty": 1
+    }
+   ],
+   "table": 1,
+   "takeaway": false
+  },
+  {
+   "text": "Two veg puffs, eat here, table 6",
+   "items": [
+    {
+     "item": "veg puff",
+     "qty": 2
+    }
+   ],
+   "table": 6,
+   "takeaway": false
+  },
+  {
+   "text": "Four chai and four samosas, we'll take them to the hostel",
+   "items": [
+    {
+     "item": "masala chai",
+     "qty": 4
+    },
+    {
+     "item": "samosa",
+     "qty": 4
+    }
+   ],
+   "table": null,
+   "takeaway": true
+  },
+  {
+   "text": "Whatever is quickest, two of them, table 2. Kidding, two veg puffs",
+   "items": [
+    {
+     "item": "veg puff",
+     "qty": 2
+    }
+   ],
+   "table": 2,
+   "takeaway": false
+  }
+ ]
+}

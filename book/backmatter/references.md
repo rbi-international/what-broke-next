@@ -281,3 +281,23 @@ References are listed in the order in which they first appear in this volume.
 278. O. Khattab, A. Singhvi, P. Maheshwari et al. DSPy: compiling declarative language model calls into self-improving pipelines. *ICLR*, 2024. arXiv:2310.03714
 279. OpenAI. Learning to reason with LLMs (o1). openai.com, 12 September 2024.
 280. B. Edwards. AI-powered Bing Chat spills its secrets via prompt injection attack. *Ars Technica*, 10 February 2023.
+281. OpenAI. "Function calling and other API updates." 13 June 2023. https://openai.com/index/function-calling-and-other-api-updates
+282. OpenAI. "Introducing Structured Outputs in the API." 6 August 2024. https://openai.com/index/introducing-structured-outputs-in-the-api/
+283. T. Bray (ed.). "The JavaScript Object Notation (JSON) Data Interchange Format." RFC 8259, IETF, 2017. https://www.rfc-editor.org/rfc/rfc8259
+284. OpenAI. "New models and developer products announced at DevDay." 6 November 2023. https://openai.com/index/new-models-and-developer-products-announced-at-devday/
+285. B. T. Willard and R. Louf. "Efficient Guided Generation for Large Language Models." arXiv:2307.09702, 2023. https://arxiv.org/abs/2307.09702
+286. A. Wright, H. Andrews, B. Hutton and G. Dennis. "JSON Schema: A Media Type for Describing JSON Documents." Draft 2020-12. https://json-schema.org/draft/2020-12/json-schema-core
+287. J. Berman and contributors. `jsonschema`: an implementation of JSON Schema for Python. https://python-jsonschema.readthedocs.io
+288. E. B. Wilson. "Probable inference, the law of succession, and statistical inference." *Journal of the American Statistical Association* 22(158):209-212, 1927. https://doi.org/10.1080/01621459.1927.10502953
+289. A. Agresti and B. A. Coull. "Approximate is better than 'exact' for interval estimation of binomial proportions." *The American Statistician* 52(2):119-126, 1998. https://doi.org/10.1080/00031305.1998.10480550
+290. S. Colvin and contributors. Pydantic documentation. https://docs.pydantic.dev
+291. N. De Cao, G. Izacard, S. Riedel and F. Petroni. "Autoregressive Entity Retrieval." *ICLR*, 2021. https://arxiv.org/abs/2010.00904
+292. Hugging Face. "Generation" (`prefix_allowed_tokens_fn`), Transformers documentation. https://huggingface.co/docs/transformers/main_classes/text_generation
+293. Y. Dong, C. F. Ruan, Y. Cai et al. "XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models." *MLSys*, 2025. https://arxiv.org/abs/2411.15100
+294. Z. R. Tam, C.-K. Wu, Y.-L. Tsai, C.-Y. Lin, H.-y. Lee and Y.-N. Chen. "Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models." *EMNLP Industry Track*, 2024. https://arxiv.org/abs/2408.02442
+295. T. Schick, J. Dwivedi-Yu, R. Dessì et al. "Toolformer: Language Models Can Teach Themselves to Use Tools." *NeurIPS*, 2023. https://arxiv.org/abs/2302.04761
+296. S. G. Patil, T. Zhang, X. Wang and J. E. Gonzalez. "Gorilla: Large Language Model Connected with Massive APIs." arXiv:2305.15334, 2023. https://arxiv.org/abs/2305.15334
+297. S. G. Patil, H. Mao, F. Yan et al. "The Berkeley Function Calling Leaderboard (BFCL): From Tool Use to Agentic Evaluation of Large Language Models." *ICML*, PMLR 267:48371-48392, 2025. https://proceedings.mlr.press/v267/patil25a.html
+298. Anthropic. "Introducing the Model Context Protocol." 25 November 2024. https://www.anthropic.com/news/model-context-protocol
+299. Civil Resolution Tribunal of British Columbia. *Moffatt v. Air Canada*, 2024 BCCRT 149, 14 February 2024. https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do
+300. OWASP GenAI Security Project. "LLM06:2025 Excessive Agency." OWASP Top 10 for LLM Applications, 2025. https://genai.owasp.org/llmrisk/llm062025-excessive-agency/

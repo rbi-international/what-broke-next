@@ -95,3 +95,21 @@ Add a new term to the glossary in the chapter that teaches it.
 Chapters and code never thank anyone. Teachers, courses and data providers are thanked only in the README's
 Acknowledgements and the book's Acknowledgements page (`book/frontmatter/04_acknowledgements.md`). Inside chapters,
 sources appear only as citations: papers in the paper corner and references, datasets with their licence.
+
+## Depth and references (every chapter, from December 2026)
+
+A chapter is a textbook chapter, not a set of notes around code. For every idea:
+
+1. **Explain it properly.** Several paragraphs: the intuition, why it works, what it assumes, and where it fails.
+   A reader who skips the code should still understand the idea.
+2. **Work a small example by hand** before the code: small numbers, every step shown, so the code's output can be
+   predicted.
+3. **Read the output.** After each code cell that prints or plots something, a short paragraph says what the
+   output shows, which numbers matter and why they came out that way.
+4. **Common mistakes.** Each main idea ends with a short "⚠️ Common mistakes" box: where students usually go wrong.
+5. **Justify claims with references.** Every statement about the world that this notebook does not itself measure
+   (a date, who showed what, a number from a paper, a claim about how a product works, a court case) carries a
+   numbered citation such as [3]. Each chapter ends with a **References** section listing those numbers with
+   authors, title, venue, year and a link (arXiv, DOI, official page). Numbers measured in the notebook need no
+   citation: say that they were measured here. Every reference is checked against its source before it is used,
+   and every chapter's references are also merged into `book/backmatter/references.md`.

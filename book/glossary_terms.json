@@ -992,5 +992,54 @@
   "XII.1",
   "An attack where text in the input contains instructions that override the developer's prompt.",
   false
+ ],
+ [
+  "JSON Schema",
+  "\\bJSON Schemas?\\b",
+  "XII.2",
+  "A standard, itself written in JSON, for describing the expected shape of JSON data: keys, types and allowed values.",
+  false
+ ],
+ [
+  "structured output",
+  "\\bstructured output\\b",
+  "XII.2",
+  "A model setting that guarantees the reply matches a given JSON Schema, by constrained decoding.",
+  false
+ ],
+ [
+  "JSON mode",
+  "\\bJSON mode\\b",
+  "XII.2",
+  "A model setting that guarantees the reply is valid JSON, of any shape.",
+  false
+ ],
+ [
+  "constrained decoding",
+  "\\bconstrained decoding\\b",
+  "XII.2",
+  "Generating text while masking every token that would break a required format, so only valid output can be written.",
+  false
+ ],
+ [
+  "function calling",
+  "\\bfunction calling\\b|\\btool use\\b",
+  "XII.2",
+  "Letting a model reply with a request to call a described function, which the program validates and runs.",
+  false
+ ],
+ [
+  "Wilson interval",
+  "\\bWilson interval\\b",
+  "XII.2",
+  "A confidence interval for a proportion that stays sensible near 0% and 100%, unlike the Wald shortcut.",
+  false
+ ],
+ [
+  "Pydantic",
+  "\\bPydantic\\b",
+  "XII.2",
+  "A Python library that validates data against classes with type hints and custom rules.",
+  true
  ]
 ]

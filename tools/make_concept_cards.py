@@ -4095,6 +4095,120 @@ def prompting_timeline():
     save(fig, "prompting_timeline.png")
 
 
+def structured_output_card():
+    H = 700
+    fig, ax = card(H, "From a message to a ticket", "The same order, asked for three ways")
+    cell(ax, 40, 105, 1020, 50, "\"Do chai aur ek samosa, table 10\"", BLUE, BLUE_F, size=13)
+    cols = [("\"Reply in JSON\"", "```json\n{\"order\": [\n  {\"name\": \"chai\",\n   \"quantity\": 2}, ...\n```",
+             "fences, own key names,\n\"chai\" not on the menu", PEN, "#fde8ec"),
+            ("JSON mode", "{\"items\": [\n  {\"item\": \"chai\",\n   \"count\": 2}, ...],\n \"table\": \"10\"}",
+             "valid JSON,\nbut any shape", ORANGE, ORANGE_F),
+            ("strict schema", "{\"items\": [\n  {\"item\": \"masala chai\",\n   \"qty\": 2}, ...],\n \"table\": 10,\n \"takeaway\": false}",
+             "always the shape\nthe program expects", GREEN, GREEN_F)]
+    for i, (head, body, verdict, col, fill) in enumerate(cols):
+        x = 40 + i * 345
+        cell(ax, x, 185, 330, 275, "", col, fill)
+        ax.text(x + 18, 215, head, fontsize=13.5, color=col, fontweight="bold")
+        ax.text(x + 18, 245, body, fontsize=11, color=INK, family="monospace", va="top", linespacing=1.4)
+        ax.text(x + 18, 400, verdict, fontsize=11.5, color=INK, va="top", linespacing=1.3)
+    ax.text(40, 495, "A program cannot read a paragraph, and it cannot guess that \"quantity\" means \"qty\". A schema writes",
+            fontsize=12.3, color=INK)
+    ax.text(40, 521, "down the exact keys, types and allowed values; strict mode makes every reply match it. The shape is",
+            fontsize=12.3, color=INK)
+    ax.text(40, 547, "then guaranteed. Whether the numbers inside are right still has to be measured.", fontsize=12.3,
+            color=INK)
+    scribble(ax, 640, 625, "same shape, every single time", size=15, rotation=-2)
+    save(fig, "structured_output_card.png")
+
+
+def constrained_decoding_card():
+    H = 680
+    fig, ax = card(H, "Constrained decoding: only allowed tokens survive",
+                   "Before each pick, tokens that would break the format get probability zero")
+    toks = [("Sorry", 0.31, False), ("I", 0.22, False), ("order", 0.18, True), ("The", 0.12, False),
+            ("comp", 0.09, True), ("question", 0.05, True), ("pr", 0.03, True)]
+    ax.text(150, 125, "model's next-token probabilities", ha="center", fontsize=12.5, color=INK, fontweight="bold")
+    ax.text(820, 125, "after the mask, renormalised", ha="center", fontsize=12.5, color=INK, fontweight="bold")
+    allowed_total = sum(p for _, p, a in toks if a)
+    for i, (w, p, ok) in enumerate(toks):
+        y = 150 + i * 46
+        ax.text(110, y + 22, w, ha="right", fontsize=12, color=INK, family="monospace")
+        ax.add_patch(plt.Rectangle((120, y + 4), 600 * p, 28, color=GREEN if ok else PEN, alpha=0.75))
+        ax.text(126 + 600 * p, y + 23, f"{p:.2f}", fontsize=10.5, color=INK)
+        if ok:
+            q = p / allowed_total
+            ax.text(690, y + 22, w, ha="right", fontsize=12, color=INK, family="monospace")
+            ax.add_patch(plt.Rectangle((700, y + 4), 300 * q, 28, color=GREEN, alpha=0.75))
+            ax.text(706 + 300 * q, y + 23, f"{q:.2f}", fontsize=10.5, color=INK)
+        else:
+            ax.text(690, y + 22, w, ha="right", fontsize=12, color=QUIET, family="monospace")
+            ax.text(700, y + 22, "0  (masked)", fontsize=10.5, color=QUIET)
+    ax.text(40, 500, "Allowed means: this token can still begin or continue one of the valid replies (here, one of the",
+            fontsize=12.3, color=INK)
+    ax.text(40, 526, "four labels). Dividing by the allowed total keeps their order and makes them sum to 1. Nothing",
+            fontsize=12.3, color=INK)
+    ax.text(40, 552, "outside the format can ever be written, but the model can still pick the wrong valid answer.",
+            fontsize=12.3, color=INK)
+    scribble(ax, 640, 615, "the format is enforced, not requested", size=15, rotation=-2)
+    save(fig, "constrained_decoding_card.png")
+
+
+def function_calling_card():
+    H = 700
+    fig, ax = card(H, "The function calling loop", "The model asks; the program decides and runs")
+    boxes = [(40, 120, "student", "\"Is there any poha left?\"", BLUE, BLUE_F),
+             (380, 120, "model", "tool_calls:\ncheck_stock({\"item\": \"poha\"})", PURPLE, PURPLE_F),
+             (720, 120, "program", "checks the arguments,\nruns check_stock: left = 0", GREEN, GREEN_F),
+             (720, 330, "tool message", "{\"item\": \"poha\", \"left\": 0}", ORANGE, ORANGE_F),
+             (380, 330, "model", "\"Sorry, poha is finished\nfor today.\"", PURPLE, PURPLE_F),
+             (40, 330, "student", "reads the answer", BLUE, BLUE_F)]
+    for x, y, head, body, col, fill in boxes:
+        cell(ax, x, y, 300, 130, "", col, fill)
+        ax.text(x + 16, y + 30, head, fontsize=13, color=col, fontweight="bold")
+        ax.text(x + 16, y + 62, body, fontsize=11.3, color=INK, family="monospace", va="top", linespacing=1.35)
+    arrows = [((340, 185), (380, 185)), ((680, 185), (720, 185)), ((870, 250), (870, 330)),
+              ((720, 395), (680, 395)), ((380, 395), (340, 395))]
+    for (x1, y1), (x2, y2) in arrows:
+        ax.annotate("", xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.8))
+    ax.text(40, 515, "The model never touches the stock list. It writes a request in a fixed JSON shape; the program",
+            fontsize=12.3, color=INK)
+    ax.text(40, 541, "validates it, runs the real function and sends the result back. The loop repeats until the model",
+            fontsize=12.3, color=INK)
+    ax.text(40, 567, "answers in text, or the program stops it.", fontsize=12.3, color=INK)
+    scribble(ax, 640, 635, "the program holds the keys", size=15, rotation=-2)
+    save(fig, "function_calling_card.png")
+
+
+def structured_timeline():
+    H = 720
+    fig, ax = card(H, "From prose to programs", "How models learned to fill forms and ask for functions")
+    events = [
+        ("Feb 2023", "Schick\net al.", "Meta", "Toolformer: a model\nlabels its own text\nwith tool calls", BLUE, BLUE_F),
+        ("May 2023", "Patil\net al.", "Berkeley", "Gorilla: correct\ncalls to thousands\nof APIs", BLUE, BLUE_F),
+        ("Jun 2023", "Function\ncalling", "OpenAI", "Models return a\nfunction name and\nJSON arguments", GREEN, GREEN_F),
+        ("Jul 2023", "Willard,\nLouf", "Outlines", "Grammar-constrained\ndecoding at\nalmost no cost", PURPLE, PURPLE_F),
+        ("Nov 2023", "JSON\nmode", "OpenAI", "Always valid\nJSON, any\nshape", ORANGE, ORANGE_F),
+        ("Aug 2024", "Structured\nOutputs", "OpenAI", "Replies match the\ngiven schema:\n100% on their test", GREEN, GREEN_F),
+        ("Aug 2024", "Tam\net al.", "Appier, NTU", "Strict formats\ncan cost\nreasoning", PEN, "#fde8ec")]
+    ax.plot([60, 1040], [300, 300], color=QUIET, lw=2)
+    for i, (yr, who, org, what, col, fill) in enumerate(events):
+        x = 78 + i * 152
+        ax.plot([x], [300], "o", color=col, ms=11)
+        ax.text(x, 270, yr, ha="center", fontsize=12.5, fontweight="bold", color=col)
+        ax.text(x, 190, who, ha="center", va="center", fontsize=11.5, color=INK, fontweight="bold")
+        ax.text(x, 240, org, ha="center", va="center", fontsize=10, color=QUIET)
+        cell(ax, x - 74, 330, 148, 120, "", col, fill)
+        ax.text(x, 390, what, ha="center", va="center", fontsize=10.2, color=INK, linespacing=1.35)
+    ax.text(40, 510, "Research taught models to call tools; providers turned it into an API; constrained decoding turned",
+            fontsize=12.3, color=INK)
+    ax.text(40, 536, "\"usually the right shape\" into \"always the right shape\". The open question moved from the shape",
+            fontsize=12.3, color=INK)
+    ax.text(40, 562, "of an answer to whether its content is right, and whether the call should run at all.",
+            fontsize=12.3, color=INK)
+    scribble(ax, 640, 630, "first the form, then the function", size=15, rotation=-2)
+    save(fig, "structured_timeline.png")
+
+
 if __name__ == "__main__":
     vector_two_views()
     norms_grid()
@@ -4221,3 +4335,7 @@ if __name__ == "__main__":
     chain_of_thought_card()
     temperature_card()
     prompting_timeline()
+    structured_output_card()
+    constrained_decoding_card()
+    function_calling_card()
+    structured_timeline()

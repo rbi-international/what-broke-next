@@ -29,3 +29,5 @@ en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_
 # Part IX: language models
 transformers>=4.57
 openai>=1.50
+jsonschema>=4.20
+pydantic>=2.6
