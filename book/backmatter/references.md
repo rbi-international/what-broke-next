@@ -315,3 +315,19 @@ References are listed in the order in which they first appear in this volume.
 312. OpenAI. "Learning to reason with LLMs." 12 September 2024. https://openai.com/index/learning-to-reason-with-llms/
 313. B. Edwards. "AI-powered Bing Chat spills its secrets via prompt injection attack." *Ars Technica*, 10 February 2023. https://arstechnica.com/information-technology/2023/02/ai-powered-bing-chat-spills-its-secrets-via-prompt-injection-attack/
 314. T. Warren. "These are Microsoft's Bing AI secret rules and why it says it's named Sydney." *The Verge*, 14 February 2023. https://www.theverge.com/23599441/microsoft-bing-ai-sydney-secret-rules
+315. D. Holth. "PEP 427: The Wheel Binary Package Format 1.0." Python Enhancement Proposals, 2012. https://peps.python.org/pep-0427/
+316. Anaconda, Inc. "Leadership" (company history). https://www.anaconda.com/leadership/
+317. Wikipedia contributors. "Anaconda (Python distribution)." Wikipedia. https://en.wikipedia.org/wiki/Anaconda_(Python_distribution)
+318. Wikipedia contributors. "Travis Oliphant." Wikipedia. https://en.wikipedia.org/wiki/Travis_Oliphant
+319. conda contributors. "Managing environments." conda user guide. https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-environments.html
+320. Python Software Foundation. "shutil.which." Python 3 standard library documentation. https://docs.python.org/3/library/shutil.html#shutil.which
+321. Python Software Foundation. "Why is it called Python?" General Python FAQ. https://docs.python.org/3/faq/general.html#why-is-it-called-python
+322. Anaconda, Inc. "Anaconda Terms of Service." https://www.anaconda.com/legal/terms-of-service
+323. Anaconda, Inc. "Update on Anaconda's Terms of Service for Academia and Research." https://www.anaconda.com/blog/update-on-anacondas-terms-of-service-for-academia-and-research
+324. conda-forge contributors. "Miniforge." https://github.com/conda-forge/miniforge
+325. conda contributors. "Conda 23.10.0: libmamba is now the default solver." 6 November 2023. https://conda.org/blog/2023-11-06-conda-23-10-0-release
+326. IPython developers. "Installing the IPython kernel: kernels for different environments." https://ipython.readthedocs.io/en/stable/install/kernel_install.html
+327. Python Software Foundation. "sys: System-specific parameters and functions." https://docs.python.org/3/library/sys.html
+328. Python Software Foundation. "importlib.util.find_spec." https://docs.python.org/3/library/importlib.html#importlib.util.find_spec
+329. conda contributors. "conda-lock." https://github.com/conda/conda-lock
+330. prefix.dev. "pixi." https://github.com/prefix-dev/pixi
