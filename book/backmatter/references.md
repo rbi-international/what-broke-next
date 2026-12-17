@@ -395,3 +395,16 @@ References are listed in the order in which they first appear in this volume.
 392. GitHub. "Token authentication requirements for Git operations." The GitHub Blog, 15 December 2020. https://github.blog/2020-12-15-token-authentication-requirements-for-git-operations/
 393. A. Freund. "backdoor in upstream xz/liblzma leading to ssh server compromise." oss-security mailing list, 29 March 2024. https://www.openwall.com/lists/oss-security/2024/03/29/4
 394. Wikipedia contributors. "XZ Utils backdoor." Wikipedia. https://en.wikipedia.org/wiki/XZ_Utils_backdoor
+395. Wikipedia contributors. "Visual Studio Code." Wikipedia (announcement on 29 April 2015; MIT-licensed source on 18 November 2015). https://en.wikipedia.org/wiki/Visual_Studio_Code
+396. Microsoft. "Language Server Protocol Specification" and overview. https://microsoft.github.io/language-server-protocol/
+397. Visual Studio Magazine. "Stack Overflow 2026 Survey: VS Code Leads, Visual Studio Takes Third." 6 October 2026. https://visualstudiomagazine.com/articles/2026/10/06/stack-overflow-2026-survey-vs-code-leads-visual-studio-takes-third.aspx
+398. GitHub Docs. "The github.dev web-based editor." https://docs.github.com/en/codespaces/the-githubdev-web-based-editor
+399. S. Edirimannage et al. "Developers Are Victims Too: A Comprehensive Analysis of The VS Code Extension Ecosystem." arXiv:2411.07479, 2024. https://arxiv.org/abs/2411.07479
+400. ReversingLabs. "Malicious VS Code extensions hide malware in fake images" (campaign of 19 extensions; rise of Marketplace malware in 2025). December 2025. https://www.reversinglabs.com/blog/malicious-vs-code-fake-image
+401. Microsoft. "Workspace Trust." Visual Studio Code documentation. https://code.visualstudio.com/docs/editing/workspaces/workspace-trust
+402. Astral. "ruff-vscode: A Visual Studio Code extension for Ruff." https://github.com/astral-sh/ruff-vscode
+403. Astral. "Editor integrations" (the Ruff language server, `ruff server`). https://docs.astral.sh/ruff/editors/
+404. Python Software Foundation. "sys.settrace." Python documentation. https://docs.python.org/3/library/sys.html#sys.settrace
+405. Python Software Foundation. "bdb: Debugger framework." Python documentation. https://docs.python.org/3/library/bdb.html
+406. M. Shannon. "PEP 669: Low Impact Monitoring for CPython." https://peps.python.org/pep-0669/
+407. Microsoft. "Debug Adapter Protocol." https://microsoft.github.io/debug-adapter-protocol/
