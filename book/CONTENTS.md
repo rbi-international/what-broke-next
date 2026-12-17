@@ -27,6 +27,7 @@ Status: ✅ available, ✍️ being written, ⬜ planned.
 | 0.12 | SQL II: thinking in sets | subqueries, CTEs, window functions, NULLs, indexes, query plans, SQL from pandas | ⬜ |
 | 0.13 | PostgreSQL and MySQL | servers and clients, schemas, keys, normalisation, transactions (ACID), PostgreSQL versus MySQL, psycopg, SQLAlchemy | ⬜ |
 | 0.14 | NoSQL: MongoDB and Redis | documents versus tables, MongoDB queries and aggregation, Redis keys, caching, expiry, queues; CAP and when to pick which | ⬜ |
+| 0.15 | Portfolio project: a reproducible, reviewed Python project | environment file, tests, CI, README with results, pull-request history; uses every tool of Part 0 | ⬜ |
 
 ### Part I. The Language of Learning: maths and statistics for AI
 
