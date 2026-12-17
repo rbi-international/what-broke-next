@@ -5,12 +5,14 @@ Readers can then tell when it was tested and what to upgrade.
 
 import datetime
 import platform
+import shutil
+import subprocess
 import sys
 from importlib import metadata
 
 
-def tested_with(packages=(), models=()):
-    """Print this run's date, Python, system, and each package and model version."""
+def tested_with(packages=(), models=(), tools=()):
+    """Print the run date, Python, system, and package, model and tool versions."""
     today = datetime.date.today().isoformat()
     print(f"Run on      : {today}")
     print(f"Python      : {platform.python_version()} ({sys.implementation.name})")
@@ -23,3 +25,10 @@ def tested_with(packages=(), models=()):
         print(f"{name:12s}: {version}")
     for name in models:
         print(f"model       : {name}")
+    for name in tools:
+        if shutil.which(name) is None:
+            print(f"{name:12s}: not found")
+            continue
+        done = subprocess.run([name, "--version"], capture_output=True, text=True)
+        out = done.stdout.strip()
+        print(f"{name:12s}: {out.splitlines()[0] if out else 'unknown'}")

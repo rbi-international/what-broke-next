@@ -361,3 +361,18 @@ References are listed in the order in which they first appear in this volume.
 358. Astral. "Fix safety." Ruff documentation. https://docs.astral.sh/ruff/linter/#fix-safety
 359. Astral. "ty: An extremely fast Python type checker." https://github.com/astral-sh/ty
 360. J. Lehtosalo and contributors. "mypy: Optional static typing for Python." https://mypy-lang.org/
+361. Wikipedia contributors. "Git." Wikipedia (history, BitKeeper, the README, SHAttered response). https://en.wikipedia.org/wiki/Git
+362. S. Chacon and B. Straub. "Getting Started: What is Git?" *Pro Git*, 2nd ed. Apress, 2014. https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F
+363. S. Chacon and B. Straub. "Git Internals: Git Objects." *Pro Git*, 2nd ed. Apress, 2014. https://git-scm.com/book/en/v2/Git-Internals-Git-Objects
+364. M. Stevens, E. Bursztein, P. Karpman, A. Albertini and Y. Markov. "The first collision for full SHA-1." CRYPTO 2017. https://shattered.io/
+365. J. Corbet. "Git considers SHA-256, Rust, LLMs, and more." LWN.net, 21 October 2025. https://lwn.net/Articles/1042172/
+366. The Git project. "BreakingChanges: upcoming breaking changes for Git 3.0." https://git-scm.com/docs/BreakingChanges
+367. E. W. Myers. "An O(ND) difference algorithm and its variations." *Algorithmica* 1, 251-266, 1986. https://doi.org/10.1007/BF01840446
+368. The Git project. "--diff-algorithm" option (myers is the default). https://git-scm.com/docs/diff-algorithm-option
+369. The Git project. "gitignore: Specifies intentionally untracked files to ignore." https://git-scm.com/docs/gitignore
+370. GitGuardian. "The State of Secrets Sprawl 2026." March 2026. https://www.gitguardian.com/state-of-secrets-sprawl-report-2026
+371. The Git project. "git-commit," Discussion section on commit messages. https://git-scm.com/docs/git-commit
+372. Conventional Commits 1.0.0. https://www.conventionalcommits.org/en/v1.0.0/
+373. R. Potvin and J. Levenberg. "Why Google stores billions of lines of code in a single repository." *Communications of the ACM* 59(7), 78-87, 2016. https://doi.org/10.1145/2854146
+374. B. Harry. "The largest Git repo on the planet." Microsoft DevBlogs, 24 May 2017. https://devblogs.microsoft.com/bharry/the-largest-git-repo-on-the-planet/
+375. D. Goode. "Sapling: Source control that's user-friendly and scalable." Engineering at Meta, 15 November 2022. https://engineering.fb.com/2022/11/15/open-source/sapling-source-control-scalable/
