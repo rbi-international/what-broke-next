@@ -376,3 +376,12 @@ References are listed in the order in which they first appear in this volume.
 373. R. Potvin and J. Levenberg. "Why Google stores billions of lines of code in a single repository." *Communications of the ACM* 59(7), 78-87, 2016. https://doi.org/10.1145/2854146
 374. B. Harry. "The largest Git repo on the planet." Microsoft DevBlogs, 24 May 2017. https://devblogs.microsoft.com/bharry/the-largest-git-repo-on-the-planet/
 375. D. Goode. "Sapling: Source control that's user-friendly and scalable." Engineering at Meta, 15 November 2022. https://engineering.fb.com/2022/11/15/open-source/sapling-source-control-scalable/
+376. Apache Subversion. "Subversion 1.5 Release Notes: Merge tracking." 2008. https://subversion.apache.org/docs/release-notes/1.5.html
+377. S. Chacon and B. Straub. "Git Branching: Branches in a Nutshell." *Pro Git*, 2nd ed. Apress, 2014. https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell
+378. L. Torvalds. Reply on the 66-parent merge commit 2cde51fbd0f3, Linux kernel mailing list, 21 January 2014. https://lkml.org/lkml/2014/1/21/361
+379. The Git project. "git-merge-base: Find as good common ancestors as possible for a merge." https://git-scm.com/docs/git-merge-base
+380. The Git project. "merge-strategies: ort." https://git-scm.com/docs/merge-strategies
+381. S. Khanna, K. Kunal and B. C. Pierce. "A formal investigation of diff3." FSTTCS 2007, LNCS 4855, 485-496. https://doi.org/10.1007/978-3-540-77050-3_40
+382. S. Chacon and B. Straub. "Git Branching: Rebasing" (The Perils of Rebasing). *Pro Git*, 2nd ed. Apress, 2014. https://git-scm.com/book/en/v2/Git-Branching-Rebasing
+383. T. Winters, T. Manshreck and H. Wright (eds.). "Version Control and Branch Management." *Software Engineering at Google*, ch. 16. O'Reilly, 2020. https://abseil.io/resources/swe-book/html/ch16.html
+384. GitHub. "GitHub merge queue is generally available." The GitHub Blog, 12 July 2023. https://github.blog/news-insights/product-news/github-merge-queue-is-generally-available/
