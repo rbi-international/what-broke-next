@@ -385,3 +385,13 @@ References are listed in the order in which they first appear in this volume.
 382. S. Chacon and B. Straub. "Git Branching: Rebasing" (The Perils of Rebasing). *Pro Git*, 2nd ed. Apress, 2014. https://git-scm.com/book/en/v2/Git-Branching-Rebasing
 383. T. Winters, T. Manshreck and H. Wright (eds.). "Version Control and Branch Management." *Software Engineering at Google*, ch. 16. O'Reilly, 2020. https://abseil.io/resources/swe-book/html/ch16.html
 384. GitHub. "GitHub merge queue is generally available." The GitHub Blog, 12 July 2023. https://github.blog/news-insights/product-news/github-merge-queue-is-generally-available/
+385. Wikipedia contributors. "GitHub." Wikipedia (launch in 2008, the 2018 Microsoft acquisition and its reception). https://en.wikipedia.org/wiki/GitHub
+386. GitHub. "Octoverse: A new developer joins GitHub every second as AI leads TypeScript to #1." The GitHub Blog, 28 October 2025. https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/
+387. GitHub. "GitHub Archive Program: the journey of the world's open source code to the Arctic." The GitHub Blog, 16 July 2020. https://github.blog/open-source/maintainers/github-archive-program-the-journey-of-the-worlds-open-source-code-to-the-arctic/
+388. The Git project. "git-push," including "Note about fast-forwards" and `--force-with-lease`. https://git-scm.com/docs/git-push
+389. The Git project. "gitrevisions: Specifying ranges" (the `..` and `...` notations). https://git-scm.com/docs/gitrevisions
+390. A. Bacchelli and C. Bird. "Expectations, outcomes, and challenges of modern code review." ICSE 2013, 712-721. https://doi.org/10.1109/ICSE.2013.6606617
+391. C. Sadowski, E. Söderberg, L. Church, M. Sipko and A. Bacchelli. "Modern code review: a case study at Google." ICSE-SEIP 2018, 181-190. https://doi.org/10.1145/3183519.3183525
+392. GitHub. "Token authentication requirements for Git operations." The GitHub Blog, 15 December 2020. https://github.blog/2020-12-15-token-authentication-requirements-for-git-operations/
+393. A. Freund. "backdoor in upstream xz/liblzma leading to ssh server compromise." oss-security mailing list, 29 March 2024. https://www.openwall.com/lists/oss-security/2024/03/29/4
+394. Wikipedia contributors. "XZ Utils backdoor." Wikipedia. https://en.wikipedia.org/wiki/XZ_Utils_backdoor
