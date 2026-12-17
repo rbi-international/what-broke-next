@@ -349,3 +349,15 @@ References are listed in the order in which they first appear in this volume.
 346. Python Software Foundation. "tomllib: Parse TOML files." https://docs.python.org/3/library/tomllib.html
 347. conda contributors. "Managing environments: Using pip in an environment." https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-environments.html#using-pip-in-an-environment
 348. Astral. "uv: Python packaging in Rust." February 2024. https://astral.sh/blog/uv
+349. G. van Rossum, B. Warsaw and A. Coghlan. "PEP 8: Style Guide for Python Code." 2001. https://peps.python.org/pep-0008/
+350. Python Software Foundation and contributors. "Black: The uncompromising code formatter" (documentation, including the AST equivalence check). https://black.readthedocs.io/
+351. Astral. "Ruff" documentation, including "The Ruff Formatter." https://docs.astral.sh/ruff/formatter/
+352. B. Warsaw, J. Hylton, D. Goodger and A. Coghlan. "PEP 1: PEP Purpose and Guidelines." https://peps.python.org/pep-0001/
+353. T. Peters. "PEP 20: The Zen of Python." https://peps.python.org/pep-0020/
+354. D. Goodger and G. van Rossum. "PEP 257: Docstring Conventions." https://peps.python.org/pep-0257/
+355. G. van Rossum, J. Lehtosalo and Ł. Langa. "PEP 484: Type Hints." https://peps.python.org/pep-0484/
+356. Python Software Foundation. "ast: Abstract Syntax Trees." https://docs.python.org/3/library/ast.html
+357. Astral. "Rules." Ruff documentation. https://docs.astral.sh/ruff/rules/
+358. Astral. "Fix safety." Ruff documentation. https://docs.astral.sh/ruff/linter/#fix-safety
+359. Astral. "ty: An extremely fast Python type checker." https://github.com/astral-sh/ty
+360. J. Lehtosalo and contributors. "mypy: Optional static typing for Python." https://mypy-lang.org/
