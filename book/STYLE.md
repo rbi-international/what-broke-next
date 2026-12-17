@@ -113,3 +113,29 @@ A chapter is a textbook chapter, not a set of notes around code. For every idea:
    authors, title, venue, year and a link (arXiv, DOI, official page). Numbers measured in the notebook need no
    citation: say that they were measured here. Every reference is checked against its source before it is used,
    and every chapter's references are also merged into `book/backmatter/references.md`.
+
+## Tested with, and how to update (every chapter)
+
+Just before **References**, every chapter has a section **🧪 Tested with, and how to update**:
+
+1. A code cell calling `bookkit.tested.tested_with(packages=[...], models=[...])`. Its output records the date the
+   notebook was last run, the Python version, the operating system, and the version of every package and model the
+   chapter depends on. Because it is output, not text, it is always true for the saved run.
+2. A short **"When things change"** box naming what in this chapter is most likely to go out of date (a model name,
+   an API parameter, a licence, an installer link, a library function) and how a reader can update it: which line to
+   change, what to rerun, and which numbers in the prose will then need checking.
+
+Chapters on fast-moving topics (LLM APIs, agents, cloud) also say at the top: "Last checked: <month year>".
+
+## Portfolio project (every Part)
+
+Each Part ends with a **portfolio project** chapter: one project that uses the whole Part, built the way a job
+would expect (a repository with an environment file, tests, a README with results, and where it fits, a deployed
+demo). It states what to build, the minimum that counts as done, stretch goals, how to present it on a CV and in an
+interview, and how it will be judged. The aim of the book is a reader who can show work, not only one who has read.
+
+## Releases and review
+
+The book is released in versions (v0.1, v0.2, ...). A Part is marked *reviewed* only after at least one outside
+reader (a teacher, an engineer, or a student who worked through it) has checked it and their fixes are in. Its
+review status is shown in `book/CONTENTS.md`.

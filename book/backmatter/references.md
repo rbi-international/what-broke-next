@@ -331,3 +331,4 @@ References are listed in the order in which they first appear in this volume.
 328. Python Software Foundation. "importlib.util.find_spec." https://docs.python.org/3/library/importlib.html#importlib.util.find_spec
 329. conda contributors. "conda-lock." https://github.com/conda/conda-lock
 330. prefix.dev. "pixi." https://github.com/prefix-dev/pixi
+331. OpenAI. "Responses" API reference. https://platform.openai.com/docs/api-reference/responses

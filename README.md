@@ -2,8 +2,8 @@
 
 <a href="https://rbi-international.github.io/what-broke-next/"><img src="assets/readme/banner.png" alt="What Broke Next: From Patterns to Agents" width="100%"></a>
 
-**A free, problem-first, picture-first journey through Machine Learning, NLP, Generative AI and Agentic AI,
-from zero to production and interview-ready.**
+**A free, runnable path from zero to an AI engineering job: Machine Learning, NLP, Generative AI and Agentic AI,
+problem-first and picture-first, with a portfolio project at the end of every Part.**
 
 <a href="https://rbi-international.github.io/what-broke-next/"><img src="https://img.shields.io/badge/📖%20Read%20the%20book%20online-4338ca?style=for-the-badge" alt="Read the book online"></a>
 
@@ -16,6 +16,18 @@ from zero to production and interview-ready.**
 </div>
 
 ---
+
+## What makes it different
+
+- **Every number is measured, not quoted.** Each chapter is a notebook you can run; the numbers in the text are the
+  numbers the code prints, and model comparisons come with a statistics check.
+- **Every claim has a source.** Anything the notebook does not measure carries a numbered reference with a link.
+- **You know when it was tested.** Each chapter ends with the date it was last run, the exact package and model
+  versions, and what to change when those move on.
+- **You finish with work to show.** Every Part ends with a portfolio project: what to build, what counts as done,
+  and how to present it on a CV and in an interview.
+- **It is honest about its stage.** The book is released in versions; a Part is marked reviewed only after outside
+  readers have checked it. Corrections are welcome as GitHub issues.
 
 ## A look inside
 
