@@ -332,3 +332,20 @@ References are listed in the order in which they first appear in this volume.
 329. conda contributors. "conda-lock." https://github.com/conda/conda-lock
 330. prefix.dev. "pixi." https://github.com/prefix-dev/pixi
 331. OpenAI. "Responses" API reference. https://platform.openai.com/docs/api-reference/responses
+332. Python Packaging Authority. "pip vs easy_install." Python Packaging User Guide. https://packaging.python.org/en/latest/discussions/pip-vs-easy-install/
+333. I. Bicking. "pyinstall is dead, long live pip!" 28 October 2008. https://ianbicking.org/blog/2008/10/pyinstall-is-dead-long-live-pip
+334. pip developers. "Changelog" (release 0.6: `pip uninstall`). https://pip.pypa.io/en/stable/news/
+335. S. Harihareswara. "Releasing pip 20.3, featuring new dependency resolver." Python Insider, 30 November 2020. https://blog.python.org/2020/11/pip-20-3-release-new-resolver.html
+336. Python Software Foundation. The Python Package Index (front page project count, 16 December 2026). https://pypi.org/
+337. pip developers. "User Guide: Running pip." https://pip.pypa.io/en/stable/user_guide/#running-pip
+338. IPython developers. "Built-in magic commands: %pip." https://ipython.readthedocs.io/en/stable/interactive/magics.html#magic-pip
+339. Python Wiki. "CheeseShop." https://wiki.python.org/moin/CheeseShop
+340. Python Software Foundation. "venv: Creation of virtual environments." https://docs.python.org/3/library/venv.html
+341. N. Coghlan and D. Stufft. "PEP 440: Version Identification and Dependency Specification." https://peps.python.org/pep-0440/
+342. T. Preston-Werner. "Semantic Versioning 2.0.0." https://semver.org/
+343. Python Packaging Authority. `packaging`: core utilities for Python packages. https://packaging.pypa.io/
+344. B. Cannon, D. Ingram, P. Ganssle et al. "PEP 621: Storing project metadata in pyproject.toml." https://peps.python.org/pep-0621/
+345. B. Cannon. "PEP 751: A file format to record Python dependencies for installation reproducibility." https://peps.python.org/pep-0751/
+346. Python Software Foundation. "tomllib: Parse TOML files." https://docs.python.org/3/library/tomllib.html
+347. conda contributors. "Managing environments: Using pip in an environment." https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-environments.html#using-pip-in-an-environment
+348. Astral. "uv: Python packaging in Rust." February 2024. https://astral.sh/blog/uv
