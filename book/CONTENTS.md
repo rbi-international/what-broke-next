@@ -20,7 +20,7 @@ Status: ✅ available, ✍️ being written, ⬜ planned.
 | 0.5 | [Branches, merging, conflicts and rebase](../part00-workbench/05_git_branches_merge_rebase.ipynb) | branching, merging, conflicts, rebase | ✅ |
 | 0.6 | [GitHub and teamwork](../part00-workbench/06_github_teamwork_push_pull_pr.ipynb) | clone, push, pull, pull requests, review | ✅ |
 | 0.7 | [Setting up VS Code for Python, notebooks and Git](../part00-workbench/07_vscode_setup.ipynb) | editor, debugger, notebooks, Git in the editor | ✅ |
-| 0.8 | Python essentials for AI | types, functions, classes, comprehensions, files, errors, typing | ⬜ |
+| 0.8 | [Python essentials for AI](../part00-workbench/08_python_essentials_for_ai.ipynb) | types, functions, classes, comprehensions, files, errors, typing | ✅ |
 | 0.9 | The command line and Linux | shell, files, pipes, processes, SSH, environment variables | ⬜ |
 | 0.10 | Jupyter, Colab and GPUs | notebooks, Colab, Kaggle, checking CUDA, cloud GPU basics | ⬜ |
 | 0.11 | SQL I: asking questions of a table | SQLite, SELECT, WHERE, ORDER BY, GROUP BY, HAVING, JOINs | ⬜ |

@@ -4095,6 +4095,57 @@ def prompting_timeline():
     save(fig, "prompting_timeline.png")
 
 
+def names_card():
+    H = 620
+    fig, ax = card(H, "Names are labels, not boxes", "Two names can point at one list, and a change through one shows through both")
+    ax.text(40, 128, "b = a", fontsize=14, color=INK, family="monospace", fontweight="bold")
+    cell(ax, 60, 160, 90, 50, "a", BLUE, BLUE_F, size=15)
+    cell(ax, 60, 250, 90, 50, "b", BLUE, BLUE_F, size=15)
+    cell(ax, 300, 195, 200, 70, "[80, 90, 70]", GREEN, GREEN_F, size=15)
+    for y in (185, 275):
+        ax.annotate("", xy=(300, 230), xytext=(150, y), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.8))
+    ax.text(300, 300, "one list object", fontsize=11.5, color=QUIET)
+    ax.text(590, 128, "c = a.copy()", fontsize=14, color=INK, family="monospace", fontweight="bold")
+    cell(ax, 610, 160, 90, 50, "a", BLUE, BLUE_F, size=15)
+    cell(ax, 610, 250, 90, 50, "c", PURPLE, PURPLE_F, size=15)
+    cell(ax, 850, 150, 200, 60, "[80, 90, 70]", GREEN, GREEN_F, size=15)
+    cell(ax, 850, 245, 200, 60, "[80, 90]", PURPLE, PURPLE_F, size=15)
+    ax.annotate("", xy=(850, 180), xytext=(700, 185), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.8))
+    ax.annotate("", xy=(850, 275), xytext=(700, 275), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.8))
+    ax.text(850, 330, "two separate objects", fontsize=11.5, color=QUIET)
+    ax.text(40, 410, "Assignment never copies. b = a gives the same list a second name, so b.append(70) changes what a",
+            fontsize=12.3, color=INK)
+    ax.text(40, 436, "shows too. A copy is a new object: after c = a.copy(), appending to a leaves c alone. Numbers and",
+            fontsize=12.3, color=INK)
+    ax.text(40, 462, "strings cannot be changed in place, so the surprise comes from mutable objects: lists, dicts, sets.",
+            fontsize=12.3, color=INK)
+    scribble(ax, 600, 545, "same id() means same object", size=15, rotation=-2)
+    save(fig, "names_card.png")
+
+
+def float_card():
+    H = 640
+    fig, ax = card(H, "Why 0.1 + 0.2 is not 0.3", "A float stores the nearest binary fraction, not the decimal you typed")
+    rows = [("0.1", "0.1000000000000000055511151231257827...", BLUE, BLUE_F),
+            ("0.2", "0.2000000000000000111022302462515654...", BLUE, BLUE_F),
+            ("0.1 + 0.2", "0.3000000000000000444089209850062616...", PEN, "#fde8ec"),
+            ("0.3", "0.2999999999999999888977697537484345...", GREEN, GREEN_F)]
+    ax.text(40, 128, "you type", fontsize=12.5, color=QUIET)
+    ax.text(300, 128, "the float actually stored (exact value)", fontsize=12.5, color=QUIET)
+    for i, (typed, stored, col, fill) in enumerate(rows):
+        y = 150 + i * 62
+        cell(ax, 40, y, 220, 48, typed, col, fill, size=14)
+        ax.text(300, y + 26, stored, fontsize=13.5, color=INK, family="monospace", va="center")
+    ax.text(40, 440, "1/10 has no finite binary expansion (0.000110011001100...), just as 1/3 has none in decimal. Each",
+            fontsize=12.3, color=INK)
+    ax.text(40, 466, "float keeps 53 significant binary digits, so 0.1 and 0.2 are both a hair too big and their sum lands",
+            fontsize=12.3, color=INK)
+    ax.text(40, 492, "one step above the float for 0.3. Compare floats with math.isclose, never with ==.",
+            fontsize=12.3, color=INK)
+    scribble(ax, 640, 565, "close enough is the right test", size=15, rotation=-2)
+    save(fig, "float_card.png")
+
+
 def structured_output_card():
     H = 700
     fig, ax = card(H, "From a message to a ticket", "The same order, asked for three ways")
@@ -4339,3 +4390,5 @@ if __name__ == "__main__":
     constrained_decoding_card()
     function_calling_card()
     structured_timeline()
+    names_card()
+    float_card()

@@ -408,3 +408,20 @@ References are listed in the order in which they first appear in this volume.
 405. Python Software Foundation. "bdb: Debugger framework." Python documentation. https://docs.python.org/3/library/bdb.html
 406. M. Shannon. "PEP 669: Low Impact Monitoring for CPython." https://peps.python.org/pep-0669/
 407. Microsoft. "Debug Adapter Protocol." https://microsoft.github.io/debug-adapter-protocol/
+408. Wikipedia contributors. "Python (programming language)." Wikipedia. https://en.wikipedia.org/wiki/Python_(programming_language)
+409. J. K. Waters. "Stack Overflow Survey" (2025 Developer Survey results: Python used by 57.9% of respondents). ADTmag, January 2026. https://adtmag.com/Blogs/WatersWorks/2026/01/Stack-Overflow-Survey.aspx
+410. GitHub. "What the fastest-growing tools reveal about how software is being built" (Octoverse 2025: nearly half of new AI projects built mainly in Python). The GitHub Blog. https://github.blog/developer-skills/github/what-the-fastest-growing-tools-reveal-about-how-software-is-being-built/
+411. Python Software Foundation. "Python 3.15.0" release page, 9 October 2026. https://www.python.org/downloads/release/python-3150/
+412. Python Software Foundation. "Built-in Types: Numeric Types." Python documentation. https://docs.python.org/3/library/stdtypes.html#numeric-types-int-float-complex
+413. IEEE. "IEEE Standard for Floating-Point Arithmetic." IEEE Std 754-2019. https://doi.org/10.1109/IEEESTD.2019.8766229
+414. Python Software Foundation. "Floating-Point Arithmetic: Issues and Limitations." The Python Tutorial. https://docs.python.org/3/tutorial/floatingpoint.html
+415. D. Goldberg. "What every computer scientist should know about floating-point arithmetic." *ACM Computing Surveys* 23(1), 5-48, 1991. https://doi.org/10.1145/103162.103163
+416. Python Software Foundation. "Why are default values shared between objects?" Programming FAQ. https://docs.python.org/3/faq/programming.html#why-are-default-values-shared-between-objects
+417. Python Wiki. "TimeComplexity." https://wiki.python.org/moin/TimeComplexity
+418. R. Hettinger. "PEP 289: Generator Expressions." https://peps.python.org/pep-0289/
+419. Python Software Foundation. "Data model: Special method names." The Python Language Reference. https://docs.python.org/3/reference/datamodel.html#special-method-names
+420. E. V. Smith. "PEP 557: Data Classes" and the `dataclasses` documentation. https://peps.python.org/pep-0557/
+421. Y. Shafranovich. "RFC 4180: Common Format and MIME Type for Comma-Separated Values (CSV) Files." 2005. https://www.rfc-editor.org/rfc/rfc4180
+422. I. Naoki. "PEP 686: Make UTF-8 mode default." https://peps.python.org/pep-0686/
+423. Python Software Foundation. "Glossary: EAFP." Python documentation. https://docs.python.org/3/glossary.html#term-EAFP
+424. T. Wouters, M. Page and S. Gross. "PEP 779: Criteria for supported status for free-threaded Python." Accepted June 2025. https://peps.python.org/pep-0779/
