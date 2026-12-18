@@ -475,3 +475,16 @@ References are listed in the order in which they first appear in this volume.
 472. pandas. "pandas.read_sql_query." pandas documentation. https://pandas.pydata.org/docs/reference/api/pandas.read_sql_query.html
 473. R. Marcus, P. Negi, H. Mao, N. Tatbul, M. Alizadeh and T. Kraska. "Bao: Making learned query optimization practical." SIGMOD 2021. https://doi.org/10.1145/3448016.3452838
 474. T. Kraska, A. Beutel, E. H. Chi, J. Dean and N. Polyzotis. "The case for learned index structures." SIGMOD 2018. https://doi.org/10.1145/3183713.3196909
+475. SQLite. "Appropriate Uses For SQLite" (situations where a client/server database works better). https://www.sqlite.org/whentouse.html
+476. The PostgreSQL Global Development Group. "A Brief History of PostgreSQL." PostgreSQL documentation. https://www.postgresql.org/docs/current/history.html
+477. The PostgreSQL Global Development Group. "PostgreSQL 19 Released!" 19 November 2026. https://www.postgresql.org/about/news/postgresql-19-released-3449/
+478. Wikipedia contributors. "MySQL" (history, Sun and Oracle acquisitions, MariaDB fork). https://en.wikipedia.org/wiki/MySQL
+479. D. Varrazzo et al. "psycopg 3: transactions management." psycopg documentation. https://www.psycopg.org/psycopg3/docs/basic/transactions.html
+480. SQLite. "Datatypes In SQLite" (type affinity). https://www.sqlite.org/datatype3.html
+481. Wikipedia contributors. "Third normal form" (Codd, 1971). https://en.wikipedia.org/wiki/Third_normal_form
+482. T. Härder and A. Reuter. "Principles of transaction-oriented database recovery." *ACM Computing Surveys* 15(4), 287-317, 1983. https://doi.org/10.1145/289.291
+483. The PostgreSQL Global Development Group. "Transaction Isolation." PostgreSQL documentation. https://www.postgresql.org/docs/current/transaction-iso.html
+484. The PostgreSQL Global Development Group. "Explicit Locking: row-level locks." PostgreSQL documentation. https://www.postgresql.org/docs/current/explicit-locking.html
+485. The PostgreSQL Global Development Group. "Database Roles" and "Privileges." PostgreSQL documentation. https://www.postgresql.org/docs/current/ddl-priv.html
+486. SQLAlchemy. "Working with Engines and Connections" (SQLAlchemy 2.0). https://docs.sqlalchemy.org/en/20/core/connections.html
+487. Oracle. "Transaction Isolation Levels" (InnoDB default: REPEATABLE READ). MySQL 8.4 Reference Manual. https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html

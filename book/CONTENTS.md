@@ -25,7 +25,7 @@ Status: ✅ available, ✍️ being written, ⬜ planned.
 | 0.10 | [Jupyter, Colab and GPUs](../part00-workbench/10_jupyter_colab_and_gpus.ipynb) | notebooks and hidden state, Colab, Kaggle, checking CUDA, GPU memory, cloud GPU basics | ✅ |
 | 0.11 | [SQL I: asking questions of a table](../part00-workbench/11_sql_one_asking_questions.ipynb) | SQLite, keys, SELECT, WHERE, ORDER BY, GROUP BY, HAVING, JOINs, parameters | ✅ |
 | 0.12 | [SQL II: thinking in sets](../part00-workbench/12_sql_two_thinking_in_sets.ipynb) | subqueries, CTEs, window functions, NULLs, indexes, query plans, SQL from pandas | ✅ |
-| 0.13 | PostgreSQL and MySQL | servers and clients, schemas, keys, normalisation, transactions (ACID), PostgreSQL versus MySQL, psycopg, SQLAlchemy | ⬜ |
+| 0.13 | [PostgreSQL and MySQL](../part00-workbench/13_postgresql_and_mysql.ipynb) | servers and clients, schemas, keys, normalisation, transactions (ACID), lost updates, roles, PostgreSQL versus MySQL, psycopg, SQLAlchemy | ✅ |
 | 0.14 | NoSQL: MongoDB and Redis | documents versus tables, MongoDB queries and aggregation, Redis keys, caching, expiry, queues; CAP and when to pick which | ⬜ |
 | 0.15 | Portfolio project: a reproducible, reviewed Python project | environment file, tests, CI, README with results, pull-request history; uses every tool of Part 0 | ⬜ |
 

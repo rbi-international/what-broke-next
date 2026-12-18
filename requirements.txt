@@ -22,6 +22,9 @@ torchvision>=0.19
 opencv-python-headless>=4.9
 pillow>=10.0
 scikit-image>=0.22
+# Part 0: databases (Chapter 0.13 also needs a PostgreSQL install)
+psycopg[binary]>=3.2
+sqlalchemy>=2.0
 # Part VI: text
 nltk>=3.9
 spacy>=3.8
