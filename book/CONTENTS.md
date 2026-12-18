@@ -23,7 +23,7 @@ Status: ✅ available, ✍️ being written, ⬜ planned.
 | 0.8 | [Python essentials for AI](../part00-workbench/08_python_essentials_for_ai.ipynb) | types, functions, classes, comprehensions, files, errors, typing | ✅ |
 | 0.9 | [The command line and Linux](../part00-workbench/09_command_line_and_linux.ipynb) | shell, files, pipes, processes, SSH, environment variables, permissions, cron | ✅ |
 | 0.10 | [Jupyter, Colab and GPUs](../part00-workbench/10_jupyter_colab_and_gpus.ipynb) | notebooks and hidden state, Colab, Kaggle, checking CUDA, GPU memory, cloud GPU basics | ✅ |
-| 0.11 | SQL I: asking questions of a table | SQLite, SELECT, WHERE, ORDER BY, GROUP BY, HAVING, JOINs | ⬜ |
+| 0.11 | [SQL I: asking questions of a table](../part00-workbench/11_sql_one_asking_questions.ipynb) | SQLite, keys, SELECT, WHERE, ORDER BY, GROUP BY, HAVING, JOINs, parameters | ✅ |
 | 0.12 | SQL II: thinking in sets | subqueries, CTEs, window functions, NULLs, indexes, query plans, SQL from pandas | ⬜ |
 | 0.13 | PostgreSQL and MySQL | servers and clients, schemas, keys, normalisation, transactions (ACID), PostgreSQL versus MySQL, psycopg, SQLAlchemy | ⬜ |
 | 0.14 | NoSQL: MongoDB and Redis | documents versus tables, MongoDB queries and aggregation, Redis keys, caching, expiry, queues; CAP and when to pick which | ⬜ |

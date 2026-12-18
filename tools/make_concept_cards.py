@@ -4146,6 +4146,38 @@ def float_card():
     save(fig, "float_card.png")
 
 
+def join_card():
+    H = 700
+    fig, ax = card(H, "How a JOIN matches rows", "Each loan looks up its student by student_id; LEFT JOIN keeps students with no match")
+    students = [("1", "Meera"), ("2", "Arjun"), ("5", "Kiran")]
+    loans = [("1", "Godaan", "4"), ("2", "Sapiens", "12"), ("1", "Sapiens", "0")]
+    ax.text(40, 120, "students", fontsize=13, color=BLUE, fontweight="bold")
+    ax.text(40, 145, "student_id  name", fontsize=11.5, color=QUIET, family="monospace")
+    for i, (sid, name) in enumerate(students):
+        cell(ax, 40, 160 + i * 56, 230, 44, f"{sid}   {name}", BLUE, BLUE_F, size=13)
+    ax.text(420, 120, "loans", fontsize=13, color=GREEN, fontweight="bold")
+    ax.text(420, 145, "student_id  title     days", fontsize=11.5, color=QUIET, family="monospace")
+    for i, (sid, title, days) in enumerate(loans):
+        cell(ax, 420, 160 + i * 56, 290, 44, f"{sid}   {title}   {days}", GREEN, GREEN_F, size=13)
+    links = [(0, 0), (1, 1), (0, 2)]
+    for s_i, l_i in links:
+        ax.annotate("", xy=(420, 182 + l_i * 56), xytext=(270, 182 + s_i * 56),
+                    arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.5))
+    ax.text(800, 120, "LEFT JOIN result", fontsize=13, color=PURPLE, fontweight="bold")
+    rows = ["Meera  Godaan   4", "Meera  Sapiens  0", "Arjun  Sapiens  12", "Kiran  NULL     NULL"]
+    for i, r in enumerate(rows):
+        col, fill = (PEN, "#fde8ec") if "NULL" in r else (PURPLE, PURPLE_F)
+        cell(ax, 800, 160 + i * 56, 260, 44, r, col, fill, size=12)
+    ax.text(40, 440, "A JOIN pairs every row of one table with the rows of the other whose key matches. Meera has two",
+            fontsize=12.3, color=INK)
+    ax.text(40, 466, "loans, so she appears twice. Kiran has none: an INNER JOIN drops her, a LEFT JOIN keeps her and",
+            fontsize=12.3, color=INK)
+    ax.text(40, 492, "fills the loan columns with NULL. Counting with COUNT(*) would then count her as one loan.",
+            fontsize=12.3, color=INK)
+    scribble(ax, 560, 600, "COUNT(column) skips the NULLs", size=15, rotation=-2)
+    save(fig, "join_card.png")
+
+
 def structured_output_card():
     H = 700
     fig, ax = card(H, "From a message to a ticket", "The same order, asked for three ways")
@@ -4392,3 +4424,4 @@ if __name__ == "__main__":
     structured_timeline()
     names_card()
     float_card()
+    join_card()

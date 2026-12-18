@@ -454,3 +454,11 @@ References are listed in the order in which they first appear in this volume.
 451. S. Rajbhandari, J. Rasley, O. Ruwase and Y. He. "ZeRO: Memory optimizations toward training trillion parameter models." SC 2020. https://arxiv.org/abs/1910.02054
 452. P. Micikevicius et al. "Mixed precision training." ICLR 2018. https://arxiv.org/abs/1710.03740
 453. P. Micikevicius et al. "FP8 formats for deep learning." arXiv:2209.05433, 2022. https://arxiv.org/abs/2209.05433
+454. E. F. Codd. "A relational model of data for large shared data banks." *Communications of the ACM* 13(6), 377-387, 1970. https://doi.org/10.1145/362384.362685
+455. D. D. Chamberlin and R. F. Boyce. "SEQUEL: A structured English query language." Proceedings of the ACM SIGFIDET Workshop on Data Description, Access and Control, 249-264, 1974. https://doi.org/10.1145/800296.811515
+456. Wikipedia contributors. "SQL" (standardisation history: ANSI 1986, ISO 1987, SQL:2023). https://en.wikipedia.org/wiki/SQL
+457. @IT (ITmedia). Report on the 2026 Stack Overflow Developer Survey (SQL used by 58.4% of developers). 27 October 2026. https://atmarkit.itmedia.co.jp/ait/articles/2610/27/news029.html
+458. SQLite. "Most widely deployed and used database engine." https://www.sqlite.org/mostdeployed.html
+459. OWASP. "SQL Injection Prevention Cheat Sheet." https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+460. Python Software Foundation. "sqlite3: How to use placeholders to bind values in SQL queries." Python documentation. https://docs.python.org/3/library/sqlite3.html#sqlite3-placeholders
+461. J. Li et al. "Can LLM already serve as a database interface? A BIg bench for large-scale database grounded text-to-SQLs." NeurIPS 2023 Datasets and Benchmarks. https://arxiv.org/abs/2305.03111
