@@ -488,3 +488,15 @@ References are listed in the order in which they first appear in this volume.
 485. The PostgreSQL Global Development Group. "Database Roles" and "Privileges." PostgreSQL documentation. https://www.postgresql.org/docs/current/ddl-priv.html
 486. SQLAlchemy. "Working with Engines and Connections" (SQLAlchemy 2.0). https://docs.sqlalchemy.org/en/20/core/connections.html
 487. Oracle. "Transaction Isolation Levels" (InnoDB default: REPEATABLE READ). MySQL 8.4 Reference Manual. https://dev.mysql.com/doc/refman/8.4/en/innodb-transaction-isolation-levels.html
+488. F. Chang et al. "Bigtable: A distributed storage system for structured data." OSDI 2006; *ACM Transactions on Computer Systems* 26(2), 2008. https://doi.org/10.1145/1365815.1365816
+489. G. DeCandia et al. "Dynamo: Amazon's highly available key-value store." SOSP 2007, 205-220. https://doi.org/10.1145/1294261.1294281
+490. M. Fowler. "NosqlDefinition" (origin of the term at Johan Oskarsson's meetup, 11 June 2009). https://www.martinfowler.com/bliki/NosqlDefinition.html
+491. Wikipedia contributors. "MongoDB" (first release 2009; SSPL from 2018). https://en.wikipedia.org/wiki/MongoDB
+492. Wikipedia contributors. "Redis" (history: started by Salvatore Sanfilippo in 2009). https://en.wikipedia.org/wiki/Redis
+493. Redis. "Redis is open source again" (AGPL option and vector sets in Redis 8; the 2024 SSPL change). The Redis blog, 1 May 2025. https://redis.io/blog/agplv3/
+494. MongoDB. "Query Documents." MongoDB manual. https://www.mongodb.com/docs/manual/tutorial/query-documents/
+495. MongoDB. "Aggregation Pipeline." MongoDB manual. https://www.mongodb.com/docs/manual/core/aggregation-pipeline/
+496. MongoDB. "Data Modeling: embedded data versus references." MongoDB manual. https://www.mongodb.com/docs/manual/data-modeling/
+497. Redis. "Redis data types" and "INCR" (atomic increment). Redis documentation. https://redis.io/docs/latest/develop/data-types/
+498. S. Gilbert and N. Lynch. "Brewer's conjecture and the feasibility of consistent, available, partition-tolerant web services." *ACM SIGACT News* 33(2), 51-59, 2002. https://doi.org/10.1145/564585.564601
+499. M. Kleppmann. "Please stop calling databases CP or AP." 2015. https://martin.kleppmann.com/2015/05/11/please-stop-calling-databases-cp-or-ap.html
