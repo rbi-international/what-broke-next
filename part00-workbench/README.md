@@ -18,6 +18,7 @@ Work through the notebooks in order. Each one ends with the problem that the nex
 | 0.9 | [The command line and Linux](09_command_line_and_linux.ipynb) | A server with no screen, a job every Friday | Paths, pipes, grep, processes, environment, permissions, SSH and cron |
 | 0.10 | [Jupyter, Colab and GPUs](10_jupyter_colab_and_gpus.ipynb) | Notebooks that lie, laptops that are too slow | Hidden state caught, free GPUs used well, memory counted before renting |
 | 0.11 | [SQL I: asking questions of a table](11_sql_one_asking_questions.ipynb) | One CSV file per desk | Shared tables, keys, filters, groups, joins and safe parameters |
+| 0.12 | [SQL II: thinking in sets](12_sql_two_thinking_in_sets.ipynb) | Questions that need several steps, and queries that crawl | CTEs, window functions, NULL logic, indexes and query plans, pandas |
 
 ## Before you run them
 

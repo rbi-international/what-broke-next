@@ -462,3 +462,16 @@ References are listed in the order in which they first appear in this volume.
 459. OWASP. "SQL Injection Prevention Cheat Sheet." https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
 460. Python Software Foundation. "sqlite3: How to use placeholders to bind values in SQL queries." Python documentation. https://docs.python.org/3/library/sqlite3.html#sqlite3-placeholders
 461. J. Li et al. "Can LLM already serve as a database interface? A BIg bench for large-scale database grounded text-to-SQLs." NeurIPS 2023 Datasets and Benchmarks. https://arxiv.org/abs/2305.03111
+462. Wikipedia contributors. "Hierarchical and recursive queries in SQL" (common table expressions, SQL:1999). https://en.wikipedia.org/wiki/Hierarchical_and_recursive_queries_in_SQL
+463. Wikipedia contributors. "Window function (SQL)" (introduced in SQL:2003). https://en.wikipedia.org/wiki/Window_function_(SQL)
+464. SQLite. "Window Functions" (available since version 3.25.0, 2018). https://www.sqlite.org/windowfunctions.html
+465. R. Bayer and E. McCreight. "Organization and maintenance of large ordered indexes." *Acta Informatica* 1, 173-189, 1972. https://doi.org/10.1007/BF00288683
+466. SQLite. "Database File Format" (tables and indexes stored as B-trees). https://www.sqlite.org/fileformat2.html
+467. SQLite. "NULL Handling in SQLite Versus Other Database Engines." https://www.sqlite.org/nulls.html
+468. Wikipedia contributors. "Null (SQL)" (three-valued logic). https://en.wikipedia.org/wiki/Null_(SQL)
+469. C. A. R. Hoare. "Null References: The Billion Dollar Mistake." QCon London, 2009. https://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare/
+470. M. Winand. *Use The Index, Luke: A guide to database performance for developers.* https://use-the-index-luke.com/
+471. SQLite. "EXPLAIN QUERY PLAN." https://www.sqlite.org/eqp.html
+472. pandas. "pandas.read_sql_query." pandas documentation. https://pandas.pydata.org/docs/reference/api/pandas.read_sql_query.html
+473. R. Marcus, P. Negi, H. Mao, N. Tatbul, M. Alizadeh and T. Kraska. "Bao: Making learned query optimization practical." SIGMOD 2021. https://doi.org/10.1145/3448016.3452838
+474. T. Kraska, A. Beutel, E. H. Chi, J. Dean and N. Polyzotis. "The case for learned index structures." SIGMOD 2018. https://doi.org/10.1145/3183713.3196909
