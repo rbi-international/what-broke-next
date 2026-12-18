@@ -21,6 +21,7 @@ Work through the notebooks in order. Each one ends with the problem that the nex
 | 0.12 | [SQL II: thinking in sets](12_sql_two_thinking_in_sets.ipynb) | Questions that need several steps, and queries that crawl | CTEs, window functions, NULL logic, indexes and query plans, pandas |
 | 0.13 | [PostgreSQL and MySQL](13_postgresql_and_mysql.ipynb) | One file, many writers | A real server, strict types, normalisation, transactions, lost updates fixed, least privilege |
 | 0.14 | [NoSQL: MongoDB and Redis](14_nosql_mongodb_and_redis.ipynb) | Tables that change every month, reads that cost too much | Documents and pipelines, caches with expiry, atomic counters, queues, CAP |
+| 0.15 | [Portfolio project](15_portfolio_project.ipynb) | Notebooks are not a portfolio | A tested, CI-checked, reviewed and released repository, scored by a ten-point checker |
 
 ## Before you run them
 

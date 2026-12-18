@@ -500,3 +500,10 @@ References are listed in the order in which they first appear in this volume.
 497. Redis. "Redis data types" and "INCR" (atomic increment). Redis documentation. https://redis.io/docs/latest/develop/data-types/
 498. S. Gilbert and N. Lynch. "Brewer's conjecture and the feasibility of consistent, available, partition-tolerant web services." *ACM SIGACT News* 33(2), 51-59, 2002. https://doi.org/10.1145/564585.564601
 499. M. Kleppmann. "Please stop calling databases CP or AP." 2015. https://martin.kleppmann.com/2015/05/11/please-stop-calling-databases-cp-or-ap.html
+500. G. Wilson, J. Bryan, K. Cranston, J. Kitzes, L. Nederbragt and T. K. Teal. "Good enough practices in scientific computing." *PLOS Computational Biology* 13(6), e1005510, 2017. https://doi.org/10.1371/journal.pcbi.1005510
+501. M. Taschuk and G. Wilson. "Ten simple rules for making research software more robust." *PLOS Computational Biology* 13(4), e1005412, 2017. https://doi.org/10.1371/journal.pcbi.1005412
+502. Python Packaging Authority. "src layout vs flat layout." Python Packaging User Guide. https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/
+503. GitHub. "Choose an open source license." https://choosealicense.com/
+504. pytest. "Get Started" and "How to use temporary directories and files in tests." pytest documentation. https://docs.pytest.org/en/stable/getting-started.html
+505. GitHub. "Building and testing Python." GitHub Actions documentation. https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing/building-and-testing-python
+506. GitHub. "About secret scanning" and "About push protection." GitHub documentation. https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
