@@ -15,6 +15,7 @@ Work through the notebooks in order. Each one ends with the problem that the nex
 | 0.6 | [GitHub teamwork](06_github_teamwork_push_pull_pr.ipynb) | Emailing zip files, lost work | Remotes, pull requests and reviews |
 | 0.7 | [VS Code setup](07_vscode_setup.ipynb) | Five windows, none talking to each other | One editor with matching environments, Ruff and Git built in |
 | 0.8 | [Python essentials for AI](08_python_essentials_for_ai.ipynb) | Scripts that run but give wrong answers | Floats, names, collections, files and errors understood from the inside |
+| 0.9 | [The command line and Linux](09_command_line_and_linux.ipynb) | A server with no screen, a job every Friday | Paths, pipes, grep, processes, environment, permissions, SSH and cron |
 
 ## Before you run them
 

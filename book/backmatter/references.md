@@ -425,3 +425,17 @@ References are listed in the order in which they first appear in this volume.
 422. I. Naoki. "PEP 686: Make UTF-8 mode default." https://peps.python.org/pep-0686/
 423. Python Software Foundation. "Glossary: EAFP." Python documentation. https://docs.python.org/3/glossary.html#term-EAFP
 424. T. Wouters, M. Page and S. Gross. "PEP 779: Criteria for supported status for free-threaded Python." Accepted June 2025. https://peps.python.org/pep-0779/
+425. D. M. Ritchie and K. Thompson. "The UNIX time-sharing system." *Communications of the ACM* 17(7), 365-375, 1974. https://doi.org/10.1145/361011.361061
+426. D. M. Ritchie. "The evolution of the Unix time-sharing system." *AT&T Bell Laboratories Technical Journal* 63(8), 1577-1593, 1984. https://doi.org/10.1002/j.1538-7305.1984.tb00055.x
+427. M. D. McIlroy, E. N. Pinson and B. A. Tague. "UNIX Time-Sharing System: Foreword." *The Bell System Technical Journal* 57(6), 1899-1904, 1978. https://doi.org/10.1002/j.1538-7305.1978.tb02135.x
+428. Wikipedia contributors. "Linux." Wikipedia (Torvalds's announcement of 25 August 1991). https://en.wikipedia.org/wiki/Linux
+429. Network World. "Linux dominates supercomputing." 2020 (all TOP500 systems on Linux since November 2017); TOP500 lists at https://www.top500.org/. https://www.networkworld.com/article/3568616/linux-dominates-supercomputing.html
+430. J. Bentley, with D. E. Knuth and M. D. McIlroy. "Programming pearls: A literate program." *Communications of the ACM* 29(6), 471-483, 1986. https://doi.org/10.1145/5948.315654
+431. H. Wayne. "Donald Knuth was framed." Computer Things newsletter, 2020. https://buttondown.com/hillelwayne/archive/donald-knuth-was-framed/
+432. The Open Group and IEEE. "Shell Command Language" (exit status, lists with && and ||). POSIX.1-2024, IEEE Std 1003.1-2024. https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html
+433. M. Kerrisk et al. "signal(7): overview of signals." Linux man-pages. https://man7.org/linux/man-pages/man7/signal.7.html
+434. A. Wiggins. "The Twelve-Factor App: III. Config." https://12factor.net/config
+435. Wikipedia contributors. "Secure Shell" (history: Tatu Ylönen, 1995). https://en.wikipedia.org/wiki/Secure_Shell
+436. "crontab(5): tables for driving cron." Linux man-pages. https://man7.org/linux/man-pages/man5/crontab.5.html
+437. Microsoft. "What is the Windows Subsystem for Linux?" Microsoft Learn. https://learn.microsoft.com/en-us/windows/wsl/about
+438. J. Yang, C. E. Jimenez, A. Wettig, K. Lieret, S. Yao, K. Narasimhan and O. Press. "SWE-agent: Agent-computer interfaces enable automated software engineering." NeurIPS 2024. https://arxiv.org/abs/2405.15793
