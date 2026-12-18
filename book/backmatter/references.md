@@ -439,3 +439,18 @@ References are listed in the order in which they first appear in this volume.
 436. "crontab(5): tables for driving cron." Linux man-pages. https://man7.org/linux/man-pages/man5/crontab.5.html
 437. Microsoft. "What is the Windows Subsystem for Linux?" Microsoft Learn. https://learn.microsoft.com/en-us/windows/wsl/about
 438. J. Yang, C. E. Jimenez, A. Wettig, K. Lieret, S. Yao, K. Narasimhan and O. Press. "SWE-agent: Agent-computer interfaces enable automated software engineering." NeurIPS 2024. https://arxiv.org/abs/2405.15793
+439. Wikipedia contributors. "Project Jupyter." Wikipedia (IPython from 2001; Jupyter from 2014; the name). https://en.wikipedia.org/wiki/Project_Jupyter
+440. T. Kluyver et al. "Jupyter Notebooks: a publishing format for reproducible computational workflows." In *Positioning and Power in Academic Publishing* (ELPUB 2016), 87-90. https://doi.org/10.3233/978-1-61499-649-1-87
+441. NVIDIA. "CUDA C++ Programming Guide: Introduction." https://docs.nvidia.com/cuda/cuda-c-programming-guide/
+442. A. Krizhevsky, I. Sutskever and G. E. Hinton. "ImageNet classification with deep convolutional neural networks." NeurIPS 2012. https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html
+443. Project Jupyter. "The Notebook file format." nbformat documentation. https://nbformat.readthedocs.io/en/latest/format_description.html
+444. J. F. Pimentel, L. Murta, V. Braganholo and J. Freire. "A large-scale study about quality and reproducibility of Jupyter notebooks." MSR 2019, 507-517. https://doi.org/10.1109/MSR.2019.00077
+445. J. F. Pimentel, L. Murta, V. Braganholo and J. Freire. "Understanding and improving the quality and reproducibility of Jupyter notebooks." *Empirical Software Engineering* 26, 65, 2021. https://doi.org/10.1007/s10664-021-09961-9
+446. Google. "Colaboratory: Frequently Asked Questions" (resource limits). https://research.google.com/colaboratory/faq.html
+447. Kaggle. "Notebooks" documentation (session limits and accelerators). https://www.kaggle.com/docs/notebooks
+448. F. Ahmed. "Free cloud GPUs in 2026: what works and what closed." GPU Per Hour, 21 September 2026. https://gpuperhour.com/blog/free-cloud-gpus-and-credits
+449. PyTorch. "torch.cuda" and "CUDA semantics." PyTorch documentation. https://docs.pytorch.org/docs/stable/notes/cuda.html
+450. PyTorch. "MPS backend." PyTorch documentation. https://docs.pytorch.org/docs/stable/notes/mps.html
+451. S. Rajbhandari, J. Rasley, O. Ruwase and Y. He. "ZeRO: Memory optimizations toward training trillion parameter models." SC 2020. https://arxiv.org/abs/1910.02054
+452. P. Micikevicius et al. "Mixed precision training." ICLR 2018. https://arxiv.org/abs/1710.03740
+453. P. Micikevicius et al. "FP8 formats for deep learning." arXiv:2209.05433, 2022. https://arxiv.org/abs/2209.05433
