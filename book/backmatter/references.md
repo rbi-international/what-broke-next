@@ -507,3 +507,24 @@ References are listed in the order in which they first appear in this volume.
 504. pytest. "Get Started" and "How to use temporary directories and files in tests." pytest documentation. https://docs.pytest.org/en/stable/getting-started.html
 505. GitHub. "Building and testing Python." GitHub Actions documentation. https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing/building-and-testing-python
 506. GitHub. "About secret scanning" and "About push protection." GitHub documentation. https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning
+507. Cornell University Department of Computer Science. "In Memoriam: Gerard Salton" (SMART started at Harvard in 1961, moved to Cornell in 1965). 1996 annual report. https://www.cs.cornell.edu/annual_report/1996/beginning/salton.html
+508. G. Salton, A. Wong and C. S. Yang. "A vector space model for automatic indexing." *Communications of the ACM* 18(11), 613-620, 1975. https://doi.org/10.1145/361219.361220
+509. G. Strang. *Introduction to Linear Algebra*, 6th edition. Wellesley-Cambridge Press, 2023. Chapter 1, "Vectors and Matrices". https://math.mit.edu/~gs/linearalgebra/ila6/
+510. M. P. Deisenroth, A. A. Faisal and C. S. Ong. *Mathematics for Machine Learning*. Cambridge University Press, 2020. Chapter 3, "Analytic Geometry" (norms, inner products, angles). https://mml-book.github.io/
+511. I. Goodfellow, Y. Bengio and A. Courville. *Deep Learning*. MIT Press, 2016. Chapter 2, "Linear Algebra" (scalars, vectors, matrices and tensors). https://www.deeplearningbook.org/contents/linear_algebra.html
+512. D. Harper. "Vector." Online Etymology Dictionary. https://www.etymonline.com/word/vector
+513. NumPy developers. "numpy.linalg.norm." NumPy documentation. https://numpy.org/doc/stable/reference/generated/numpy.linalg.norm.html
+514. M. Douze and others. "MetricType and distances" (squared L2 distances; cosine similarity by normalizing and using inner product). Faiss wiki. https://github.com/facebookresearch/faiss/wiki/MetricType-and-distances
+515. N. J. Smith. "PEP 465: A dedicated infix operator for matrix multiplication." Python 3.5, 2014. https://peps.python.org/pep-0465/
+516. Wikipedia contributors. "Cosine similarity" (cosine distance and the triangle inequality). Wikipedia. https://en.wikipedia.org/wiki/Cosine_similarity
+517. scikit-learn developers. "sklearn.metrics.pairwise.cosine_similarity" and "sklearn.feature_extraction.text.CountVectorizer." scikit-learn documentation. https://scikit-learn.org/stable/modules/generated/sklearn.metrics.pairwise.cosine_similarity.html
+518. NVIDIA. "Matrix Multiplication Background User's Guide." NVIDIA Deep Learning Performance documentation. https://docs.nvidia.com/deeplearning/performance/dl-performance-matrix-multiplication/index.html
+519. C. R. Harris, K. J. Millman, S. J. van der Walt and others. "Array programming with NumPy." *Nature* 585, 357-362, 2020. https://doi.org/10.1038/s41586-020-2649-2
+520. R. Vershynin. *High-Dimensional Probability: An Introduction with Applications in Data Science*. Cambridge University Press, 2018. Chapter 3 (random vectors in high dimensions). https://www.math.uci.edu/~rvershyn/papers/HDP-book/HDP-book.html
+521. SciPy developers. "scipy.spatial.distance.cosine." SciPy documentation. https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.cosine.html
+522. P. Covington, J. Adams and E. Sargin. "Deep Neural Networks for YouTube Recommendations." RecSys 2016. https://doi.org/10.1145/2959100.2959190
+523. Y. A. Malkov and D. A. Yashunin. "Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs." *IEEE Transactions on Pattern Analysis and Machine Intelligence* 42(4), 824-836, 2020 (arXiv 2016). https://doi.org/10.1109/TPAMI.2018.2889473
+524. J. Johnson, M. Douze and H. Jégou. "Billion-scale similarity search with GPUs." arXiv:1702.08734, 2017. https://arxiv.org/abs/1702.08734
+525. A. Kusupati, G. Bhatt, A. Rege and others. "Matryoshka Representation Learning." NeurIPS 2022. https://arxiv.org/abs/2205.13147
+526. H. Steck, C. Ekanadham and N. Kallus. "Is Cosine-Similarity of Embeddings Really About Similarity?" ACM Web Conference 2024 (companion). https://arxiv.org/abs/2403.05440
+527. M. Nissim, R. van Noord and R. van der Goot. "Fair Is Better than Sensational: Man Is to Doctor as Woman Is to Doctor." *Computational Linguistics* 46(2), 487-497, 2020. https://doi.org/10.1162/coli_a_00379
