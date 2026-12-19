@@ -528,3 +528,18 @@ References are listed in the order in which they first appear in this volume.
 525. A. Kusupati, G. Bhatt, A. Rege and others. "Matryoshka Representation Learning." NeurIPS 2022. https://arxiv.org/abs/2205.13147
 526. H. Steck, C. Ekanadham and N. Kallus. "Is Cosine-Similarity of Embeddings Really About Similarity?" ACM Web Conference 2024 (companion). https://arxiv.org/abs/2403.05440
 527. M. Nissim, R. van Noord and R. van der Goot. "Fair Is Better than Sensational: Man Is to Doctor as Woman Is to Doctor." *Computational Linguistics* 46(2), 487-497, 2020. https://doi.org/10.1162/coli_a_00379
+528. J. J. O'Connor and E. F. Robertson. "Matrices and determinants." MacTutor History of Mathematics, University of St Andrews. https://mathshistory.st-andrews.ac.uk/HistTopics/Matrices_and_determinants/
+529. D. Harper. "Matrix." Online Etymology Dictionary. https://www.etymonline.com/word/matrix
+530. W. Heisenberg. "Über quantentheoretische Umdeutung kinematischer und mechanischer Beziehungen." *Zeitschrift für Physik* 33, 879-893, 1925. https://doi.org/10.1007/BF01328377
+531. M. Born and P. Jordan. "Zur Quantenmechanik." *Zeitschrift für Physik* 34, 858-888, 1925. https://doi.org/10.1007/BF01328531
+532. G. H. Golub and C. F. Van Loan. *Matrix Computations*, 4th edition. Johns Hopkins University Press, 2013. Chapter 3 (Gaussian elimination and pivoting).
+533. N. J. Higham. *Accuracy and Stability of Numerical Algorithms*, 2nd edition. SIAM, 2002. Chapter 14 (matrix inversion). https://doi.org/10.1137/1.9780898718027
+534. NumPy developers. "numpy.linalg.solve", "numpy.linalg.inv" and "numpy.linalg.cond." NumPy documentation. https://numpy.org/doc/stable/reference/generated/numpy.linalg.solve.html
+535. NumPy developers. "numpy.linalg.det" and "numpy.linalg.slogdet" (computed via LU factorization). NumPy documentation. https://numpy.org/doc/stable/reference/generated/numpy.linalg.det.html
+536. NumPy developers. "numpy.linalg.matrix_rank" (default tolerance S.max() * max(M, N) * eps). NumPy documentation. https://numpy.org/doc/stable/reference/generated/numpy.linalg.matrix_rank.html
+537. A. Aghajanyan, L. Zettlemoyer and S. Gupta. "Intrinsic Dimensionality Explains the Effectiveness of Language Model Fine-Tuning." ACL 2021. https://arxiv.org/abs/2012.13255
+538. H. Touvron, T. Lavril, G. Izacard and others. "LLaMA: Open and Efficient Foundation Language Models." arXiv:2302.13971, 2023. Table 2 (model sizes and shapes). https://arxiv.org/abs/2302.13971
+539. Hugging Face. "LoRA" (LoraConfig: r, lora_alpha, target_modules). PEFT documentation. https://huggingface.co/docs/peft/developer_guides/lora
+540. SciPy developers. "scipy.linalg.hilbert." SciPy documentation. https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.hilbert.html
+541. D. Biderman, J. Portes, J. J. G. Ortiz and others. "LoRA Learns Less and Forgets Less." *Transactions on Machine Learning Research*, 2024. https://arxiv.org/abs/2405.09673
+542. S.-Y. Liu, C.-Y. Wang, H. Yin and others. "DoRA: Weight-Decomposed Low-Rank Adaptation." ICML 2024. https://arxiv.org/abs/2402.09353
